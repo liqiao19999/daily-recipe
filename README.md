@@ -1,5 +1,8 @@
 # 每日食谱 - Android App
 
+> **在线预览**：https://liqiao19999.github.io/daily-recipe/ （手机浏览器打开效果最佳）
+> **源码仓库**：https://github.com/liqiao19999/daily-recipe
+
 一个用 **Kotlin + Jetpack Compose + Material 3** 开发的每日食谱管理工具。
 当前版本 **v0.0.0.01**（第一版）。
 
