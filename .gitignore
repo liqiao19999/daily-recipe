@@ -1,0 +1,43 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Gradle
+.gradle/
+gradle-app.setting
+
+# Android Studio
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# Build outputs
+build/
+app/build/
+
+# Keystore (never commit signing keys)
+*.jks
+*.keystore
+
+# 本项目：构建重定向目录（本机专用）
+.gradle-home/
+.gradle-verify/
+.android-home/
+.kotlin/
+.tmp/
+
+# 浏览器验收用的临时用户目录
+.edge-test-profile*/
+
+# 产物 / 验收截图
+*.apk
+shot-*.png
