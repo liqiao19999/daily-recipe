@@ -46,6 +46,10 @@
   --glass-shadow:0 16px 40px rgba(3,7,18,0.5), inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -1px 0 rgba(2,6,16,0.35);
   --glass-shadow-hover:0 24px 64px rgba(3,7,18,0.6), inset 0 1px 0 rgba(255,255,255,0.32), inset 0 -1px 0 rgba(2,6,16,0.35);
   --ease:cubic-bezier(0.16,1,0.3,1); --dur:500ms;
+  /* 图表配色：切换主题时由 body.theme-doodle 覆盖 */
+  --chart-protein:#7c9cc4; --chart-fat:#33517a; --chart-carb:rgba(255,255,255,0.5);
+  --chart-track:rgba(255,255,255,0.08); --chart-empty:rgba(255,255,255,0.15);
+  --chart-focus:#7c9cc4; --chart-value:#e4b863;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--color-night-deep)}
@@ -452,6 +456,303 @@ body{
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important}
 }
+
+/* ============================================================
+   手绘涂鸦风（StyleKit doodle 规范）—— 主题二，可切换
+   只在 body.theme-doodle 下生效；玻璃拟态规则保持原样不动。
+   奶白纸底 / 2-3px 虚线墨边 / 彩色实心偏移阴影 / 胶带与图钉 /
+   标题 -3 度斜切 / 卡片 hover 旋转 / 150ms 线性动效
+   ============================================================ */
+body.theme-doodle{
+  --color-ink:#2c2c2c; --color-cream:#fffef5;
+  --color-marker-red:#ff6b6b; --color-marker-teal:#4ecdc4;
+  --color-marker-yellow:#ffd93d; --color-olive:#a98d16;
+  --text:#2c2c2c; --muted:rgba(44,44,44,0.62);
+  --color-champagne:#ff6b6b;  /* 旧语义变量映射到第一强调色 */
+  --font-sans:'Nunito','Segoe UI',system-ui,-apple-system,sans-serif;
+  --font-display:'Baloo 2','Comic Sans MS','Trebuchet MS',sans-serif;
+  --text-display:44px; --leading-display:1.1; --tracking-display:0.02em;
+  --text-heading:32px; --leading-heading:1.15; --tracking-heading:0;
+  --text-subheading:24px; --leading-subheading:1.25;
+  --text-body-lg:18px; --leading-body-lg:1.6;
+  --text-body:16px; --leading-body:1.65;
+  --text-label:14px; --leading-label:1.35; --tracking-label:0.12em;
+  --fw-regular:400; --fw-medium:600; --fw-semibold:800;
+  --radius-cards:2px; --radius-panels:2px; --radius-buttons:2px;
+  --radius-inputs:2px; --radius-pills:2px;
+  --shadow-card:5px 5px 0 var(--color-marker-yellow);
+  --shadow-hover:8px 8px 0 var(--color-marker-red);
+  --shadow-btn:4px 4px 0 var(--color-marker-red);
+  --dur:150ms; --ease:linear;
+  --chart-protein:#ff6b6b; --chart-fat:#4ecdc4; --chart-carb:#ffd93d;
+  --chart-track:rgba(44,44,44,0.08); --chart-empty:rgba(44,44,44,0.12);
+  --chart-focus:#2c2c2c; --chart-value:#2c2c2c;
+  background:var(--color-cream);
+}
+body.theme-doodle html,body.theme-doodle{background:var(--color-cream)}
+body.theme-doodle{color:var(--color-ink);font-family:var(--font-sans)}
+body.theme-doodle .ambient,body.theme-doodle .glow{display:none}
+body.theme-doodle .phone{background:var(--color-cream)}
+
+/* 主题切换按钮 */
+.theme-toggle{
+  flex:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center;
+  background:var(--color-cream);border:2px dashed var(--color-ink);border-radius:2px;
+  color:var(--color-ink);font-size:18px;line-height:1;cursor:pointer;
+  box-shadow:3px 3px 0 var(--color-marker-teal);
+  transition:transform 150ms linear,box-shadow 150ms linear,background 150ms linear;
+}
+.theme-toggle:hover{transform:translate(-1px,-2px) rotate(2deg);box-shadow:5px 5px 0 var(--color-marker-yellow)}
+.theme-toggle:active{transform:translate(2px,2px);box-shadow:none}
+.theme-toggle:focus-visible{outline:2px dashed var(--color-ink);outline-offset:3px}
+
+/* 便签卡 */
+body.theme-doodle .glass-panel,body.theme-doodle .glass-soft{
+  background:var(--color-cream);border:3px dashed var(--color-ink);
+  border-radius:var(--radius-cards);box-shadow:var(--shadow-card);
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+body.theme-doodle .glass-panel:hover{
+  background:var(--color-cream);border-color:var(--color-ink);
+  box-shadow:var(--shadow-hover);transform:translate(-2px,-4px) rotate(-1deg);
+}
+body.theme-doodle .panel{padding:20px}
+
+/* 顶部 / 底部 */
+body.theme-doodle .night-nav,body.theme-doodle .bottomnav{
+  background:var(--color-cream);backdrop-filter:none;-webkit-backdrop-filter:none;
+  border-bottom:3px dashed var(--color-ink);
+}
+body.theme-doodle .bottomnav{border-bottom:none;border-top:3px dashed var(--color-ink);box-shadow:0 -4px 0 var(--color-marker-yellow)}
+body.theme-doodle .brand-title{font-family:var(--font-display);font-size:18px;font-weight:800;transform:rotate(-3deg)}
+body.theme-doodle .brand-ver{font-family:var(--font-sans);font-size:11px;font-weight:600;color:var(--color-olive);letter-spacing:0.12em}
+body.theme-doodle .nav{color:var(--muted);font-family:var(--font-sans)}
+body.theme-doodle .nav .ni{font-size:22px}
+body.theme-doodle .nav.active{color:var(--color-ink);font-weight:800}
+body.theme-doodle .nav:focus-visible{outline:2px dashed var(--color-ink)}
+
+/* Doodle Button */
+body.theme-doodle .glass-btn,body.theme-doodle .cta-primary,body.theme-doodle .nav-arrow,
+body.theme-doodle .stepper,body.theme-doodle .mini-btn,body.theme-doodle .sheet-close{
+  background:var(--color-cream);border:2px dashed var(--color-ink);border-radius:2px;
+  color:var(--color-ink);font-family:var(--font-sans);font-weight:600;
+  box-shadow:4px 4px 0 var(--color-marker-red);
+  transition:background 150ms linear,color 150ms linear,transform 150ms linear,box-shadow 150ms linear;
+}
+body.theme-doodle .glass-btn:hover,body.theme-doodle .glass-btn.on,
+body.theme-doodle .cta-primary:hover,body.theme-doodle .nav-arrow:hover,
+body.theme-doodle .stepper:hover,body.theme-doodle .mini-btn:hover,body.theme-doodle .sheet-close:hover{
+  background:var(--color-ink);color:var(--color-cream);
+  transform:translate(-1px,-4px) rotate(1deg);
+  box-shadow:6px 6px 0 var(--color-marker-teal);
+}
+body.theme-doodle .glass-btn:focus-visible,body.theme-doodle .cta-primary:focus-visible,
+body.theme-doodle .theme-toggle:focus-visible{outline:2px dashed var(--color-ink);outline-offset:3px}
+body.theme-doodle .cta-primary{
+  background:var(--color-marker-yellow);font-family:var(--font-display);
+  font-weight:800;font-size:16px;letter-spacing:0.04em;padding:12px 18px;
+  box-shadow:4px 4px 0 var(--color-ink);
+}
+body.theme-doodle .cta-primary:hover{background:var(--color-ink);box-shadow:6px 6px 0 var(--color-marker-yellow)}
+body.theme-doodle .glass-btn{padding:10px 12px;font-size:14px}
+body.theme-doodle .nav-arrow{width:40px;height:40px;font-size:24px;padding:0}
+body.theme-doodle .sheet-close{width:32px;height:32px;padding:0;box-shadow:none;border-width:2px}
+body.theme-doodle .stepper{width:28px;height:28px;font-size:16px;padding:0;box-shadow:2px 2px 0 var(--color-marker-teal)}
+body.theme-doodle .mini-btn{font-size:11px;padding:4px 8px;box-shadow:2px 2px 0 var(--color-marker-teal)}
+body.theme-doodle .btn-danger{color:var(--color-ink)}
+body.theme-doodle .btn-danger.strong{border-color:var(--color-ink);background:var(--color-marker-red);color:var(--color-cream)}
+body.theme-doodle .btn-danger.strong:hover{background:var(--color-ink);color:var(--color-cream)}
+body.theme-doodle .confirm-warn{
+  border:2px dashed var(--color-marker-red);background:rgba(255,107,107,0.12);
+  color:var(--color-ink);border-radius:2px;
+}
+body.theme-doodle .confirm-msg{color:var(--color-ink)}
+
+/* 文字层级 */
+body.theme-doodle .label{font-family:var(--font-display);font-weight:600;color:var(--color-olive)}
+body.theme-doodle .sec-title{
+  font-family:var(--font-display);font-weight:800;font-size:28px;line-height:1.15;
+  display:inline-block;transform:rotate(-3deg);margin:4px 0 22px;color:var(--color-ink);
+}
+body.theme-doodle .panel-title{font-family:var(--font-display);font-weight:800;font-size:20px;transform:rotate(-1deg);transform-origin:left center}
+body.theme-doodle .hint,body.theme-doodle .muted,body.theme-doodle .note{color:var(--muted)}
+body.theme-doodle .accent{color:var(--color-marker-red)}
+body.theme-doodle .pill,body.theme-doodle .tag,body.theme-doodle .src{
+  background:var(--color-cream);border:2px dashed var(--color-ink);color:var(--color-ink);
+  border-radius:2px;font-family:var(--font-sans);font-weight:600;
+}
+body.theme-doodle .src.warn{border-color:var(--muted);color:var(--muted)}
+
+/* 日期条 + 胶带 */
+body.theme-doodle .datebar{position:relative;margin-bottom:28px;padding:16px}
+body.theme-doodle .datebar::before,body.theme-doodle .hero::before{
+  content:'';position:absolute;top:-11px;left:26px;width:96px;height:22px;
+  background:rgba(255,217,61,0.82);transform:rotate(-4deg);pointer-events:none;z-index:3;
+  clip-path:polygon(3px 0,calc(100% - 3px) 0,100% 3px,100% calc(100% - 3px),calc(100% - 3px) 100%,3px 100%,0 calc(100% - 3px),0 3px);
+}
+body.theme-doodle .datebox{color:var(--color-ink);font-family:var(--font-display)}
+body.theme-doodle .datebox .d{font-size:20px;font-weight:800;transform:rotate(-2deg)}
+body.theme-doodle .datebox .s{font-size:12px;color:var(--color-olive);letter-spacing:0.12em}
+
+/* 日历 */
+body.theme-doodle .cal-tabs .glass-btn,body.theme-doodle .cal-foot .glass-btn{flex:1}
+body.theme-doodle .cal-nav .cal-title{font-family:var(--font-display);font-weight:800}
+body.theme-doodle .cal-grid{gap:4px}
+body.theme-doodle .cal-dow{color:var(--color-olive);font-weight:600}
+body.theme-doodle .cal-cell{border:2px dashed transparent;border-radius:2px;font-family:var(--font-sans);font-weight:600}
+body.theme-doodle .cal-cell:hover:not(.blank){background:rgba(255,217,61,0.22);border-color:var(--color-ink)}
+body.theme-doodle .cal-cell.blank{cursor:default;border-color:transparent}
+body.theme-doodle .cal-cell.today{border-color:var(--color-marker-red)}
+body.theme-doodle .cal-cell.sel{
+  background:var(--color-marker-yellow);color:var(--color-ink);border:2px dashed var(--color-ink);
+  box-shadow:2px 2px 0 var(--color-ink);font-weight:800;
+}
+body.theme-doodle .cal-cell.sel:hover{background:var(--color-marker-yellow)}
+body.theme-doodle .cal-cell .dot{background:var(--color-marker-teal)}
+body.theme-doodle .cal-cell.sel .dot{background:var(--color-ink)}
+body.theme-doodle .year-cell,body.theme-doodle .month-cell{
+  border:2px dashed var(--color-ink);border-radius:2px;background:var(--color-cream);
+  color:var(--color-ink);font-family:var(--font-sans);font-weight:600;
+}
+body.theme-doodle .year-cell:hover,body.theme-doodle .month-cell:hover{
+  background:var(--color-marker-yellow);transform:rotate(-2deg);
+}
+body.theme-doodle .year-cell.sel,body.theme-doodle .month-cell.sel{
+  background:var(--color-marker-red);color:var(--color-cream);box-shadow:3px 3px 0 var(--color-ink);font-weight:800;
+}
+body.theme-doodle .cal-summary{
+  border:2px dashed var(--color-ink);border-radius:2px;background:rgba(255,217,61,0.16);
+  box-shadow:3px 3px 0 var(--color-marker-yellow);
+}
+body.theme-doodle .cal-summary .cs-d{font-family:var(--font-display);font-weight:800}
+body.theme-doodle .cal-summary .cs-s{color:var(--color-olive)}
+body.theme-doodle .cal-crumb,body.theme-doodle .cal-hint{color:var(--muted)}
+body.theme-doodle .cal-crumb b.on{color:var(--color-marker-red)}
+body.theme-doodle .cal-title-wrap .cal-title,body.theme-doodle .cal-title-wrap .cal-month-title{
+  font-family:var(--font-display);font-weight:800;color:var(--color-ink);
+}
+body.theme-doodle .cal-title-wrap .cal-month-title{color:var(--color-marker-red)}
+body.theme-doodle .cal-cell .today-tag{color:var(--color-marker-red);font-weight:800}
+body.theme-doodle .cal-cell.sel .today-tag{color:var(--color-ink);background:var(--color-cream);padding:0 2px;border-radius:2px}
+body.theme-doodle .cal-legend{color:var(--muted)}
+body.theme-doodle .cal-legend i{border:1px solid var(--color-ink);border-radius:1px}
+
+/* 热量推荐 */
+body.theme-doodle .reco-result{
+  border:2px dashed var(--color-ink);border-radius:2px;background:rgba(255,217,61,0.16);
+  box-shadow:4px 4px 0 var(--color-marker-yellow);
+}
+body.theme-doodle .reco-result .rr-cap{color:var(--color-olive);letter-spacing:0.12em}
+body.theme-doodle .reco-result .rr-big{font-family:var(--font-display);font-weight:800;font-size:38px;color:var(--color-ink)}
+body.theme-doodle .reco-range{font-weight:800}
+body.theme-doodle .reco-stats div{
+  background:var(--color-cream);border:2px dashed var(--color-ink);border-radius:2px;
+  box-shadow:2px 2px 0 var(--color-marker-teal);
+}
+body.theme-doodle .reco-stats b{font-family:var(--font-display);font-weight:800}
+body.theme-doodle .link-btn{color:var(--color-marker-teal);font-weight:600}
+
+/* 菜品卡 */
+body.theme-doodle .meal-head .t{font-family:var(--font-display);font-weight:800;font-size:18px}
+body.theme-doodle .meal-head .kcal{color:var(--color-marker-red);font-weight:800}
+body.theme-doodle .dish{
+  border-left:4px solid var(--color-marker-yellow);padding-left:10px;
+}
+body.theme-doodle .dish .name{font-family:var(--font-display);font-weight:800;font-size:17px}
+body.theme-doodle .serv-num,body.theme-doodle .subtotal{font-weight:800;color:var(--color-ink)}
+body.theme-doodle .serv-row .lbl{color:var(--muted)}
+body.theme-doodle .icon-btn{color:var(--muted);border:1px dashed transparent}
+body.theme-doodle .icon-btn:hover{color:var(--color-marker-red);border-color:var(--color-marker-red)}
+
+/* 统计 */
+body.theme-doodle .hero{position:relative}
+body.theme-doodle .hero::after{
+  content:'';position:absolute;top:4px;right:22px;width:13px;height:13px;
+  background:var(--color-marker-red);border:2px solid var(--color-ink);
+  border-radius:60% 40% 50% 50%;box-shadow:2px 2px 0 rgba(44,44,44,0.28);
+}
+body.theme-doodle .hero .num{font-family:var(--font-display);font-weight:800;color:var(--color-ink)}
+body.theme-doodle .track{border:2px dashed var(--color-ink);border-radius:2px;background:var(--color-cream)}
+body.theme-doodle .fill{background:var(--color-marker-teal);border-right:2px dashed var(--color-ink)}
+body.theme-doodle .fill.over{background:var(--color-marker-red)}
+body.theme-doodle .bar-top b{font-weight:800}
+body.theme-doodle .leg .dot{border:1px solid var(--color-ink);border-radius:1px}
+body.theme-doodle .leg .pc{font-weight:800}
+body.theme-doodle .week{border-bottom:2px dashed var(--color-ink)}
+body.theme-doodle .col .b{border:2px dashed var(--color-ink);border-bottom:none;background:var(--color-marker-teal)}
+body.theme-doodle .col.today .b{background:var(--color-marker-red)}
+body.theme-doodle .col.today .day{font-weight:800;color:var(--color-marker-red)}
+
+/* 建议 */
+body.theme-doodle .advice.warn{border-left:4px dashed var(--color-marker-red)}
+body.theme-doodle .advice.tip .t{color:var(--color-marker-red)}
+body.theme-doodle .advice .t{font-family:var(--font-display);font-weight:800}
+body.theme-doodle .disclaimer{border-top:2px dashed var(--color-ink)}
+
+/* 设置 / 输入 */
+body.theme-doodle .glass-input,body.theme-doodle .area{
+  background:var(--color-cream);border:2px dashed var(--color-ink);border-radius:2px;
+  color:var(--color-ink);font-family:var(--font-sans);
+  transition:border-color 200ms linear,box-shadow 200ms linear;
+}
+body.theme-doodle .glass-input::placeholder{color:rgba(44,44,44,0.30)}
+body.theme-doodle .glass-input:focus{
+  outline:none;border-color:var(--color-marker-red);
+  box-shadow:2px 2px 0 var(--color-marker-yellow);
+}
+body.theme-doodle .group-label{font-family:var(--font-display);font-weight:600;color:var(--color-olive)}
+body.theme-doodle .ing-row,body.theme-doodle .ing-lib-row,body.theme-doodle .custom-row{
+  border-bottom:2px dashed rgba(44,44,44,0.25);
+}
+body.theme-doodle .ing-row .amt,body.theme-doodle .il-kcal{color:var(--color-marker-red);font-weight:800}
+body.theme-doodle .empty .t{font-family:var(--font-display);font-weight:800}
+body.theme-doodle .footer{color:var(--color-olive);letter-spacing:0.12em}
+
+/* 共享 */
+body.theme-doodle .share-code{
+  font-family:var(--font-display);font-weight:800;color:var(--color-ink);
+  text-shadow:3px 3px 0 var(--color-marker-yellow);letter-spacing:0.16em;
+}
+body.theme-doodle .share-line i{border:1px solid var(--color-ink);border-radius:1px}
+body.theme-doodle .share-line.ok i{background:var(--color-marker-teal);box-shadow:none}
+body.theme-doodle .share-line.warn i{background:var(--color-marker-yellow)}
+body.theme-doodle .share-line.bad i,body.theme-doodle .share-line.bad{background:transparent;color:var(--color-marker-red)}
+body.theme-doodle .reco-sample{border:2px dashed var(--color-ink);border-radius:2px;background:rgba(255,217,61,0.10);color:var(--color-ink)}
+#ingImportFile::file-selector-button{font-family:var(--font-sans)}
+
+/* 弹层 */
+body.theme-doodle .sheet-backdrop{background:rgba(44,44,44,0.42);backdrop-filter:none;-webkit-backdrop-filter:none}
+body.theme-doodle .sheet{
+  background:var(--color-cream);border:3px dashed var(--color-ink);border-bottom:none;
+  border-radius:2px 2px 0 0;box-shadow:0 -6px 0 var(--color-marker-yellow);
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+body.theme-doodle .sheet-head{background:var(--color-cream);border-bottom:2px dashed var(--color-ink)}
+body.theme-doodle .sheet-head .st{font-family:var(--font-display);font-weight:800;transform:rotate(-2deg)}
+body.theme-doodle .pick{border:2px dashed var(--color-ink);border-radius:2px;background:var(--color-cream)}
+body.theme-doodle .pick:hover{background:rgba(255,217,61,0.18);transform:rotate(-1deg)}
+body.theme-doodle .pick .pn b{font-family:var(--font-display);font-weight:800}
+body.theme-doodle .pick .pk{color:var(--color-marker-red);font-weight:800}
+body.theme-doodle .field label{font-family:var(--font-display);font-weight:600;color:var(--color-olive);letter-spacing:0.12em}
+body.theme-doodle .toast{
+  background:var(--color-cream);border:2px dashed var(--color-ink);border-radius:2px;
+  box-shadow:4px 4px 0 var(--color-marker-teal);color:var(--color-ink);
+  backdrop-filter:none;-webkit-backdrop-filter:none;font-weight:600;
+}
+body.theme-doodle .theme-pick{
+  display:flex;gap:8px;margin-top:12px;
+}
+body.theme-doodle .theme-pick .glass-btn{flex:1}
+body.theme-doodle .theme-pick .glass-btn.on{
+  background:var(--color-marker-yellow);color:var(--color-ink);
+  border-color:var(--color-ink);box-shadow:4px 4px 0 var(--color-ink);transform:none;
+}
+@media(max-width:420px){
+  body.theme-doodle .glass-btn{padding:9px 10px;font-size:13px}
+  body.theme-doodle .cta-primary{padding:10px 12px;font-size:14px}
+  body.theme-doodle .sec-title{font-size:24px}
+  body.theme-doodle .mini-btn{padding:3px 6px}
+}
 </style>
 </head>
 <body>
@@ -463,7 +764,10 @@ body{
       <div class="brand-title">每日食谱</div>
       <div class="brand-ver">v0.0.0.01</div>
     </div>
-    <button class="cta-primary" data-act="add">+ 记一餐</button>
+    <div style="display:flex;align-items:center;gap:8px">
+      <button class="theme-toggle" data-act="toggle-theme" aria-label="切换外观风格" title="切换外观风格">🎨</button>
+      <button class="cta-primary" data-act="add">+ 记一餐</button>
+    </div>
   </header>
 
   <main class="content">
@@ -1897,6 +2201,23 @@ body{
 
   var state = { date: C.todayStr(), tab: 'recipe', cat: 'ALL', cuisine: 'ALL', q: '', ingQ: '', addMeal: C.suggestCurrentMeal() };
 
+  /* ---------- 主题：glass（默认）/ doodle，持久化在本机 ---------- */
+  var THEME_KEY = 'recipe_theme_v1';
+  var THEME_TITLE = '每日食谱 v0.0.0.01 · ';
+  function getTheme() {
+    try { return storage.getItem(THEME_KEY) === 'doodle' ? 'doodle' : 'glass'; }
+    catch (e) { return 'glass'; }
+  }
+  function applyTheme(t, rerender) {
+    var v = t === 'doodle' ? 'doodle' : 'glass';
+    document.body.classList.toggle('theme-doodle', v === 'doodle');
+    try { storage.setItem(THEME_KEY, v); } catch (e) {}
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', v === 'doodle' ? '#fffef5' : '#0b1322');
+    document.title = THEME_TITLE + (v === 'doodle' ? '手绘涂鸦风' : '玻璃拟态');
+    if (rerender && state.tab === 'settings') renderSettings();
+  }
+
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -2398,22 +2719,22 @@ body{
     var arcs = '';
     if (te > 0) {
       var l1 = n.protein * 4 / te * circ, l2 = n.fat * 9 / te * circ, l3 = circ - l1 - l2;
-      arcs += '<circle cx="70" cy="70" r="54" fill="none" stroke="#7c9cc4" stroke-width="30" stroke-dasharray="' + l1 + ' ' + circ + '" stroke-dashoffset="0"/>';
-      arcs += '<circle cx="70" cy="70" r="54" fill="none" stroke="#33517a" stroke-width="30" stroke-dasharray="' + l2 + ' ' + circ + '" stroke-dashoffset="' + (-l1) + '"/>';
-      arcs += '<circle cx="70" cy="70" r="54" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="30" stroke-dasharray="' + l3 + ' ' + circ + '" stroke-dashoffset="' + (-(l1 + l2)) + '"/>';
+      arcs += '<circle cx="70" cy="70" r="54" fill="none" stroke="var(--chart-protein)" stroke-width="30" stroke-dasharray="' + l1 + ' ' + circ + '" stroke-dashoffset="0"/>';
+      arcs += '<circle cx="70" cy="70" r="54" fill="none" stroke="var(--chart-fat)" stroke-width="30" stroke-dasharray="' + l2 + ' ' + circ + '" stroke-dashoffset="' + (-l1) + '"/>';
+      arcs += '<circle cx="70" cy="70" r="54" fill="none" stroke="var(--chart-carb)" stroke-width="30" stroke-dasharray="' + l3 + ' ' + circ + '" stroke-dashoffset="' + (-(l1 + l2)) + '"/>';
     } else {
-      arcs = '<circle cx="70" cy="70" r="54" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="30"/>';
+      arcs = '<circle cx="70" cy="70" r="54" fill="none" stroke="var(--chart-empty)" stroke-width="30"/>';
     }
     html += '<div class="glass-panel panel"><div class="panel-title">三大营养素供能占比</div>' +
       '<div class="chart-row"><svg viewBox="0 0 140 140" width="150" height="150" style="flex:none">' +
-      '<g transform="rotate(-90 70 70)"><circle cx="70" cy="70" r="54" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="30"/>' + arcs + '</g>' +
-      '<text x="70" y="64" text-anchor="middle" font-size="11" fill="#7c9cc4">供能</text>' +
-      '<text x="70" y="84" text-anchor="middle" font-size="18" font-weight="600" fill="#e4b863">' + fmt(te) + '</text>' +
-      '<text x="70" y="99" text-anchor="middle" font-size="10" fill="#7c9cc4">kcal</text></svg>' +
+      '<g transform="rotate(-90 70 70)"><circle cx="70" cy="70" r="54" fill="none" stroke="var(--chart-track)" stroke-width="30"/>' + arcs + '</g>' +
+      '<text x="70" y="64" text-anchor="middle" font-size="11" fill="var(--chart-focus)">供能</text>' +
+      '<text x="70" y="84" text-anchor="middle" font-size="18" font-weight="600" fill="var(--chart-value)">' + fmt(te) + '</text>' +
+      '<text x="70" y="99" text-anchor="middle" font-size="10" fill="var(--chart-focus)">kcal</text></svg>' +
       '<div class="legend">' +
-      '<div class="leg"><span class="dot" style="background:#7c9cc4"></span><span class="nm">蛋白质</span><span class="pc">' + pp[0] + '%</span></div>' +
-      '<div class="leg"><span class="dot" style="background:#33517a"></span><span class="nm">脂肪</span><span class="pc">' + pp[1] + '%</span></div>' +
-      '<div class="leg"><span class="dot" style="background:rgba(255,255,255,0.5)"></span><span class="nm">碳水</span><span class="pc">' + pp[2] + '%</span></div>' +
+      '<div class="leg"><span class="dot" style="background:var(--chart-protein)"></span><span class="nm">蛋白质</span><span class="pc">' + pp[0] + '%</span></div>' +
+      '<div class="leg"><span class="dot" style="background:var(--chart-fat)"></span><span class="nm">脂肪</span><span class="pc">' + pp[1] + '%</span></div>' +
+      '<div class="leg"><span class="dot" style="background:var(--chart-carb)"></span><span class="nm">碳水</span><span class="pc">' + pp[2] + '%</span></div>' +
       '</div></div><div class="note">推荐区间：蛋白质 10-20% · 脂肪 20-30% · 碳水 50-65%</div></div>';
 
     /* 摄入量 vs 推荐 */
@@ -2789,6 +3110,13 @@ body{
   function renderSettings() {
     var customs = repo.customDishes();
     var html = '';
+    var theme = getTheme();
+    html += '<div class="glass-panel panel set-block"><div class="panel-title">🎨 外观风格</div>' +
+      '<div class="hint">两种风格随时切换，选择会记住。涂鸦风是奶白纸底、虚线边框与彩色马克笔阴影。</div>' +
+      '<div class="btn-row theme-pick">' +
+      '<button class="glass-btn' + (theme === 'glass' ? ' on' : '') + '" data-act="set-theme" data-theme="glass">🌙 玻璃拟态</button>' +
+      '<button class="glass-btn' + (theme === 'doodle' ? ' on' : '') + '" data-act="set-theme" data-theme="doodle">✏️ 手绘涂鸦</button>' +
+      '</div></div>';
     html += '<div class="glass-panel panel set-block"><div class="panel-title">🔥 热量推荐</div>' +
       '<div class="hint">按年龄阶段快速估算，或输入性别、年龄、身高、体重与活动量精确计算</div>' +
       '<div class="btn-row"><button class="glass-btn" data-act="open-cal-reco">计算我的推荐热量</button></div></div>';
@@ -3235,6 +3563,23 @@ body{
           function () { SHARE.leave(); }, '退出');
         break;
 
+      /* 外观风格切换 */
+      case 'toggle-theme':
+        (function () {
+          var next = getTheme() === 'doodle' ? 'glass' : 'doodle';
+          applyTheme(next, true);
+          toast(next === 'doodle' ? '已切换到手绘涂鸦风 ✏️' : '已切换到玻璃拟态 🌙');
+        })();
+        break;
+      case 'set-theme':
+        (function () {
+          var want = el.getAttribute('data-theme') === 'doodle' ? 'doodle' : 'glass';
+          if (want === getTheme()) return;
+          applyTheme(want, true);
+          toast(want === 'doodle' ? '已切换到手绘涂鸦风 ✏️' : '已切换到玻璃拟态 🌙');
+        })();
+        break;
+
       case 'close-sheet': closeSheet(); break;
       case 'confirm-yes':
         var fn = window.__confirmYes; closeSheet(); if (fn) fn(); window.__confirmYes = null; break;
@@ -3272,11 +3617,12 @@ body{
   });
 
   /* 启动 */
+  applyTheme(getTheme(), false);
   seedIfNeeded();
   SHARE.load();
   renderAll();
   SHARE.autoJoin();
-  window.__recipeApp = { state: state, repo: repo, recoState: recoState, renderAll: renderAll, renderSettings: renderSettings, closeSheet: closeSheet, SHARE: SHARE };
+  window.__recipeApp = { state: state, repo: repo, recoState: recoState, renderAll: renderAll, renderSettings: renderSettings, closeSheet: closeSheet, SHARE: SHARE, getTheme: getTheme, applyTheme: applyTheme };
 })();
 </script>
 </body>
