@@ -20,4 +20,8 @@ var safeCore = core.replace(/<\/script>/gi, '<\\/script>');
 var out = tpl.replace('/*__RECIPE_CORE__*/', safeCore);
 fs.writeFileSync(path.join(dir, 'preview-v0.0.0.01.html'), out, 'utf8');
 fs.writeFileSync(path.join(dir, 'index.html'), out, 'utf8');
-console.log('已生成 preview-v0.0.0.01.html + index.html (' + out.length + ' 字节)');
+// 纯静态发布目录（App Publishing 不接受 Gradle 项目根）
+var webDir = path.join(dir, 'web');
+if (!fs.existsSync(webDir)) fs.mkdirSync(webDir);
+fs.writeFileSync(path.join(webDir, 'index.html'), out, 'utf8');
+console.log('已生成 preview-v0.0.0.01.html + index.html + web/index.html (' + out.length + ' 字节)');

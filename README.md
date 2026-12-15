@@ -170,6 +170,52 @@ AndroidApp/
   5. `node verify-date-sheet-size.js` —— 日期弹层固定尺寸验收：12 个月来回切、年/月/日
      三级切换、年份跨 27 年翻页、换日期重开、有无记录文案切换，断言弹层宽/高/底边完全不变
      （430×844 与 360×640 两种视口都跑）
+  6. `node verify-share-panel.js` —— 共享面板 UI 验收：内置配置免填写、两态切换、
+     加入弹层、无效房间码提示、无 JS 运行时错误（跑本地 8733）
+  7. `node verify-two-device-sync.js` —— 双设备实时同步端到端验收（跑线上，见第七节前置）：
+     两个独立浏览器分别创建/只读加入房间，断言数据同步、只读方无密钥、无法推送、
+     A 端新菜能自动轮询到 B 端、只读链接不含密钥（9 项）
+
+## 七、实时共享（已内置，开箱即用）
+
+两人以上记同一份食谱时用。后端是 WorkBuddy 自带云数据库（国内节点），配置已内置在页面里，
+**无需注册、无需建表、无需填任何 URL 或密钥**。
+
+**在线地址（共享功能只在发布域名下可用，本地/GitHub Pages 打开时建房间会报域名校验失败）**
+
+- https://daily-recipe-12229.app.workbuddy.host/?sharecode=ODWETA66EV
+- 打开时必须带完整的 `sharecode` 参数，否则网关会提示「链接不完整」
+
+**使用**
+
+1. 打开上面的在线地址 → 设置 → 「👪 一起记 · 实时共享」→ 点「创建共享房间」，得 6 位房间码
+2. 「复制只读链接」发给任何人只能看；「复制编辑邀请」只发给家人，打开即可一起编辑
+3. 家人打开邀请链接自动加入；也可点「输入房间码加入」，只读模式可留空密钥
+
+**同步机制**
+
+- 改动后 0.9 秒内写回云端，对方每 5 秒取一次版本号，变了才拉整份数据（省流量）
+- 页面切到后台时暂停轮询
+- 冲突采用后写覆盖：两人同一秒改同一天时，后提交的生效。家庭场景影响很小
+
+**权限模型**
+
+- `recipe_rooms` 表匿名可读（这就是「公开可看」），但不可写
+- 写入只能走 `update_recipe_room()` / `create_recipe_room()` 函数，函数内校验编辑密钥
+- 编辑密钥存在 `recipe_room_keys` 表，匿名用户无任何访问权限，不会随查询泄露
+- 密钥只存本机，不写进地址栏；编辑邀请链接里才带
+
+**云端表结构**（应用 `wbapp_njG7c3LhTG5osE7GMR29oD`，已建好，无需手动执行）
+
+- `recipe_rooms(code PK, payload jsonb, rev bigint, created_at, updated_at)` —— RLS 开，anon/authenticated 仅 SELECT
+- `recipe_room_keys(code PK FK, edit_key UNIQUE)` —— RLS 开，无匿名授权
+- 两个 `SECURITY DEFINER` 函数内部校验密钥后才写数据
+
+**`verify-two-device-sync.js` 前置**
+
+1. `node build-preview.js` 后用 WorkBuddy 发布 `web/` 目录（发布地址即上方链接）
+2. 启动两个独立调试浏览器（各自 user-data-dir），端口 9331 / 9332
+3. `SITE_URL=<完整分享链接> node verify-two-device-sync.js`
 
   浏览器类验收（第 4、5 步）前置：
   1. 起静态服务器：`node serve.js`（提供 `http://127.0.0.1:8733/`）

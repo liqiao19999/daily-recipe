@@ -340,6 +340,17 @@ body{
 .btn-row{display:flex;gap:8px;margin-top:12px}
 .btn-row .glass-btn{flex:1}
 
+/* 实时共享 */
+.share-code{font-size:30px;font-weight:var(--fw-semibold);letter-spacing:6px;color:var(--color-champagne);
+  text-align:center;padding:10px 0 6px;font-variant-numeric:tabular-nums}
+.share-line{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5}
+.share-line i{width:7px;height:7px;border-radius:50%;flex:none;background:var(--color-moon-steel)}
+.share-line.ok i{background:#5fd08a;box-shadow:0 0 8px rgba(95,208,138,0.55)}
+.share-line.warn i{background:#e4b863}
+.share-line.bad i{background:#e2705f}
+.share-line.bad{color:#e2705f}
+.share-input{margin-top:8px}
+
 /* 食材营养库 */
 .ing-lib-list{margin-top:12px;max-height:46vh;overflow-y:auto;padding-right:2px}
 .ing-lib-row{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08)}
@@ -1094,6 +1105,321 @@ body{
     body.innerHTML = html;
   }
 
+  /* ==================== 实时共享（Supabase） ==================== */
+  var SHARE = (function () {
+    var SES_KEY = 'recipe_share_session_v1';
+    var SDK_URL = 'https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js';
+    /* 内置配置：来自已开通的 WorkBuddy 云服务，前端只需这几个公开值 */
+    var CLOUD_CFG = {
+      endpoint: 'https://daily-recipe-12229.app.workbuddy.host',
+      oauthRelayBaseUrl: 'https://www.workbuddy.cn/v2/as/genie-baas/oauth',
+      publishableKey: 'wbpk_njG7c3LhTG5osE7GMR29oD_qOhuuzCPkBEFvoeCsE462x0Pa2qbRNAR'
+    };
+    var TABLE = 'recipe_rooms';
+    var POLL_MS = 5000;   // 拉远端间隔
+    var CHECK_MS = 1000;  // 检查本地改动间隔
+    var PUSH_MS = 900;    // 推送防抖
+
+    var cfg = CLOUD_CFG;      // 固定配置，用户无需填写
+    var session = null;
+    var client = null;
+    var pollTimer = null, checkTimer = null, pushTimer = null;
+    var lastPushed = '';
+    var status = 'off';
+    var errMsg = '';
+
+    function readJson(k) {
+      try {
+        var v = JSON.parse(storage.getItem(k) || 'null');
+        return v && typeof v === 'object' ? v : null;
+      } catch (e) { return null; }
+    }
+    function writeJson(k, v) {
+      try {
+        if (v === null) storage.removeItem(k); else storage.setItem(k, JSON.stringify(v));
+      } catch (e) {}
+    }
+
+    function load() {
+      session = readJson(SES_KEY);
+      if (session && !session.code) session = null;
+    }
+
+    function saveSession(s) { session = s; writeJson(SES_KEY, s); }
+
+    function setStatus(s, m) {
+      status = s; errMsg = m || '';
+      var line = document.getElementById('shareStatusLine');
+      if (line) {
+        var tmp = document.createElement('div');
+        tmp.innerHTML = statusLineHtml();
+        line.parentNode.replaceChild(tmp.firstChild, line);
+      }
+    }
+
+    /* 当前数据的稳定快照（去掉导出时间戳，否则每次都不同） */
+    function snapshot() {
+      var o = JSON.parse(repo.exportData());
+      delete o._exportedAt;
+      return o;
+    }
+    function snapshotStr() { return JSON.stringify(snapshot()); }
+
+    function loadSdk() {
+      return new Promise(function (resolve, reject) {
+        if (window.WorkBuddyCloud && typeof window.WorkBuddyCloud.createWorkBuddyCloud === 'function') return resolve();
+        var s = document.createElement('script');
+        s.src = SDK_URL; s.async = true;
+        s.onload = function () {
+          if (window.WorkBuddyCloud && typeof window.WorkBuddyCloud.createWorkBuddyCloud === 'function') resolve();
+          else reject(new Error('连接组件加载不完整'));
+        };
+        s.onerror = function () { reject(new Error('无法加载连接组件，请检查网络')); };
+        document.head.appendChild(s);
+      });
+    }
+
+    function ensureClient() {
+      if (client) return Promise.resolve(client);
+      return loadSdk().then(function () {
+        client = window.WorkBuddyCloud.createWorkBuddyCloud(CLOUD_CFG);
+        return client;
+      });
+    }
+
+    function friendly(err) {
+      var m = (err && (err.message || err.error_description || err.details || err.hint)) || String(err || '未知错误');
+      if (/invalid_edit_key|DATABASE_28000/i.test(m)) return '编辑密钥无效，这台设备只有只读权限';
+      if (/room_not_found|cannot_allocate|DATABASE_P0002/i.test(m)) return '房间码不存在或已失效';
+      if (/Failed to fetch|NetworkError|Load failed|ERR_NETWORK|CORS|Origin/i.test(m)) {
+        return '共享需在在线版打开；GitHub Pages 静态版不支持云端读写';
+      }
+      if (/42P01|does not exist|schema cache|Could not find the table/i.test(m)) return '云端数据表缺失，请联系维护者';
+      if (/401|MISSING_CREDENTIALS|Invalid API key|apikey/i.test(m)) return '云服务连接凭证异常';
+      if (/row-level security|permission denied|42501/i.test(m)) return '权限不足，无法完成该操作';
+      return m;
+    }
+
+    /* 轮询只取版本号（极小），发现变化再取整份数据，省免费额度 */
+    function fetchRev(code) {
+      return ensureClient().then(function (cloud) {
+        return cloud.database.from(TABLE).select('rev').eq('code', code).maybeSingle();
+      }).then(function (res) {
+        if (res.error) throw res.error;
+        if (!res.data) throw new Error('房间码不存在，请核对后再试');
+        return Number(res.data.rev);
+      });
+    }
+
+    function fetchPayload(code) {
+      return ensureClient().then(function (cloud) {
+        return cloud.database.from(TABLE).select('payload,rev').eq('code', code).maybeSingle();
+      }).then(function (res) {
+        if (res.error) throw res.error;
+        if (!res.data) throw new Error('房间码不存在，请核对后再试');
+        return res.data;
+      });
+    }
+
+    function enter(code, key, rev) {
+      saveSession({ code: code, key: key || '', rev: rev || 1 });
+      lastPushed = snapshotStr();
+      syncUrl();
+      startTimers();
+    }
+
+    function createRoom() {
+      setStatus('syncing');
+      return ensureClient()
+        .then(function (cloud) { return cloud.database.rpc('create_recipe_room', { p_payload: snapshot() }); })
+        .then(function (res) {
+          if (res.error) throw res.error;
+          var row = Array.isArray(res.data) ? res.data[0] : res.data;
+          if (!row || !row.room_code) throw new Error('服务没有返回房间码');
+          enter(row.room_code, row.room_key, 1);
+          setStatus('ok');
+          renderSettings();
+          toast('房间已创建 · ' + row.room_code);
+          return row;
+        })
+        .catch(function (e) { setStatus('error', friendly(e)); renderSettings(); throw e; });
+    }
+
+    function join(code, key) {
+      var c = String(code || '').trim().toUpperCase();
+      if (!/^[0-9A-Z]{4,12}$/.test(c)) {
+        setStatus('error', '房间码格式不对');
+        return Promise.reject(new Error('房间码格式不对'));
+      }
+      setStatus('syncing');
+      return fetchPayload(c).then(function (row) {
+        repo.importData(JSON.stringify(row.payload || {}));
+        enter(c, key || '', row.rev);
+        setStatus('ok');
+        renderAll();
+        toast(session.key ? '已加入，可以一起编辑' : '已加入 · 只读');
+        return row;
+      }).catch(function (e) { setStatus('error', friendly(e)); renderSettings(); throw e; });
+    }
+
+    function startTimers() {
+      stopTimers();
+      if (!session) return;
+      pollTimer = setInterval(poll, POLL_MS);
+      checkTimer = setInterval(checkLocal, CHECK_MS);
+    }
+    function stopTimers() {
+      if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+      if (checkTimer) { clearInterval(checkTimer); checkTimer = null; }
+      if (pushTimer) { clearTimeout(pushTimer); pushTimer = null; }
+    }
+
+    function checkLocal() {
+      if (!session || !session.key) return;
+      if (snapshotStr() === lastPushed) return;
+      clearTimeout(pushTimer);
+      pushTimer = setTimeout(push, PUSH_MS);
+    }
+
+    function poll() {
+      if (!session || !cfg || status === 'syncing') return;
+      if (document.hidden) return;                       // 后台不轮询，省额度
+      var code = session.code;
+      fetchRev(code).then(function (rev) {
+        if (!session || session.code !== code) return;
+        if (rev <= session.rev) return;
+        if (session.key && snapshotStr() !== lastPushed) return;  // 本地有改动，等它先推上去
+        return fetchPayload(code).then(function (row) {
+          if (!session || session.code !== code) return;
+          if (row.rev <= session.rev) return;
+          repo.importData(JSON.stringify(row.payload || {}));
+          session.rev = row.rev;
+          saveSession(session);
+          lastPushed = snapshotStr();
+          renderAll();
+          setStatus('ok');
+        });
+      }).catch(function (e) { setStatus('error', friendly(e)); });
+    }
+
+    function push() {
+      if (!session || !session.key) return;
+      var snap = snapshotStr();
+      if (snap === lastPushed) return;
+      setStatus('syncing');
+      ensureClient()
+        .then(function (cloud) {
+          return cloud.database.rpc('update_recipe_room', {
+            p_code: session.code, p_key: session.key, p_payload: JSON.parse(snap)
+          });
+        })
+        .then(function (res) {
+          if (res.error) throw res.error;
+          var rev = Number(res.data);
+          if (isFinite(rev) && rev > 0) { session.rev = rev; saveSession(session); }
+          lastPushed = snap;
+          setStatus('ok');
+        })
+        .catch(function (e) { setStatus('error', friendly(e)); });
+    }
+
+    function leave() {
+      stopTimers();
+      session = null;
+      lastPushed = '';
+      writeJson(SES_KEY, null);
+      syncUrl();
+      setStatus('off');
+      renderAll();
+      toast('已退出共享，数据仍在本机');
+    }
+
+    function syncUrl() {
+      try {
+        var u = new URL(location.href);
+        if (session) u.searchParams.set('room', session.code);
+        else u.searchParams.delete('room');
+        u.searchParams.delete('key');   // 密钥不写进地址栏，避免误转发
+        history.replaceState(null, '', u.toString());
+      } catch (e) {}
+    }
+
+    function baseUrl() {
+      try {
+        var u = new URL(location.href);
+        u.hash = '';
+        u.searchParams.delete('key');
+        u.searchParams.set('room', session.code);
+        return u.toString();
+      } catch (e) { return location.href; }
+    }
+    function readLink() { return session ? baseUrl() : ''; }
+    function editLink() {
+      if (!session || !session.key) return '';
+      try {
+        var u = new URL(baseUrl());
+        u.searchParams.set('key', session.key);
+        return u.toString();
+      } catch (e) { return ''; }
+    }
+
+    function autoJoin() {
+      var code = '', key = '';
+      try {
+        var u = new URL(location.href);
+        code = (u.searchParams.get('room') || '').trim().toUpperCase();
+        key = (u.searchParams.get('key') || '').trim();
+      } catch (e) { return; }
+      if (!code) return;
+      if (session && session.code === code) {
+        if (key && key !== session.key) { session.key = key; saveSession(session); }
+        startTimers();
+        return;
+      }
+      if (!cfg) { setStatus('error', '收到房间邀请，但还没有配置共享服务'); return; }
+      join(code, key).catch(function () {});
+    }
+
+    return {
+      load: load,
+      autoJoin: autoJoin,
+      state: function () { return { cfg: cfg, session: session, status: status, error: errMsg }; },
+      createRoom: createRoom, join: join, leave: leave,
+      push: push, pull: poll, readLink: readLink, editLink: editLink
+    };
+  })();
+
+  function statusLineHtml() {
+    var s = SHARE.state(), cls = '', text = '';
+    if (!s.cfg) { cls = 'warn'; text = '未配置共享服务'; }
+    else if (s.status === 'error') { cls = 'bad'; text = '同步中断：' + s.error; }
+    else if (s.status === 'syncing') { cls = ''; text = '同步中…'; }
+    else if (!s.session) { cls = ''; text = '未加入任何房间'; }
+    else { cls = 'ok'; text = s.session.key ? '已连接 · 这台设备可编辑' : '已连接 · 只读'; }
+    return '<div class="share-line ' + cls + '" id="shareStatusLine"><i></i><span>' + esc(text) + '</span></div>';
+  }
+
+  function sharePanelHtml() {
+    var s = SHARE.state();
+    var html = '<div class="glass-panel panel set-block" id="sharePanel">' +
+      '<div class="panel-title">👪 一起记 · 实时共享</div>';
+    if (!s.session) {
+      html += '<div class="hint">创建房间会得到 6 位房间码。只读链接给谁都能看，编辑邀请只发给家人。</div>' +
+        '<div class="btn-row"><button class="glass-btn" data-act="share-create">创建共享房间</button>' +
+        '<button class="glass-btn" data-act="share-join">输入房间码加入</button></div>' +
+        statusLineHtml();
+    } else {
+      html += '<div class="share-code">' + esc(s.session.code) + '</div>' + statusLineHtml() +
+        (s.session.key ? '' : '<div class="hint">只读模式：这台设备没有编辑密钥。你的改动不会上传，下次同步会被云端内容覆盖。</div>') +
+        '<div class="btn-row"><button class="glass-btn" data-act="share-copy-read">复制只读链接</button>' +
+        '<button class="glass-btn" data-act="share-copy-edit">复制编辑邀请</button></div>' +
+        '<div class="btn-row"><button class="glass-btn" data-act="share-pull">立即同步</button>' +
+        '<button class="glass-btn btn-danger" data-act="share-leave">退出共享</button></div>';
+    }
+    html += '</div>';
+    return html;
+  }
+
   /* ---------- 渲染：设置 ---------- */
   function renderSettings() {
     var customs = repo.customDishes();
@@ -1119,6 +1445,7 @@ body{
       '<div class="hint">导出为文本复制到备忘录；换机或重装后粘贴恢复</div>' +
       '<div class="btn-row"><button class="glass-btn" data-act="export">导出数据</button>' +
       '<button class="glass-btn" data-act="import">恢复数据</button></div></div>';
+    html += sharePanelHtml();
     html += '<div class="glass-panel panel set-block"><div class="panel-title">🍳 自定义菜品 (' + customs.length + ')</div>' +
       '<div class="hint">点「＋ 新建」添加自己的菜，设置页可管理</div>' +
       '<button class="glass-btn" style="margin-top:12px" data-act="new-custom">＋ 新建菜品</button>';
@@ -1493,6 +1820,56 @@ body{
         openConfirm('填充示例数据', '将写入最近 7 天的示例食谱，现有的食谱记录会被覆盖。', function () {
           storage.removeItem('__seeded_v001'); seedIfNeeded(); renderAll(); toast('示例数据已填充');
         }, '确认填充', '已有数据会被覆盖'); break;
+      /* 实时共享 */
+      case 'share-create':
+        openConfirm('创建共享房间',
+          '会生成一个 6 位房间码，并把当前这份数据作为房间的初始内容。家人用它加入后，双方改动自动同步。',
+          function () {
+            SHARE.createRoom().catch(function (e) { toast(e.message || '创建失败'); });
+          }, '创建');
+        break;
+      case 'share-join':
+        openSheet('加入共享房间',
+          '<div class="hint">输入家人给你的房间码。如果对方发的是编辑邀请链接，打开时会自动带上密钥。</div>' +
+          '<input class="glass-input share-input" id="joinCode" placeholder="房间码，如 A7K2M9" maxlength="12" autocapitalize="characters" spellcheck="false">' +
+          '<input class="glass-input share-input" id="joinKey" placeholder="编辑密钥（只读可留空）" autocapitalize="off" spellcheck="false">' +
+          '<div class="btn-row"><button class="glass-btn" data-act="share-do-join">加入</button></div>');
+        break;
+      case 'share-do-join':
+        (function () {
+          var c = (($('#joinCode') || {}).value || '').trim().toUpperCase();
+          var k = (($('#joinKey') || {}).value || '').trim();
+          if (!c) { toast('请填写房间码'); return; }
+          var go = function () {
+            SHARE.join(c, k).then(function () { closeSheet(); }).catch(function (e) {
+              toast(e.message || '加入失败');
+            });
+          };
+          if (repo.recordedDates().length > 0) {
+            openConfirm('加入共享房间',
+              '加入后，本机现有的食谱记录、自定义菜和设置会被房间里的内容覆盖。',
+              go, '确认覆盖');
+          } else { go(); }
+        })();
+        break;
+      case 'share-copy-read':
+        copyText(SHARE.readLink(), '只读链接已复制，打开的人只能看');
+        break;
+      case 'share-copy-edit':
+        (function () {
+          var l = SHARE.editLink();
+          if (!l) { toast('这台设备没有编辑权限'); return; }
+          copyText(l, '编辑邀请已复制，只发给家人');
+        })();
+        break;
+      case 'share-pull':
+        SHARE.pull(); toast('正在和云端核对');
+        break;
+      case 'share-leave':
+        openConfirm('退出共享', '退出后不再接收云端更新，本机数据保留，房间本身不会被删除。',
+          function () { SHARE.leave(); }, '退出');
+        break;
+
       case 'close-sheet': closeSheet(); break;
       case 'confirm-yes':
         var fn = window.__confirmYes; closeSheet(); if (fn) fn(); window.__confirmYes = null; break;
@@ -1531,8 +1908,10 @@ body{
 
   /* 启动 */
   seedIfNeeded();
+  SHARE.load();
   renderAll();
-  window.__recipeApp = { state: state, repo: repo, recoState: recoState, renderAll: renderAll, closeSheet: closeSheet };
+  SHARE.autoJoin();
+  window.__recipeApp = { state: state, repo: repo, recoState: recoState, renderAll: renderAll, renderSettings: renderSettings, closeSheet: closeSheet, SHARE: SHARE };
 })();
 </script>
 </body>
