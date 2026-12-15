@@ -45,3 +45,8 @@ app/build/
 # 产物 / 验收截图
 *.apk
 shot-*.png
+
+# 临时浏览器调试配置（图标导出 / 验收用）
+**/.cdp-profile/
+.edge-verify-*/
+*.miora

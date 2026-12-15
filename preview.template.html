@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0b1322">
-<title>每日食谱 v0.0.0.01 · 玻璃拟态</title>
+<title>每日食谱 v__VERSION__ · 玻璃拟态</title>
 <style>
 /* ============================================================
    玻璃拟态风格（StyleKit glassmorphism 规范）
@@ -740,9 +740,9 @@ body.theme-doodle .toast{
   backdrop-filter:none;-webkit-backdrop-filter:none;font-weight:600;
 }
 body.theme-doodle .theme-pick{
-  display:flex;gap:8px;margin-top:12px;
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;
 }
-body.theme-doodle .theme-pick .glass-btn{flex:1}
+body.theme-doodle .theme-pick .glass-btn{width:100%}
 body.theme-doodle .theme-pick .glass-btn.on{
   background:var(--color-marker-yellow);color:var(--color-ink);
   border-color:var(--color-ink);box-shadow:4px 4px 0 var(--color-ink);transform:none;
@@ -753,6 +753,581 @@ body.theme-doodle .theme-pick .glass-btn.on{
   body.theme-doodle .sec-title{font-size:24px}
   body.theme-doodle .mini-btn{padding:3px 6px}
 }
+
+/* 外观风格选择器：2×2 网格，任何主题下都整齐 */
+.theme-pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.theme-pick .glass-btn{width:100%}
+
+/* ============================================================
+   主题三：韩式极简（StyleKit korean-minimal）—— 可切换
+   暖白画布 / 石板蓝文字 / 低饱和粉彩 / 24px 大圆角 /
+   1px 10% 细边 / 几乎不可见的阴影 / 只用 300-500 字重 /
+   不用全大写与宽字距
+   ============================================================ */
+body.theme-korean{
+  --color-slate-blue:#3d4a5c; --color-warm-white:#faf9f7;
+  --color-blush:#d4a5a5; --color-sage:#a8c5b8; --color-sand:#e8d4b8; --color-olive:#b9b08a;
+  --color-blush-deep:#b98585;
+  --text:#3d4a5c; --muted:rgba(61,74,92,0.62);
+  --color-champagne:#b98585;
+  --font-sans:'Pretendard','Apple SD Gothic Neo','PingFang SC',system-ui,-apple-system,sans-serif;
+  --text-display:34px; --leading-display:1.3; --tracking-display:0;
+  --text-heading:26px; --leading-heading:1.4; --tracking-heading:0;
+  --text-subheading:20px; --leading-subheading:1.45;
+  --text-body-lg:16px; --leading-body-lg:1.75;
+  --text-body:14px; --leading-body:1.75;
+  --text-label:12px; --leading-label:1.5; --tracking-label:0;
+  --fw-regular:400; --fw-medium:500; --fw-semibold:500;
+  --radius-cards:24px; --radius-panels:24px; --radius-buttons:16px;
+  --radius-inputs:16px; --radius-pills:999px;
+  --glass-shadow:0 2px 8px rgba(61,74,92,0.04);
+  --glass-shadow-hover:0 6px 20px rgba(61,74,92,0.07);
+  --ease:ease-out; --dur:400ms;
+  --chart-protein:#d4a5a5; --chart-fat:#a8c5b8; --chart-carb:#e8d4b8;
+  --chart-track:rgba(61,74,92,0.08); --chart-empty:rgba(61,74,92,0.10);
+  --chart-focus:#3d4a5c; --chart-value:#3d4a5c;
+  background:#faf9f7;
+}
+html:has(body.theme-korean){background:#faf9f7}
+body.theme-korean{color:var(--text);font-family:var(--font-sans)}
+body.theme-korean .ambient,body.theme-korean .glow{display:none}
+body.theme-korean .phone{background:#faf9f7}
+
+/* 呼吸感卡片 */
+body.theme-korean .glass-panel,body.theme-korean .glass-soft{
+  background:#ffffff;border:1px solid rgba(61,74,92,0.10);border-radius:24px;
+  box-shadow:0 2px 8px rgba(61,74,92,0.04);backdrop-filter:none;-webkit-backdrop-filter:none;
+  transition:background 400ms ease-out,border-color 400ms ease-out,box-shadow 400ms ease-out,transform 400ms ease-out;
+}
+body.theme-korean .glass-panel:hover{
+  background:#ffffff;border-color:rgba(61,74,92,0.14);
+  box-shadow:0 6px 20px rgba(61,74,92,0.07);transform:translateY(-2px);
+}
+body.theme-korean .panel{padding:24px}
+body.theme-korean .content{padding:24px 18px 124px}
+
+/* 顶栏 / 底栏 */
+body.theme-korean .night-nav{background:rgba(250,249,247,0.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(61,74,92,0.08)}
+body.theme-korean .bottomnav{background:rgba(250,249,247,0.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid rgba(61,74,92,0.08)}
+body.theme-korean .brand-title{color:#3d4a5c;font-weight:500;letter-spacing:0}
+body.theme-korean .brand-ver{color:rgba(61,74,92,0.45);letter-spacing:0;font-weight:400}
+body.theme-korean .nav{color:rgba(61,74,92,0.45)}
+body.theme-korean .nav.active{color:#3d4a5c;font-weight:500}
+body.theme-korean .nav:focus-visible{outline:2px solid #d4a5a5;outline-offset:-4px}
+body.theme-korean .nav .ni{font-size:21px}
+
+/* Soft Button：石板蓝填充 / 16px 圆角 / 400ms ease-out */
+body.theme-korean .cta-primary{
+  background:#3d4a5c;color:#faf9f7;border:none;border-radius:16px;
+  padding:13px 26px;font-size:15px;font-weight:400;letter-spacing:0;box-shadow:none;
+  transition:background 400ms ease-out,transform 400ms ease-out,box-shadow 400ms ease-out;
+}
+body.theme-korean .cta-primary:hover{background:#48566b;color:#faf9f7;transform:none;box-shadow:none}
+body.theme-korean .cta-primary:active{background:#313c4c;transform:scale(0.99)}
+body.theme-korean .cta-primary:focus-visible{outline:2px solid #d4a5a5;outline-offset:3px}
+body.theme-korean .glass-btn,body.theme-korean .stepper,body.theme-korean .mini-btn,body.theme-korean .sheet-close{
+  background:#ffffff;border:1px solid rgba(61,74,92,0.10);border-radius:16px;color:#3d4a5c;
+  font-weight:400;box-shadow:none;
+  transition:background 400ms ease-out,color 400ms ease-out,border-color 400ms ease-out;
+}
+body.theme-korean .glass-btn{padding:11px 16px;font-size:14px}
+body.theme-korean .glass-btn:hover{background:rgba(212,165,165,0.10);color:#3d4a5c;border-color:rgba(212,165,165,0.35)}
+body.theme-korean .glass-btn.on{background:rgba(212,165,165,0.18);color:#3d4a5c;border-color:rgba(212,165,165,0.55)}
+body.theme-korean .btn-danger{color:#b98585;border-color:rgba(185,133,133,0.30)}
+body.theme-korean .btn-danger:hover{background:rgba(212,165,165,0.12);border-color:rgba(185,133,133,0.50);color:#a56f6f}
+body.theme-korean .btn-danger.strong{background:rgba(212,165,165,0.22);border-color:rgba(212,165,165,0.60);color:#3d4a5c}
+body.theme-korean .btn-danger.strong:hover{background:rgba(212,165,165,0.34)}
+body.theme-korean .glass-btn:focus-visible,body.theme-korean .nav-arrow:focus-visible,
+body.theme-korean .stepper:focus-visible,body.theme-korean .mini-btn:focus-visible,
+body.theme-korean .sheet-close:focus-visible{outline:2px solid #d4a5a5;outline-offset:2px}
+body.theme-korean .nav-arrow{background:#ffffff;border:1px solid rgba(61,74,92,0.10);color:#3d4a5c;border-radius:999px;box-shadow:none}
+body.theme-korean .nav-arrow:hover{background:rgba(212,165,165,0.12);color:#3d4a5c}
+body.theme-korean .stepper{width:28px;height:28px;font-size:16px;padding:0;border-radius:999px}
+body.theme-korean .stepper:hover{background:rgba(212,165,165,0.14)}
+body.theme-korean .mini-btn{font-size:11px;padding:4px 10px;border-radius:999px}
+body.theme-korean .mini-btn:hover{background:rgba(212,165,165,0.14);color:#3d4a5c}
+body.theme-korean .sheet-close{width:32px;height:32px;padding:0;border-radius:999px;color:#3d4a5c}
+body.theme-korean .sheet-close:hover{background:rgba(212,165,165,0.14);color:#3d4a5c}
+body.theme-korean .theme-toggle{
+  background:#ffffff;border:1px solid rgba(61,74,92,0.10);border-radius:999px;color:#3d4a5c;
+  box-shadow:0 2px 8px rgba(61,74,92,0.04);
+  transition:box-shadow 400ms ease-out,transform 400ms ease-out,background 400ms ease-out;
+}
+body.theme-korean .theme-toggle:hover{background:#ffffff;transform:translateY(-2px);box-shadow:0 6px 20px rgba(61,74,92,0.07)}
+body.theme-korean .theme-toggle:active{transform:scale(0.99)}
+body.theme-korean .theme-toggle:focus-visible{outline:2px solid #d4a5a5;outline-offset:3px}
+
+/* 文字层级 */
+body.theme-korean .label{color:rgba(61,74,92,0.5);letter-spacing:0;font-weight:500}
+body.theme-korean .sec-title{font-size:24px;font-weight:400;letter-spacing:0;color:#3d4a5c;line-height:1.4}
+body.theme-korean .panel-title{font-size:16px;font-weight:500;color:#3d4a5c}
+body.theme-korean .hint,body.theme-korean .muted,body.theme-korean .note{color:rgba(61,74,92,0.62)}
+body.theme-korean .accent{color:#b98585}
+/* Pastel Chip */
+body.theme-korean .pill,body.theme-korean .tag,body.theme-korean .src{
+  border:none;border-radius:999px;font-size:12px;font-weight:500;padding:3px 11px;letter-spacing:0;
+  background:rgba(212,165,165,0.12);color:#3d4a5c;
+}
+body.theme-korean .tag{background:rgba(168,197,184,0.18)}
+body.theme-korean .src{background:rgba(232,212,184,0.28)}
+body.theme-korean .src.warn{background:rgba(185,176,138,0.20);color:rgba(61,74,92,0.70)}
+
+/* 日期条 */
+body.theme-korean .datebar{padding:12px 14px;margin-bottom:24px}
+body.theme-korean .datebox .d{font-size:17px;font-weight:500;color:#3d4a5c}
+body.theme-korean .datebox .s{color:rgba(61,74,92,0.52);letter-spacing:0;font-size:12px}
+
+/* 日历 */
+body.theme-korean .cal-cell{border-radius:12px;color:#3d4a5c}
+body.theme-korean .cal-cell:hover:not(.blank){background:rgba(61,74,92,0.05)}
+body.theme-korean .cal-cell.out{color:rgba(61,74,92,0.28)}
+body.theme-korean .cal-cell.today{border-color:rgba(212,165,165,0.70)}
+body.theme-korean .cal-cell.sel{background:#3d4a5c;color:#faf9f7;font-weight:500}
+body.theme-korean .cal-cell.sel:hover{background:#48566b}
+body.theme-korean .cal-cell .dot{background:#d4a5a5}
+body.theme-korean .cal-cell.sel .dot{background:#faf9f7}
+body.theme-korean .cal-dow{color:rgba(61,74,92,0.5);letter-spacing:0}
+body.theme-korean .year-cell,body.theme-korean .month-cell{
+  background:#ffffff;border:1px solid rgba(61,74,92,0.10);border-radius:16px;color:#3d4a5c;font-weight:400;
+}
+body.theme-korean .year-cell:hover,body.theme-korean .month-cell:hover{background:rgba(212,165,165,0.10);color:#3d4a5c}
+body.theme-korean .year-cell.sel,body.theme-korean .month-cell.sel{background:#3d4a5c;color:#faf9f7;border-color:#3d4a5c;font-weight:500}
+body.theme-korean .cal-summary{background:rgba(212,165,165,0.10);border:1px solid rgba(212,165,165,0.30);border-radius:16px}
+body.theme-korean .cal-summary .cs-d{color:#3d4a5c;font-weight:500}
+body.theme-korean .cal-summary .cs-s{color:#b98585}
+body.theme-korean .cal-crumb{color:rgba(61,74,92,0.55)}
+body.theme-korean .cal-crumb b.on{color:#b98585}
+body.theme-korean .cal-hint{color:rgba(61,74,92,0.55)}
+body.theme-korean .cal-title-wrap .cal-title{color:#3d4a5c;font-weight:500}
+body.theme-korean .cal-title-wrap .cal-title:hover{background:rgba(61,74,92,0.05)}
+body.theme-korean .cal-title-wrap .cal-month-title{color:#3d4a5c;font-weight:500}
+body.theme-korean .cal-cell .today-tag{color:#b98585}
+body.theme-korean .cal-cell.sel .today-tag{color:#faf9f7}
+body.theme-korean .cal-legend{color:rgba(61,74,92,0.55)}
+body.theme-korean .cal-legend i{background:#d4a5a5}
+
+/* 热量推荐 */
+body.theme-korean .reco-result{background:rgba(168,197,184,0.12);border:1px solid rgba(168,197,184,0.40);border-radius:16px}
+body.theme-korean .reco-result .rr-cap{color:rgba(61,74,92,0.55);letter-spacing:0}
+body.theme-korean .reco-result .rr-big{color:#3d4a5c;font-weight:500}
+body.theme-korean .reco-result .rr-big .unit{color:rgba(61,74,92,0.55)}
+body.theme-korean .reco-result .rr-empty{color:rgba(61,74,92,0.6)}
+body.theme-korean .reco-range{font-weight:400}
+body.theme-korean .reco-stats div{background:#ffffff;border:1px solid rgba(61,74,92,0.08);border-radius:14px}
+body.theme-korean .reco-stats b{font-weight:500}
+body.theme-korean .reco-note{color:rgba(61,74,92,0.55)}
+body.theme-korean .link-btn{color:#b98585}
+
+/* 菜品卡 */
+body.theme-korean .meal-head .t{font-weight:500}
+body.theme-korean .meal-head .kcal{color:#b98585}
+body.theme-korean .dish{border-left:3px solid rgba(212,165,165,0.55);padding-left:11px}
+body.theme-korean .dish .name{font-weight:500}
+body.theme-korean .dish .meta{color:rgba(61,74,92,0.55)}
+body.theme-korean .serv-row .lbl{color:rgba(61,74,92,0.55)}
+body.theme-korean .serv-num,body.theme-korean .subtotal{font-weight:500;color:#3d4a5c}
+body.theme-korean .icon-btn{color:rgba(61,74,92,0.5)}
+body.theme-korean .icon-btn:hover{color:#3d4a5c}
+
+/* 统计 */
+body.theme-korean .hero{background:#ffffff;border:1px solid rgba(61,74,92,0.08);border-radius:24px}
+body.theme-korean .hero .num{color:#3d4a5c;font-weight:500}
+body.theme-korean .hero .unit{color:rgba(61,74,92,0.55)}
+body.theme-korean .hero .track{background:rgba(61,74,92,0.08)}
+body.theme-korean .hero .fill{background:#d4a5a5}
+body.theme-korean .track{background:rgba(61,74,92,0.08)}
+body.theme-korean .fill{background:#a8c5b8}
+body.theme-korean .fill.over{background:#d4a5a5}
+body.theme-korean .bar-top{color:rgba(61,74,92,0.55)}
+body.theme-korean .bar-top b{color:#3d4a5c;font-weight:500}
+body.theme-korean .leg{color:rgba(61,74,92,0.6)}
+body.theme-korean .leg .pc{color:#3d4a5c;font-weight:500}
+body.theme-korean .week{border-bottom:1px solid rgba(61,74,92,0.10)}
+body.theme-korean .col .b{background:rgba(168,197,184,0.75)}
+body.theme-korean .col.today .b{background:#d4a5a5}
+body.theme-korean .col .day{color:rgba(61,74,92,0.5)}
+body.theme-korean .col.today .day{color:#3d4a5c;font-weight:500}
+body.theme-korean .col .v{color:rgba(61,74,92,0.5)}
+
+/* 建议 */
+body.theme-korean .intro{color:rgba(61,74,92,0.6)}
+body.theme-korean .advice .t{font-weight:500}
+body.theme-korean .advice .d{color:rgba(61,74,92,0.62)}
+body.theme-korean .advice.warn{border-left:2px solid #d4a5a5}
+body.theme-korean .advice.tip .t{color:#b98585}
+body.theme-korean .disclaimer{border-top:1px solid rgba(61,74,92,0.10);color:rgba(61,74,92,0.5)}
+
+/* Gentle Input */
+body.theme-korean .glass-input,body.theme-korean .area{
+  background:#ffffff;border:1px solid rgba(61,74,92,0.12);border-radius:16px;color:#3d4a5c;
+  padding:12px 16px;font-size:14px;
+  transition:border-color 400ms ease-out,box-shadow 400ms ease-out;
+}
+body.theme-korean .area{border-radius:16px;min-height:110px;padding:10px 12px;font-size:12px}
+body.theme-korean .glass-input::placeholder{color:rgba(61,74,92,0.35)}
+body.theme-korean .glass-input:focus,body.theme-korean .area:focus{
+  outline:none;border-color:rgba(61,74,92,0.40);box-shadow:0 0 0 3px rgba(212,165,165,0.15);
+}
+body.theme-korean .group-label{color:rgba(61,74,92,0.5);letter-spacing:0;font-weight:500}
+body.theme-korean .ing-row,body.theme-korean .ing-lib-row,body.theme-korean .custom-row{border-bottom:1px solid rgba(61,74,92,0.08)}
+body.theme-korean .ing-row{color:#3d4a5c}
+body.theme-korean .ing-row .amt,body.theme-korean .il-kcal{color:#b98585;font-weight:500}
+body.theme-korean .il-name{color:#3d4a5c;font-weight:500}
+body.theme-korean .il-sub{color:rgba(61,74,92,0.55)}
+body.theme-korean .il-kcal small{color:rgba(61,74,92,0.5)}
+body.theme-korean .custom-row .nm{font-weight:500}
+body.theme-korean .custom-row .kc{color:rgba(61,74,92,0.55)}
+body.theme-korean .empty .t{font-weight:500}
+body.theme-korean .empty .d{color:rgba(61,74,92,0.6)}
+body.theme-korean .footer{color:rgba(61,74,92,0.4);letter-spacing:0}
+body.theme-korean .reco-sample{background:rgba(168,197,184,0.10);border:1px dashed rgba(61,74,92,0.16);color:rgba(61,74,92,0.66)}
+body.theme-korean #ingImportFile{color:rgba(61,74,92,0.6)}
+body.theme-korean #ingImportFile::file-selector-button{border:1px solid rgba(61,74,92,0.12);background:#ffffff;color:#3d4a5c;border-radius:16px}
+
+/* 共享 */
+body.theme-korean .share-code{color:#3d4a5c;text-shadow:none;letter-spacing:2px;font-weight:500}
+body.theme-korean .share-line{color:rgba(61,74,92,0.6)}
+body.theme-korean .share-line i{background:rgba(61,74,92,0.25)}
+body.theme-korean .share-line.ok i{background:#a8c5b8;box-shadow:none}
+body.theme-korean .share-line.warn i{background:#e8d4b8}
+body.theme-korean .share-line.bad i{background:#d4a5a5}
+body.theme-korean .share-line.bad{background:transparent;color:#b98585}
+
+/* 弹层 */
+body.theme-korean .sheet-backdrop{background:rgba(61,74,92,0.24);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+body.theme-korean .sheet{
+  background:#ffffff;border:1px solid rgba(61,74,92,0.10);border-bottom:none;
+  border-radius:24px 24px 0 0;box-shadow:0 -10px 40px rgba(61,74,92,0.08);
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+body.theme-korean .sheet-head{background:linear-gradient(180deg,#ffffff 75%,rgba(255,255,255,0))}
+body.theme-korean .sheet-head .st{font-weight:500;color:#3d4a5c}
+body.theme-korean .pick{background:#ffffff;border:1px solid rgba(61,74,92,0.10);border-radius:16px}
+body.theme-korean .pick:hover{background:rgba(212,165,165,0.08);border-color:rgba(212,165,165,0.40)}
+body.theme-korean .pick .pn b{font-weight:500}
+body.theme-korean .pick .pn span{color:rgba(61,74,92,0.55)}
+body.theme-korean .pick .pk{color:#b98585}
+body.theme-korean .field label{color:rgba(61,74,92,0.55);letter-spacing:0}
+body.theme-korean .toast{background:#3d4a5c;color:#faf9f7;border:none;border-radius:999px;box-shadow:0 6px 20px rgba(61,74,92,0.18);font-weight:400;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.theme-korean .confirm-warn{background:rgba(212,165,165,0.12);border:1px solid rgba(212,165,165,0.35);color:#3d4a5c}
+body.theme-korean .confirm-msg{color:#3d4a5c}
+body.theme-korean .theme-pick .glass-btn.on{background:rgba(212,165,165,0.22);border-color:rgba(212,165,165,0.60)}
+
+/* ============================================================
+   主题四：可爱极简（StyleKit cute-minimal）—— 可切换
+   暖白底 / 粉色主色 / 全圆角药丸 / 柔粉阴影 / 圆润字重 /
+   hover 1.05、active 0.95 的弹跳交互
+   ============================================================ */
+body.theme-cute{
+  --color-pink:#f9a8d4; --color-warm-white:#fff7ed; --color-lavender:#a78bfa;
+  --color-sky:#67e8f9; --color-butter:#fde68a; --color-deep-pink:#f47abd;
+  --text:#57534e; --muted:rgba(87,83,78,0.62);
+  --color-champagne:#f47abd;
+  --font-sans:'Nunito','Segoe UI','PingFang SC',system-ui,-apple-system,sans-serif;
+  --text-display:34px; --leading-display:1.25; --tracking-display:0;
+  --text-heading:26px; --leading-heading:1.35; --tracking-heading:0;
+  --text-subheading:20px; --leading-subheading:1.45;
+  --text-body-lg:17px; --leading-body-lg:1.7;
+  --text-body:15px; --leading-body:1.7;
+  --text-label:13px; --leading-label:1.5; --tracking-label:0.04em;
+  --fw-regular:400; --fw-medium:500; --fw-semibold:700;
+  --radius-cards:24px; --radius-panels:32px; --radius-buttons:999px;
+  --radius-inputs:999px; --radius-pills:999px;
+  --glass-shadow:0 4px 12px rgba(249,168,212,0.18);
+  --glass-shadow-hover:0 8px 24px rgba(249,168,212,0.28);
+  --ease:cubic-bezier(0.34,1.56,0.64,1); --dur:200ms;
+  --chart-protein:#f9a8d4; --chart-fat:#a78bfa; --chart-carb:#fde68a;
+  --chart-track:rgba(87,83,78,0.08); --chart-empty:rgba(87,83,78,0.10);
+  --chart-focus:#57534e; --chart-value:#f47abd;
+  background:#fff7ed;
+}
+html:has(body.theme-cute){background:#fff7ed}
+body.theme-cute{color:var(--text);font-family:var(--font-sans)}
+body.theme-cute .ambient,body.theme-cute .glow{display:none}
+body.theme-cute .phone{background:#fff7ed}
+
+/* Soft Card */
+body.theme-cute .glass-panel,body.theme-cute .glass-soft{
+  background:#ffffff;border:1px solid #fbcfe8;border-radius:24px;
+  box-shadow:0 4px 12px rgba(249,168,212,0.18);backdrop-filter:none;-webkit-backdrop-filter:none;
+  transition:transform 200ms cubic-bezier(0.34,1.56,0.64,1),box-shadow 200ms cubic-bezier(0.34,1.56,0.64,1);
+}
+body.theme-cute .glass-panel:hover{
+  background:#ffffff;border-color:#fbcfe8;
+  box-shadow:0 8px 24px rgba(249,168,212,0.28);transform:translateY(-4px);
+}
+body.theme-cute .panel{padding:22px}
+body.theme-cute .content{padding:24px 18px 124px}
+
+/* 顶栏 / 底栏 */
+body.theme-cute .night-nav{background:rgba(255,247,237,0.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #fbcfe8}
+body.theme-cute .bottomnav{background:rgba(255,247,237,0.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid #fbcfe8}
+body.theme-cute .brand-title{color:#57534e;font-weight:700;letter-spacing:0}
+body.theme-cute .brand-ver{color:#f47abd;letter-spacing:0.04em;font-weight:500}
+body.theme-cute .nav{color:rgba(87,83,78,0.45)}
+body.theme-cute .nav.active{color:#f47abd;font-weight:700}
+body.theme-cute .nav:focus-visible{outline:2px solid #f9a8d4;outline-offset:-4px}
+
+/* Bouncy Button：粉色填充 / 全圆角 / 带回弹的曲线 */
+body.theme-cute .cta-primary{
+  background:#f9a8d4;color:#ffffff;border:none;border-radius:999px;
+  padding:12px 24px;font-size:16px;font-weight:700;letter-spacing:0;
+  box-shadow:0 4px 12px rgba(249,168,212,0.35);
+  transition:transform 200ms cubic-bezier(0.34,1.56,0.64,1),box-shadow 200ms cubic-bezier(0.34,1.56,0.64,1),background 200ms ease;
+}
+body.theme-cute .cta-primary:hover{background:#f9a8d4;color:#ffffff;transform:scale(1.05);box-shadow:0 8px 24px rgba(249,168,212,0.45)}
+body.theme-cute .cta-primary:active{transform:scale(0.95)}
+body.theme-cute .cta-primary:focus-visible{outline:2px solid #a78bfa;outline-offset:3px}
+body.theme-cute .glass-btn,body.theme-cute .stepper,body.theme-cute .mini-btn,body.theme-cute .sheet-close{
+  background:#ffffff;border:1px solid #fbcfe8;border-radius:999px;color:#57534e;font-weight:500;
+  box-shadow:0 4px 12px rgba(249,168,212,0.18);
+  transition:transform 200ms cubic-bezier(0.34,1.56,0.64,1),background 200ms ease,box-shadow 200ms ease,border-color 200ms ease;
+}
+body.theme-cute .glass-btn{padding:11px 18px;font-size:14px}
+body.theme-cute .glass-btn:hover{background:#ffffff;border-color:#f9a8d4;color:#57534e;transform:scale(1.03);box-shadow:0 8px 24px rgba(249,168,212,0.28)}
+body.theme-cute .glass-btn:active{transform:scale(0.95)}
+body.theme-cute .glass-btn.on{background:rgba(249,168,212,0.18);border-color:#f9a8d4;color:#57534e}
+body.theme-cute .nav-arrow{background:#ffffff;border:1px solid #fbcfe8;color:#57534e;border-radius:999px;box-shadow:0 4px 12px rgba(249,168,212,0.18);transition:transform 200ms cubic-bezier(0.34,1.56,0.64,1),background 200ms ease}
+body.theme-cute .nav-arrow:hover{background:rgba(249,168,212,0.14);color:#57534e;transform:scale(1.05)}
+body.theme-cute .nav-arrow:active{transform:scale(0.95)}
+body.theme-cute .stepper{width:28px;height:28px;font-size:16px;padding:0}
+body.theme-cute .stepper:hover{background:rgba(249,168,212,0.16)}
+body.theme-cute .mini-btn{font-size:11px;padding:4px 10px;box-shadow:none;background:rgba(167,139,250,0.12);border-color:transparent;color:#57534e}
+body.theme-cute .mini-btn:hover{background:rgba(167,139,250,0.20);color:#57534e}
+body.theme-cute .sheet-close{width:32px;height:32px;padding:0}
+body.theme-cute .sheet-close:hover{background:#ffffff;color:#57534e;transform:rotate(6deg) scale(1.08)}
+body.theme-cute .btn-danger{color:#c0559a;border-color:#fbcfe8}
+body.theme-cute .btn-danger:hover{background:rgba(249,168,212,0.12);border-color:#f9a8d4;color:#c0559a}
+body.theme-cute .btn-danger.strong{background:rgba(249,168,212,0.20);border-color:#f9a8d4;color:#b64f87}
+body.theme-cute .btn-danger.strong:hover{background:rgba(249,168,212,0.30)}
+body.theme-cute .glass-btn:focus-visible,body.theme-cute .nav-arrow:focus-visible,
+body.theme-cute .stepper:focus-visible,body.theme-cute .mini-btn:focus-visible,
+body.theme-cute .sheet-close:focus-visible{outline:2px solid #a78bfa;outline-offset:2px}
+body.theme-cute .theme-toggle{
+  background:#ffffff;border:1px solid #fbcfe8;border-radius:999px;color:#f47abd;
+  box-shadow:0 4px 12px rgba(249,168,212,0.22);
+  transition:transform 200ms cubic-bezier(0.34,1.56,0.64,1),box-shadow 200ms ease;
+}
+body.theme-cute .theme-toggle:hover{background:#ffffff;transform:rotate(6deg) scale(1.08);box-shadow:0 8px 24px rgba(249,168,212,0.32)}
+body.theme-cute .theme-toggle:active{transform:scale(0.95)}
+body.theme-cute .theme-toggle:focus-visible{outline:2px solid #a78bfa;outline-offset:3px}
+
+/* 文字层级 */
+body.theme-cute .label{color:rgba(87,83,78,0.55);font-weight:500}
+body.theme-cute .sec-title{font-size:24px;font-weight:700;color:#57534e;letter-spacing:0}
+body.theme-cute .panel-title{font-size:17px;font-weight:700;color:#57534e}
+body.theme-cute .hint,body.theme-cute .muted,body.theme-cute .note{color:rgba(87,83,78,0.62)}
+body.theme-cute .accent{color:#f47abd}
+/* Pastel Chip */
+body.theme-cute .pill,body.theme-cute .tag,body.theme-cute .src{
+  border:none;border-radius:999px;font-size:12px;font-weight:500;padding:3px 11px;
+  background:rgba(249,168,212,0.15);color:#f47abd;
+}
+body.theme-cute .tag{background:rgba(167,139,250,0.15);color:#7c5fd9}
+body.theme-cute .src{background:rgba(103,232,249,0.18);color:#2b8fa3}
+body.theme-cute .src.warn{background:rgba(253,230,138,0.40);color:#a37d1f}
+
+/* 日期条 */
+body.theme-cute .datebar{padding:12px 14px;margin-bottom:24px}
+body.theme-cute .datebox .d{font-size:17px;font-weight:700;color:#57534e}
+body.theme-cute .datebox .s{color:#f47abd;letter-spacing:0.02em;font-size:12px}
+
+/* 日历 */
+body.theme-cute .cal-cell{border-radius:999px;color:#57534e}
+body.theme-cute .cal-cell:hover:not(.blank){background:rgba(249,168,212,0.14)}
+body.theme-cute .cal-cell.out{color:rgba(87,83,78,0.28)}
+body.theme-cute .cal-cell.today{border-color:#f9a8d4}
+body.theme-cute .cal-cell.sel{background:#f9a8d4;color:#ffffff;font-weight:700}
+body.theme-cute .cal-cell.sel:hover{background:#f47abd}
+body.theme-cute .cal-cell .dot{background:#a78bfa}
+body.theme-cute .cal-cell.sel .dot{background:#ffffff}
+body.theme-cute .cal-dow{color:rgba(87,83,78,0.5);letter-spacing:0}
+body.theme-cute .year-cell,body.theme-cute .month-cell{background:#ffffff;border:1px solid #fbcfe8;border-radius:20px;color:#57534e;font-weight:500}
+body.theme-cute .year-cell:hover,body.theme-cute .month-cell:hover{background:rgba(249,168,212,0.12);color:#57534e}
+body.theme-cute .year-cell.sel,body.theme-cute .month-cell.sel{background:#f9a8d4;color:#ffffff;border-color:#f9a8d4;font-weight:700}
+body.theme-cute .cal-summary{background:rgba(249,168,212,0.10);border:1px solid #fbcfe8;border-radius:20px}
+body.theme-cute .cal-summary .cs-d{color:#57534e;font-weight:700}
+body.theme-cute .cal-summary .cs-s{color:#f47abd}
+body.theme-cute .cal-crumb{color:rgba(87,83,78,0.55)}
+body.theme-cute .cal-crumb b.on{color:#f47abd}
+body.theme-cute .cal-hint{color:rgba(87,83,78,0.55)}
+body.theme-cute .cal-title-wrap .cal-title{color:#57534e;font-weight:700}
+body.theme-cute .cal-title-wrap .cal-title:hover{background:rgba(249,168,212,0.14)}
+body.theme-cute .cal-title-wrap .cal-month-title{color:#f47abd;font-weight:700}
+body.theme-cute .cal-cell .today-tag{color:#f47abd}
+body.theme-cute .cal-cell.sel .today-tag{color:#ffffff}
+body.theme-cute .cal-legend{color:rgba(87,83,78,0.55)}
+body.theme-cute .cal-legend i{background:#a78bfa}
+
+/* 热量推荐 */
+body.theme-cute .reco-result{background:rgba(249,168,212,0.10);border:1px solid #fbcfe8;border-radius:20px}
+body.theme-cute .reco-result .rr-cap{color:rgba(87,83,78,0.55)}
+body.theme-cute .reco-result .rr-big{color:#f47abd;font-weight:700}
+body.theme-cute .reco-result .rr-big .unit{color:rgba(87,83,78,0.55)}
+body.theme-cute .reco-result .rr-empty{color:rgba(87,83,78,0.6)}
+body.theme-cute .reco-range{font-weight:500}
+body.theme-cute .reco-stats div{background:#ffffff;border:1px solid #fbcfe8;border-radius:16px}
+body.theme-cute .reco-stats b{font-weight:700}
+body.theme-cute .reco-note{color:rgba(87,83,78,0.55)}
+body.theme-cute .link-btn{color:#f47abd}
+
+/* 菜品卡 */
+body.theme-cute .meal-head .t{font-weight:700}
+body.theme-cute .meal-head .kcal{color:#f47abd}
+body.theme-cute .dish{border-left:3px solid rgba(249,168,212,0.60);padding-left:11px}
+body.theme-cute .dish .name{font-weight:700}
+body.theme-cute .dish .meta{color:rgba(87,83,78,0.55)}
+body.theme-cute .serv-row .lbl{color:rgba(87,83,78,0.55)}
+body.theme-cute .serv-num{font-weight:700}
+body.theme-cute .subtotal{color:#f47abd;font-weight:700}
+body.theme-cute .icon-btn{color:rgba(87,83,78,0.5)}
+body.theme-cute .icon-btn:hover{color:#f47abd}
+
+/* 统计 */
+body.theme-cute .hero{background:#ffffff;border:1px solid #fbcfe8;border-radius:24px}
+body.theme-cute .hero .num{color:#f47abd;font-weight:700}
+body.theme-cute .hero .unit{color:rgba(87,83,78,0.55)}
+body.theme-cute .hero .track{background:rgba(249,168,212,0.20)}
+body.theme-cute .hero .fill{background:#f9a8d4}
+body.theme-cute .track{background:rgba(87,83,78,0.08)}
+body.theme-cute .fill{background:#a78bfa}
+body.theme-cute .fill.over{background:#f9a8d4}
+body.theme-cute .bar-top{color:rgba(87,83,78,0.55)}
+body.theme-cute .bar-top b{color:#57534e;font-weight:700}
+body.theme-cute .leg{color:rgba(87,83,78,0.6)}
+body.theme-cute .leg .pc{color:#57534e;font-weight:700}
+body.theme-cute .week{border-bottom:1px solid #fbcfe8}
+body.theme-cute .col .b{background:#f9a8d4;border-radius:8px 8px 0 0}
+body.theme-cute .col.today .b{background:#f47abd}
+body.theme-cute .col .day{color:rgba(87,83,78,0.5)}
+body.theme-cute .col.today .day{color:#f47abd;font-weight:700}
+body.theme-cute .col .v{color:rgba(87,83,78,0.5)}
+
+/* 建议 */
+body.theme-cute .intro{color:rgba(87,83,78,0.6)}
+body.theme-cute .advice .t{font-weight:700}
+body.theme-cute .advice .d{color:rgba(87,83,78,0.62)}
+body.theme-cute .advice.warn{border-left:2px solid #f9a8d4}
+body.theme-cute .advice.tip .t{color:#f47abd}
+body.theme-cute .disclaimer{border-top:1px solid #fbcfe8;color:rgba(87,83,78,0.5)}
+
+/* Pill Input */
+body.theme-cute .glass-input,body.theme-cute .area{
+  background:#ffffff;border:1px solid #fbcfe8;border-radius:999px;color:#57534e;
+  padding:12px 18px;font-size:15px;
+  transition:border-color 200ms ease,box-shadow 200ms ease;
+}
+body.theme-cute .area{border-radius:20px;min-height:110px;padding:12px 14px;font-size:12px}
+body.theme-cute .field .glass-input{padding:10px 14px;font-size:13px}
+body.theme-cute .glass-input::placeholder{color:rgba(244,122,189,0.55)}
+body.theme-cute .glass-input:focus,body.theme-cute .area:focus{
+  outline:none;border-color:#f9a8d4;box-shadow:0 0 0 3px rgba(249,168,212,0.20);
+}
+body.theme-cute .group-label{color:rgba(87,83,78,0.55);letter-spacing:0.04em;font-weight:500}
+body.theme-cute .ing-row,body.theme-cute .ing-lib-row,body.theme-cute .custom-row{border-bottom:1px solid rgba(87,83,78,0.08)}
+body.theme-cute .ing-row{color:#57534e}
+body.theme-cute .ing-row .amt,body.theme-cute .il-kcal{color:#f47abd;font-weight:700}
+body.theme-cute .il-name{color:#57534e;font-weight:500}
+body.theme-cute .il-sub{color:rgba(87,83,78,0.55)}
+body.theme-cute .il-kcal small{color:rgba(87,83,78,0.5);font-weight:400}
+body.theme-cute .custom-row .nm{font-weight:500}
+body.theme-cute .custom-row .kc{color:rgba(87,83,78,0.55)}
+body.theme-cute .empty .t{font-weight:700}
+body.theme-cute .empty .d{color:rgba(87,83,78,0.6)}
+body.theme-cute .footer{color:rgba(87,83,78,0.4)}
+body.theme-cute .reco-sample{background:rgba(249,168,212,0.08);border:1px dashed #fbcfe8;color:rgba(87,83,78,0.66)}
+body.theme-cute #ingImportFile{color:rgba(87,83,78,0.6)}
+body.theme-cute #ingImportFile::file-selector-button{border:1px solid #fbcfe8;background:#ffffff;color:#57534e;border-radius:999px}
+
+/* 共享 */
+body.theme-cute .share-code{color:#f47abd;text-shadow:none;letter-spacing:2px;font-weight:700}
+body.theme-cute .share-line{color:rgba(87,83,78,0.6)}
+body.theme-cute .share-line i{background:rgba(87,83,78,0.2)}
+body.theme-cute .share-line.ok i{background:#67e8f9;box-shadow:none}
+body.theme-cute .share-line.warn i{background:#fde68a}
+body.theme-cute .share-line.bad i{background:#f47abd}
+body.theme-cute .share-line.bad{background:transparent;color:#f47abd}
+
+/* 弹层 */
+body.theme-cute .sheet-backdrop{background:rgba(87,83,78,0.25);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+body.theme-cute .sheet{
+  background:#ffffff;border:1px solid #fbcfe8;border-bottom:none;
+  border-radius:32px 32px 0 0;box-shadow:0 -10px 40px rgba(249,168,212,0.22);
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+body.theme-cute .sheet-head{background:linear-gradient(180deg,#ffffff 75%,rgba(255,255,255,0))}
+body.theme-cute .sheet-head .st{font-weight:700;color:#57534e}
+body.theme-cute .pick{background:#ffffff;border:1px solid #fbcfe8;border-radius:20px}
+body.theme-cute .pick:hover{background:rgba(249,168,212,0.10);border-color:#f9a8d4}
+body.theme-cute .pick .pn b{font-weight:700}
+body.theme-cute .pick .pn span{color:rgba(87,83,78,0.55)}
+body.theme-cute .pick .pk{color:#f47abd}
+body.theme-cute .field label{color:rgba(87,83,78,0.55)}
+body.theme-cute .toast{background:#f9a8d4;color:#ffffff;border:none;border-radius:999px;box-shadow:0 6px 20px rgba(249,168,212,0.35);font-weight:500;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.theme-cute .confirm-warn{background:rgba(249,168,212,0.14);border:1px solid #fbcfe8;color:#57534e}
+body.theme-cute .confirm-msg{color:#57534e}
+body.theme-cute .theme-pick .glass-btn.on{background:rgba(249,168,212,0.20);border-color:#f9a8d4;transform:none}
+
+/* ---------- 记一餐：记录日期选择按钮（随主题变化） ---------- */
+.add-date-block{margin-bottom:4px}
+.add-date-btn{
+  display:flex;align-items:center;gap:12px;width:100%;margin-top:8px;
+  padding:12px 14px;border-radius:var(--radius-buttons);
+  border:1px solid var(--color-glass-border);background:rgba(255,255,255,0.06);
+  color:var(--text);font-family:inherit;text-align:left;cursor:pointer;
+  transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease),transform var(--dur) var(--ease);
+}
+.add-date-btn:hover{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.30)}
+.add-date-btn:focus-visible{outline:2px solid var(--color-moonlight);outline-offset:2px}
+.add-date-btn .adb-ic{font-size:20px;line-height:1;flex:none}
+.add-date-btn .adb-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.add-date-btn .adb-main{font-size:15px;font-weight:var(--fw-semibold);color:var(--text);line-height:1.35}
+.add-date-btn .adb-sub{font-size:12px;color:var(--muted);line-height:1.4}
+.add-date-btn .adb-arrow{flex:none;font-size:20px;color:var(--muted);line-height:1}
+
+body.theme-doodle .add-date-btn{
+  background:var(--color-cream);border:2px dashed var(--color-ink);border-radius:2px;
+  box-shadow:4px 4px 0 var(--color-marker-teal);
+  transition:background 150ms linear,transform 150ms linear,box-shadow 150ms linear;
+}
+body.theme-doodle .add-date-btn:hover{background:var(--color-ink);transform:translate(-1px,-2px) rotate(-0.6deg);box-shadow:6px 6px 0 var(--color-marker-red)}
+body.theme-doodle .add-date-btn:active{transform:translate(1px,1px)}
+body.theme-doodle .add-date-btn:focus-visible{outline:2px dashed var(--color-ink);outline-offset:3px}
+body.theme-doodle .add-date-btn .adb-main{font-family:var(--font-display);font-weight:800;letter-spacing:0.02em;color:var(--color-ink)}
+body.theme-doodle .add-date-btn .adb-sub,body.theme-doodle .add-date-btn .adb-arrow{color:var(--color-ink)}
+body.theme-doodle .add-date-btn:hover .adb-main,body.theme-doodle .add-date-btn:hover .adb-sub,body.theme-doodle .add-date-btn:hover .adb-arrow{color:var(--color-cream)}
+
+body.theme-korean .add-date-btn{
+  background:#ffffff;border:1px solid rgba(61,74,92,0.10);border-radius:16px;
+  box-shadow:0 2px 8px rgba(61,74,92,0.04);
+  transition:background 400ms ease-out,border-color 400ms ease-out,box-shadow 400ms ease-out;
+}
+body.theme-korean .add-date-btn:hover{background:#ffffff;border-color:rgba(212,165,165,0.45);box-shadow:0 6px 20px rgba(61,74,92,0.07)}
+body.theme-korean .add-date-btn:focus-visible{outline:2px solid #d4a5a5;outline-offset:2px}
+body.theme-korean .add-date-btn .adb-main{color:#3d4a5c;font-weight:500}
+body.theme-korean .add-date-btn .adb-sub,body.theme-korean .add-date-btn .adb-arrow{color:rgba(61,74,92,0.55)}
+
+body.theme-cute .add-date-btn{
+  background:#ffffff;border:1px solid #fbcfe8;border-radius:18px;
+  box-shadow:0 4px 12px rgba(249,168,212,0.18);
+  transition:transform 200ms cubic-bezier(0.34,1.56,0.64,1),box-shadow 200ms ease,border-color 200ms ease;
+}
+body.theme-cute .add-date-btn:hover{background:#ffffff;border-color:#f9a8d4;transform:translateY(-2px);box-shadow:0 8px 24px rgba(249,168,212,0.28)}
+body.theme-cute .add-date-btn:active{transform:scale(0.97)}
+body.theme-cute .add-date-btn:focus-visible{outline:2px solid #a78bfa;outline-offset:2px}
+body.theme-cute .add-date-btn .adb-main{color:#57534e;font-weight:700}
+body.theme-cute .add-date-btn .adb-sub,body.theme-cute .add-date-btn .adb-arrow{color:rgba(87,83,78,0.6)}
+
+@media(max-width:420px){
+  body.theme-korean .glass-btn{padding:10px 12px;font-size:13px}
+  body.theme-korean .cta-primary{padding:11px 18px;font-size:14px}
+  body.theme-korean .sec-title{font-size:22px}
+  body.theme-korean .mini-btn{padding:3px 8px}
+  body.theme-cute .glass-btn{padding:9px 12px;font-size:13px}
+  body.theme-cute .cta-primary{padding:10px 18px;font-size:14px}
+  body.theme-cute .sec-title{font-size:22px}
+  body.theme-cute .mini-btn{padding:3px 8px}
+}
 </style>
 </head>
 <body>
@@ -762,7 +1337,7 @@ body.theme-doodle .theme-pick .glass-btn.on{
   <header class="night-nav">
     <div>
       <div class="brand-title">每日食谱</div>
-      <div class="brand-ver">v0.0.0.01</div>
+      <div class="brand-ver">v__VERSION__</div>
     </div>
     <div style="display:flex;align-items:center;gap:8px">
       <button class="theme-toggle" data-act="toggle-theme" aria-label="切换外观风格" title="切换外观风格">🎨</button>
@@ -802,7 +1377,7 @@ body.theme-doodle .theme-pick .glass-btn.on{
     <section class="page" id="page-settings">
       <div class="sec-title">设置</div>
       <div id="settingsBody"></div>
-      <div class="footer">每日食谱 · v0.0.0.01</div>
+      <div class="footer">每日食谱 · v__VERSION__</div>
     </section>
   </main>
 
@@ -834,22 +1409,32 @@ body.theme-doodle .theme-pick .glass-btn.on{
   catch (e) { storage = C.createMemoryStorage(); }
   var repo = new C.Repository(storage);
 
-  var state = { date: C.todayStr(), tab: 'recipe', cat: 'ALL', cuisine: 'ALL', q: '', ingQ: '', addMeal: C.suggestCurrentMeal() };
+  var state = { date: C.todayStr(), tab: 'recipe', cat: 'ALL', cuisine: 'ALL', q: '', ingQ: '', addMeal: C.suggestCurrentMeal(), addDate: C.todayStr() };
 
-  /* ---------- 主题：glass（默认）/ doodle，持久化在本机 ---------- */
+  /* ---------- 主题：glass（默认）/ doodle / korean / cute，持久化在本机 ---------- */
   var THEME_KEY = 'recipe_theme_v1';
-  var THEME_TITLE = '每日食谱 v0.0.0.01 · ';
+  var THEME_TITLE = '每日食谱 v__VERSION__ · ';
+  var THEMES = {
+    glass:  { cls: '',             title: '玻璃拟态',   name: '玻璃拟态', icon: '🌙', color: '#0b1322', done: '已切换到玻璃拟态 🌙' },
+    doodle: { cls: 'theme-doodle', title: '手绘涂鸦风', name: '手绘涂鸦', icon: '✏️', color: '#fffef5', done: '已切换到手绘涂鸦风 ✏️' },
+    korean: { cls: 'theme-korean', title: '韩式极简',   name: '韩式极简', icon: '🤍', color: '#faf9f7', done: '已切换到韩式极简 🤍' },
+    cute:   { cls: 'theme-cute',   title: '可爱极简',   name: '可爱极简', icon: '🍑', color: '#fff7ed', done: '已切换到可爱极简 🍑' }
+  };
+  var THEME_ORDER = ['glass', 'doodle', 'korean', 'cute'];
+  function normTheme(t) { return THEMES[t] ? t : 'glass'; }
   function getTheme() {
-    try { return storage.getItem(THEME_KEY) === 'doodle' ? 'doodle' : 'glass'; }
+    try { return normTheme(storage.getItem(THEME_KEY)); }
     catch (e) { return 'glass'; }
   }
   function applyTheme(t, rerender) {
-    var v = t === 'doodle' ? 'doodle' : 'glass';
+    var v = normTheme(t);
     document.body.classList.toggle('theme-doodle', v === 'doodle');
+    document.body.classList.toggle('theme-korean', v === 'korean');
+    document.body.classList.toggle('theme-cute', v === 'cute');
     try { storage.setItem(THEME_KEY, v); } catch (e) {}
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', v === 'doodle' ? '#fffef5' : '#0b1322');
-    document.title = THEME_TITLE + (v === 'doodle' ? '手绘涂鸦风' : '玻璃拟态');
+    if (meta) meta.setAttribute('content', THEMES[v].color);
+    document.title = THEME_TITLE + THEMES[v].title;
     if (rerender && state.tab === 'settings') renderSettings();
   }
 
@@ -904,31 +1489,36 @@ body.theme-doodle .theme-pick .glass-btn.on{
     $('#dateSub').textContent = (isToday ? '今天 · ' : (recorded ? '有记录 · ' : '')) + '点击更换日期';
   }
 
-  /* ---------- 日期选择器：年 → 月 → 日 三级 ---------- */
-  var calState = { level: 'day', year: 0, month: 0, yearStart: 0 };
+  /* ---------- 日期选择器：年 → 月 → 日 三级 ----------
+     target: 'main' 切换全局查看日期；'add' 为「记一餐」选择记录日期 */
+  var calState = { level: 'day', year: 0, month: 0, yearStart: 0, target: 'main' };
 
-  function openDatePicker() {
-    var d = C.parseDate(state.date);
+  function openDatePicker(target) {
+    var pick = target === 'add' ? 'add' : 'main';
+    var cur = pick === 'add' ? (state.addDate || state.date) : state.date;
+    var d = C.parseDate(cur);
     calState = {
       level: 'day',
       year: d.getFullYear(),
       month: d.getMonth(),           // 0-11
-      yearStart: d.getFullYear() - 4 // 年份网格起始（共 9 年）
+      yearStart: d.getFullYear() - 4, // 年份网格起始（共 9 年）
+      target: pick
     };
     drawDatePicker();
   }
 
   function drawDatePicker() {
     var s = calState;
+    var selDate = s.target === 'add' ? (state.addDate || state.date) : state.date;
     var tabs = '<div class="cal-tabs">' +
       '<button class="glass-btn' + (s.level === 'year' ? ' on' : '') + '" data-act="cal-level" data-level="year">年</button>' +
       '<button class="glass-btn' + (s.level === 'month' ? ' on' : '') + '" data-act="cal-level" data-level="month">月</button>' +
       '<button class="glass-btn' + (s.level === 'day' ? ' on' : '') + '" data-act="cal-level" data-level="day">日</button>' +
       '</div>';
-    var hasRecord = repo.recordedDates().indexOf(state.date) >= 0;
+    var hasRecord = repo.recordedDates().indexOf(selDate) >= 0;
     var summary = '<div class="cal-summary"><div>' +
-      '<div class="cs-d">' + C.formatFullDate(state.date) + '</div>' +
-      '<div class="cs-s">' + (hasRecord ? '这一天已有记录' : '这一天暂无记录') + ' · 当前选择</div>' +
+      '<div class="cs-d">' + C.formatFullDate(selDate) + '</div>' +
+      '<div class="cs-s">' + (hasRecord ? '这一天已有记录' : '这一天暂无记录') + ' · ' + (s.target === 'add' ? '将记入这一天' : '当前选择') + '</div>' +
       '</div></div>';
     var crumb = '<div class="cal-crumb">选择路径：' +
       '<b class="' + (s.level === 'year' ? 'on' : '') + '">年</b><span class="sep">›</span>' +
@@ -970,7 +1560,6 @@ body.theme-doodle .theme-pick .glass-btn.on{
       var recorded = {};
       repo.recordedDates().forEach(function (d) { recorded[d] = 1; });
       var today = C.todayStr();
-      var selDate = state.date;
       var i, dayNum, cellDate;
       for (i = 0; i < first; i++) {
         body += '<div class="cal-cell blank"></div>';
@@ -990,12 +1579,14 @@ body.theme-doodle .theme-pick .glass-btn.on{
         body += '<div class="cal-cell blank"></div>';
       }
       body += '</div>';
-      body += '<div class="cal-legend"><span><i></i>有记录</span><span><i style="background:var(--color-champagne)"></i>当前选择</span></div>';
+      body += '<div class="cal-legend"><span><i></i>有记录</span><span><i style="background:var(--color-champagne)"></i>' + (s.target === 'add' ? '将记入' : '当前选择') + '</span></div>';
     }
     var foot = '<div class="cal-foot">' +
       '<button class="glass-btn" data-act="cal-today">回到今天 ' + C.formatDate(C.todayStr()) + '</button>' +
-      '<button class="glass-btn" data-act="close-sheet">取消</button></div>';
-    openSheet('选择日期',
+      (s.target === 'add'
+        ? '<button class="glass-btn" data-act="add-date-cancel">返回记一餐</button>'
+        : '<button class="glass-btn" data-act="close-sheet">取消</button>') + '</div>';
+    openSheet(s.target === 'add' ? '选择记录日期' : '选择日期',
       '<div class="dp-wrap">' + tabs + summary + crumb +
       '<div class="dp-body">' + body + '</div>' + foot + '</div>',
       null, 'date-sheet');
@@ -1747,10 +2338,12 @@ body.theme-doodle .theme-pick .glass-btn.on{
     var html = '';
     var theme = getTheme();
     html += '<div class="glass-panel panel set-block"><div class="panel-title">🎨 外观风格</div>' +
-      '<div class="hint">两种风格随时切换，选择会记住。涂鸦风是奶白纸底、虚线边框与彩色马克笔阴影。</div>' +
+      '<div class="hint">四种风格随时切换，选择会记住：玻璃拟态、手绘涂鸦、韩式极简、可爱极简。</div>' +
       '<div class="btn-row theme-pick">' +
       '<button class="glass-btn' + (theme === 'glass' ? ' on' : '') + '" data-act="set-theme" data-theme="glass">🌙 玻璃拟态</button>' +
       '<button class="glass-btn' + (theme === 'doodle' ? ' on' : '') + '" data-act="set-theme" data-theme="doodle">✏️ 手绘涂鸦</button>' +
+      '<button class="glass-btn' + (theme === 'korean' ? ' on' : '') + '" data-act="set-theme" data-theme="korean">🤍 韩式极简</button>' +
+      '<button class="glass-btn' + (theme === 'cute' ? ' on' : '') + '" data-act="set-theme" data-theme="cute">🍑 可爱极简</button>' +
       '</div></div>';
     html += '<div class="glass-panel panel set-block"><div class="panel-title">🔥 热量推荐</div>' +
       '<div class="hint">按年龄阶段快速估算，或输入性别、年龄、身高、体重与活动量精确计算</div>' +
@@ -1846,9 +2439,25 @@ body.theme-doodle .theme-pick .glass-btn.on{
       }, '确认移除');
   }
 
+  function addDateParts(d) {
+    var parts = [];
+    if (d === C.todayStr()) parts.push('今天');
+    if (d === state.date) parts.push('当前查看的日期');
+    if (repo.recordedDates().indexOf(d) >= 0) parts.push('已有记录');
+    parts.push('点击更换日期');
+    return { main: C.formatDate(d), sub: parts.join(' · ') };
+  }
+
   function openAddDish() {
     function body() {
-      var html = '<div class="label">添加到餐次</div><div class="filter-row" id="mealPick">';
+      var ad = addDateParts(state.addDate || state.date);
+      var html = '<div class="add-date-block"><div class="label">记录日期</div>' +
+        '<button class="add-date-btn" data-act="add-date-pick" aria-label="更换记录日期">' +
+        '<span class="adb-ic">📅</span>' +
+        '<span class="adb-text"><b class="adb-main">' + esc(ad.main) + '</b>' +
+        '<span class="adb-sub">' + esc(ad.sub) + '</span></span>' +
+        '<span class="adb-arrow">›</span></button></div>';
+      html += '<div class="label">添加到餐次</div><div class="filter-row" id="mealPick">';
       C.MEALS.forEach(function (mt) {
         html += '<button class="glass-btn' + (state.addMeal === mt.key ? ' on' : '') + '" data-act="pick-meal" data-meal="' + mt.key + '">' + mt.emoji + ' ' + mt.label + '</button>';
       });
@@ -2044,6 +2653,8 @@ body.theme-doodle .theme-pick .glass-btn.on{
         break;
 
       /* 日期选择器：年 / 月 / 日 */
+      case 'add-date-pick': openDatePicker('add'); break;
+      case 'add-date-cancel': openAddDish(); break;
       case 'cal-level':
         calState.level = el.getAttribute('data-level'); drawDatePicker(); break;
       case 'cal-year-prev': calState.yearStart -= 9; drawDatePicker(); break;
@@ -2061,10 +2672,17 @@ body.theme-doodle .theme-pick .glass-btn.on{
         calState.month++; if (calState.month > 11) { calState.month = 0; calState.year++; }
         drawDatePicker(); break;
       case 'cal-pick-day':
-        state.date = el.getAttribute('data-date'); closeSheet(); renderAll(); break;
+        (function (picked) {
+          if (calState.target === 'add') { state.addDate = picked; openAddDish(); }
+          else { state.date = picked; closeSheet(); renderAll(); }
+        })(el.getAttribute('data-date'));
+        break;
       case 'cal-today':
-        state.date = C.todayStr(); closeSheet(); renderAll(); toast('已回到今天'); break;
-      case 'add': openAddDish(); break;
+        if (calState.target === 'add') { state.addDate = C.todayStr(); openAddDish(); }
+        else { state.date = C.todayStr(); closeSheet(); renderAll(); toast('已回到今天'); }
+        break;
+      case 'add':
+        state.addDate = state.date; openAddDish(); break;
       case 'dec':
         var curD = catalog()[id], curE = entries().filter(function (x) { return x.dishId === id && x.mealType === meal; })[0];
         if (!curE) break;
@@ -2089,8 +2707,14 @@ body.theme-doodle .theme-pick .glass-btn.on{
         state.addMeal = el.getAttribute('data-meal'); openAddDish(); break;
       case 'pick-cat': state.cat = el.getAttribute('data-cat'); openAddDish(); break;
       case 'choose-dish':
-        repo.addDish(state.date, id, 1, state.addMeal);
-        closeSheet(); renderAll(); toast('已添加到' + C.mealFrom(state.addMeal).label); break;
+        (function (targetDate) {
+          repo.addDish(targetDate, id, 1, state.addMeal);
+          state.date = targetDate;   // 记到哪天就切到哪天，方便马上看到刚加的菜
+          closeSheet(); renderAll();
+          var mt = C.mealFrom(state.addMeal);
+          toast('已添加到 ' + C.formatDate(targetDate) + ' · ' + (mt ? mt.label : state.addMeal));
+        })(state.addDate || state.date);
+        break;
       case 'new-custom': openCustomDish(); break;
       case 'add-ing':
         $('#ingList').insertAdjacentHTML('beforeend', ingLine()); break;
@@ -2198,20 +2822,21 @@ body.theme-doodle .theme-pick .glass-btn.on{
           function () { SHARE.leave(); }, '退出');
         break;
 
-      /* 外观风格切换 */
+      /* 外观风格切换：四套主题循环 */
       case 'toggle-theme':
         (function () {
-          var next = getTheme() === 'doodle' ? 'glass' : 'doodle';
+          var cur = getTheme();
+          var next = THEME_ORDER[(THEME_ORDER.indexOf(cur) + 1) % THEME_ORDER.length];
           applyTheme(next, true);
-          toast(next === 'doodle' ? '已切换到手绘涂鸦风 ✏️' : '已切换到玻璃拟态 🌙');
+          toast(THEMES[next].done);
         })();
         break;
       case 'set-theme':
         (function () {
-          var want = el.getAttribute('data-theme') === 'doodle' ? 'doodle' : 'glass';
+          var want = normTheme(el.getAttribute('data-theme'));
           if (want === getTheme()) return;
           applyTheme(want, true);
-          toast(want === 'doodle' ? '已切换到手绘涂鸦风 ✏️' : '已切换到玻璃拟态 🌙');
+          toast(THEMES[want].done);
         })();
         break;
 

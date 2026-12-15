@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"Segoe UI",system-ui,sans-serif;background:linear-gradient(135deg,#eef2f8,#e2e8f2);min-height:100vh;padding:48px 32px;color:#1c2534}
+.wrap{max-width:1060px;margin:0 auto}
+h1{font-size:30px;margin-bottom:6px;letter-spacing:-.5px}
+.sub{color:#64748b;font-size:15px;margin-bottom:36px}
+.row{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:36px}
+.card{background:#fff;border-radius:22px;padding:28px;box-shadow:0 16px 46px rgba(30,45,75,.1);flex:1;min-width:320px}
+.card h2{font-size:17px;margin-bottom:4px}
+.card .desc{color:#7c8aa0;font-size:13px;margin-bottom:20px}
+.hero{display:flex;align-items:center;gap:22px}
+.hero img{width:150px;height:150px;flex-shrink:0}
+.pts{font-size:13px;line-height:1.9;color:#475569}
+.pts b{color:#1c2534}
+.scales{display:flex;align-items:flex-end;gap:14px;margin-top:22px;padding-top:20px;border-top:1px solid #eef1f6}
+.scales div{text-align:center}
+.scales img{display:block;border-radius:20%;margin:0 auto 6px}
+.scales span{font-size:11px;color:#94a3b8}
+.dark{background:linear-gradient(135deg,#0b1322,#16233a);color:#e4eaf5}
+.dark .desc,.dark .sub{color:#8aa0c4}
+.dark .pts{color:#b6c6de}.dark .pts b{color:#f0d591}
+.dark .scales{border-color:rgba(124,156,196,.2)}
+.note{background:#fff;border-radius:18px;padding:22px 26px;box-shadow:0 10px 30px rgba(30,45,75,.08);font-size:14px;line-height:1.8;color:#475569}
+.note code{background:#eef2f8;padding:2px 7px;border-radius:6px;font-size:12px;color:#33517a}
+.note b{color:#1c2534}
+</style></head><body>
+<div class="wrap">
+  <h1>每日食谱 · App 图标设计</h1>
+  <div class="sub">核心符号：盛食物的碗 + 上升的热量蒸汽 + 「每日」日历角标 · 双主题双版本</div>
+
+  <div class="row">
+    <div class="card dark">
+      <h2>玻璃拟态 · 主版</h2>
+      <div class="desc">默认图标 / Android 启动图标 / 网页 favicon</div>
+      <div class="hero">
+        <img src="icon-main.svg" alt="main">
+        <div class="pts">
+          <div><b>夜蓝渐变</b> 承接 App 深色玻璃底</div>
+          <div><b>月光蓝碗 + 香槟金描边</b></div>
+          <div><b>三色食材</b> 对应蛋白/脂肪/碳水</div>
+          <div><b>蒸汽光点</b> 寓意热量统计</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>手绘涂鸦 · 主题版</h2>
+      <div class="desc">呼应 App 内可切换的涂鸦主题</div>
+      <div class="hero">
+        <img src="icon-doodle.svg" alt="doodle">
+        <div class="pts">
+          <div><b>奶白纸张</b> + 墨黑虚线手绘边框</div>
+          <div><b>胶带 / 图钉</b> 涂鸦风装饰</div>
+          <div><b>红青黄</b> 三色马克笔食材</div>
+          <div><b>手绘日历</b> 角标</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>主版 · 多尺寸适配</h2>
+    <div class="desc">小尺寸下主体（碗 + 蒸汽）依然清晰可辨</div>
+    <div class="scales">
+      <div><img src="android-mdpi-48.png" width="48" height="48"><span>48 · mdpi</span></div>
+      <div><img src="android-hdpi-72.png" width="72" height="72"><span>72 · hdpi</span></div>
+      <div><img src="android-xhdpi-96.png" width="96" height="96"><span>96 · xhdpi</span></div>
+      <div><img src="android-xxhdpi-144.png" width="144" height="144"><span>144 · xxhdpi</span></div>
+      <div><img src="android-xxxhdpi-192.png" width="192" height="192"><span>192 · xxxhdpi</span></div>
+      <div><img src="favicon-512.png" width="120" height="120"><span>512 · web</span></div>
+    </div>
+  </div>
+
+  <div style="height:28px"></div>
+  <div class="note">
+    <b>已落地的改动：</b><br>
+    • Android 自适应图标前景 <code>ic_launcher_foreground.xml</code>（Vector Drawable）+ 背景色改为夜蓝 <code>#0b1322</code><br>
+    • 5 档 mipmap PNG 兜底图标（API 24/25）<code>ic_launcher.png</code> / <code>ic_launcher_round.png</code><br>
+    • 网页三份 HTML 注入内联 SVG favicon（保持单文件自包含）<br>
+    • 设计源文件与导出脚本位于 <code>app-icon/</code>，aapt2 资源编译验证通过
+  </div>
+</div>
+</body></html>
