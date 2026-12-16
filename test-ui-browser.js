@@ -48,7 +48,7 @@ async function main() {
 
   await send('Runtime.enable');
   await send('Page.enable');
-  await send('Page.navigate', { url: 'http://127.0.0.1:8733/preview-v0.0.0.01.html' });
+  await send('Page.navigate', { url: 'http://127.0.0.1:8733/preview-v0.0.0.02.html' });
   await sleep(900);
   // 每次从干净存储开始，保证基线数据一致（避免上轮测试残留影响断言）
   await evalJs('localStorage.clear()');

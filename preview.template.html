@@ -1318,6 +1318,91 @@ body.theme-cute .add-date-btn:focus-visible{outline:2px solid #a78bfa;outline-of
 body.theme-cute .add-date-btn .adb-main{color:#57534e;font-weight:700}
 body.theme-cute .add-date-btn .adb-sub,body.theme-cute .add-date-btn .adb-arrow{color:rgba(87,83,78,0.6)}
 
+/* ---------- v0.0.0.02：常吃与最近 / 复制本餐 / 采购勾选 / 合并备份 ---------- */
+/* 记一餐顶部快捷区 */
+.quick-row{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;margin-top:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.quick-row::-webkit-scrollbar{display:none}
+.quick-chip{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:var(--radius-pills);
+  border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.06);color:var(--text);font-family:inherit;
+  font-size:13px;cursor:pointer;white-space:nowrap;line-height:1.3;
+  transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease),transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+.quick-chip:hover{background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.30)}
+.quick-chip:focus-visible{outline:2px solid var(--color-moonlight);outline-offset:2px}
+.quick-chip .q-ic{font-size:13px;line-height:1}
+.quick-chip .q-add{color:var(--color-champagne);font-weight:var(--fw-semibold)}
+.quick-tip{font-weight:400;font-size:11px;color:var(--muted);margin-left:6px;letter-spacing:0}
+.quick-empty{font-size:12px;color:var(--muted);padding:8px 2px;line-height:1.6;white-space:normal}
+
+/* 菜品列表收藏星标 */
+.fav-btn{flex:none;border:none;background:transparent;color:var(--muted);font-size:18px;line-height:1;cursor:pointer;
+  padding:4px;border-radius:var(--radius-pills);transition:color var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.fav-btn:hover{color:var(--color-champagne);transform:scale(1.12)}
+.fav-btn.on{color:var(--color-champagne)}
+.fav-btn:focus-visible{outline:2px solid var(--color-moonlight);outline-offset:2px}
+.meal-head .copy-meal-btn{flex:none}
+.copy-src{line-height:1.65}
+.copy-names{margin-top:6px;font-size:12px;color:var(--color-champagne);line-height:1.6}
+
+/* 采购清单勾选 */
+.ing-row{display:flex;align-items:center;gap:8px}
+.ing-row .ing-nm{flex:1;min-width:0}
+.ing-row .amt{margin-left:auto;flex:none}
+.shop-check{flex:none;width:18px;height:18px;padding:0;border-radius:5px;border:1px solid rgba(255,255,255,0.32);
+  background:rgba(255,255,255,0.04);color:transparent;font-size:11px;line-height:1;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;font-family:inherit;
+  transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease),color var(--dur) var(--ease)}
+.shop-check:hover{border-color:var(--color-champagne)}
+.shop-check:focus-visible{outline:2px solid var(--color-moonlight);outline-offset:2px}
+.ing-row.done .shop-check{background:var(--color-champagne);border-color:var(--color-champagne);color:#1a2030}
+.ing-row.done .ing-nm{text-decoration:line-through;opacity:0.55}
+.ing-row.done .amt{opacity:0.55}
+.shop-clear{margin-top:12px}
+
+/* 四主题适配 */
+body.theme-doodle .quick-chip{background:var(--color-cream);border:2px dashed var(--color-ink);border-radius:2px;
+  box-shadow:3px 3px 0 var(--color-marker-yellow);font-family:var(--font-display);font-weight:700;
+  transition:background 150ms linear,transform 150ms linear,box-shadow 150ms linear}
+body.theme-doodle .quick-chip:hover{box-shadow:5px 5px 0 var(--color-marker-red);transform:translate(-1px,-1px) rotate(-1deg)}
+body.theme-doodle .quick-chip:focus-visible{outline:2px dashed var(--color-ink);outline-offset:3px}
+body.theme-doodle .quick-chip .q-add{color:var(--color-marker-red);font-weight:800}
+body.theme-doodle .fav-btn{color:var(--color-ink)}
+body.theme-doodle .fav-btn.on,body.theme-doodle .fav-btn:hover{color:var(--color-marker-red);transform:rotate(-12deg) scale(1.15)}
+body.theme-doodle .fav-btn:focus-visible{outline:2px dashed var(--color-ink);outline-offset:2px}
+body.theme-doodle .shop-check{border:2px solid var(--color-ink);border-radius:2px;background:var(--color-cream);color:transparent}
+body.theme-doodle .ing-row.done .shop-check{background:var(--color-marker-teal);border-color:var(--color-ink);color:var(--color-ink)}
+body.theme-doodle .shop-check:focus-visible{outline:2px dashed var(--color-ink);outline-offset:2px}
+body.theme-doodle .copy-names{color:var(--color-marker-red);font-family:var(--font-display)}
+
+body.theme-korean .quick-chip{background:#ffffff;border:1px solid rgba(61,74,92,0.10);border-radius:999px;
+  box-shadow:0 2px 8px rgba(61,74,92,0.04);
+  transition:background 400ms ease-out,border-color 400ms ease-out,box-shadow 400ms ease-out}
+body.theme-korean .quick-chip:hover{background:#ffffff;border-color:rgba(212,165,165,0.45);box-shadow:0 6px 20px rgba(61,74,92,0.07)}
+body.theme-korean .quick-chip:focus-visible{outline:2px solid #d4a5a5;outline-offset:2px}
+body.theme-korean .quick-chip .q-add{color:#b98585}
+body.theme-korean .fav-btn{color:rgba(61,74,92,0.4)}
+body.theme-korean .fav-btn.on,body.theme-korean .fav-btn:hover{color:#b98585;transform:none}
+body.theme-korean .fav-btn:focus-visible{outline:2px solid #d4a5a5;outline-offset:2px}
+body.theme-korean .shop-check{border:1px solid rgba(61,74,92,0.25);border-radius:6px;background:#ffffff}
+body.theme-korean .ing-row.done .shop-check{background:#a8c5b8;border-color:#a8c5b8;color:#ffffff}
+body.theme-korean .shop-check:focus-visible{outline:2px solid #d4a5a5;outline-offset:2px}
+body.theme-korean .copy-names{color:#b98585}
+
+body.theme-cute .quick-chip{background:#ffffff;border:1px solid #fbcfe8;border-radius:999px;font-weight:700;
+  box-shadow:0 4px 12px rgba(249,168,212,0.18);
+  transition:transform 200ms cubic-bezier(0.34,1.56,0.64,1),box-shadow 200ms ease,border-color 200ms ease}
+body.theme-cute .quick-chip:hover{transform:scale(1.05);box-shadow:0 8px 24px rgba(249,168,212,0.28);border-color:#f9a8d4}
+body.theme-cute .quick-chip:active{transform:scale(0.95)}
+body.theme-cute .quick-chip:focus-visible{outline:2px solid #a78bfa;outline-offset:2px}
+body.theme-cute .quick-chip .q-add{color:#f47abd}
+body.theme-cute .fav-btn{color:#f9a8d4}
+body.theme-cute .fav-btn.on{color:#f47abd}
+body.theme-cute .fav-btn:hover{transform:rotate(10deg) scale(1.14)}
+body.theme-cute .fav-btn:focus-visible{outline:2px solid #a78bfa;outline-offset:2px}
+body.theme-cute .shop-check{border:1px solid #fbcfe8;border-radius:999px;background:#ffffff}
+body.theme-cute .ing-row.done .shop-check{background:#f9a8d4;border-color:#f9a8d4;color:#ffffff}
+body.theme-cute .shop-check:focus-visible{outline:2px solid #a78bfa;outline-offset:2px}
+body.theme-cute .copy-names{color:#f47abd;font-weight:700}
+
 @media(max-width:420px){
   body.theme-korean .glass-btn{padding:10px 12px;font-size:13px}
   body.theme-korean .cta-primary{padding:11px 18px;font-size:14px}
@@ -1490,12 +1575,14 @@ body.theme-cute .add-date-btn .adb-sub,body.theme-cute .add-date-btn .adb-arrow{
   }
 
   /* ---------- 日期选择器：年 → 月 → 日 三级 ----------
-     target: 'main' 切换全局查看日期；'add' 为「记一餐」选择记录日期 */
+     target: 'main' 切换全局查看日期；'add' 为「记一餐」选择记录日期；'copy' 为本餐复制选择目标日期 */
   var calState = { level: 'day', year: 0, month: 0, yearStart: 0, target: 'main' };
+  /* 复制本餐：fromDate/fromMeal 来源，toDate/toMeal 目标 */
+  var copyState = { fromDate: '', fromMeal: 'LUNCH', toDate: '', toMeal: 'LUNCH' };
 
   function openDatePicker(target) {
-    var pick = target === 'add' ? 'add' : 'main';
-    var cur = pick === 'add' ? (state.addDate || state.date) : state.date;
+    var pick = target === 'add' ? 'add' : (target === 'copy' ? 'copy' : 'main');
+    var cur = pick === 'add' ? (state.addDate || state.date) : (pick === 'copy' ? copyState.toDate : state.date);
     var d = C.parseDate(cur);
     calState = {
       level: 'day',
@@ -1509,16 +1596,17 @@ body.theme-cute .add-date-btn .adb-sub,body.theme-cute .add-date-btn .adb-arrow{
 
   function drawDatePicker() {
     var s = calState;
-    var selDate = s.target === 'add' ? (state.addDate || state.date) : state.date;
+    var selDate = s.target === 'add' ? (state.addDate || state.date) : (s.target === 'copy' ? copyState.toDate : state.date);
     var tabs = '<div class="cal-tabs">' +
       '<button class="glass-btn' + (s.level === 'year' ? ' on' : '') + '" data-act="cal-level" data-level="year">年</button>' +
       '<button class="glass-btn' + (s.level === 'month' ? ' on' : '') + '" data-act="cal-level" data-level="month">月</button>' +
       '<button class="glass-btn' + (s.level === 'day' ? ' on' : '') + '" data-act="cal-level" data-level="day">日</button>' +
       '</div>';
     var hasRecord = repo.recordedDates().indexOf(selDate) >= 0;
+    var modeNote = s.target === 'add' ? '将记入这一天' : (s.target === 'copy' ? '将复制到这一天' : '当前选择');
     var summary = '<div class="cal-summary"><div>' +
       '<div class="cs-d">' + C.formatFullDate(selDate) + '</div>' +
-      '<div class="cs-s">' + (hasRecord ? '这一天已有记录' : '这一天暂无记录') + ' · ' + (s.target === 'add' ? '将记入这一天' : '当前选择') + '</div>' +
+      '<div class="cs-s">' + (hasRecord ? '这一天已有记录' : '这一天暂无记录') + ' · ' + modeNote + '</div>' +
       '</div></div>';
     var crumb = '<div class="cal-crumb">选择路径：' +
       '<b class="' + (s.level === 'year' ? 'on' : '') + '">年</b><span class="sep">›</span>' +
@@ -1579,14 +1667,16 @@ body.theme-cute .add-date-btn .adb-sub,body.theme-cute .add-date-btn .adb-arrow{
         body += '<div class="cal-cell blank"></div>';
       }
       body += '</div>';
-      body += '<div class="cal-legend"><span><i></i>有记录</span><span><i style="background:var(--color-champagne)"></i>' + (s.target === 'add' ? '将记入' : '当前选择') + '</span></div>';
+      body += '<div class="cal-legend"><span><i></i>有记录</span><span><i style="background:var(--color-champagne)"></i>' + (s.target === 'add' ? '将记入' : (s.target === 'copy' ? '将复制到' : '当前选择')) + '</span></div>';
     }
     var foot = '<div class="cal-foot">' +
       '<button class="glass-btn" data-act="cal-today">回到今天 ' + C.formatDate(C.todayStr()) + '</button>' +
       (s.target === 'add'
         ? '<button class="glass-btn" data-act="add-date-cancel">返回记一餐</button>'
-        : '<button class="glass-btn" data-act="close-sheet">取消</button>') + '</div>';
-    openSheet(s.target === 'add' ? '选择记录日期' : '选择日期',
+        : (s.target === 'copy'
+          ? '<button class="glass-btn" data-act="copy-date-cancel">返回复制</button>'
+          : '<button class="glass-btn" data-act="close-sheet">取消</button>')) + '</div>';
+    openSheet(s.target === 'add' ? '选择记录日期' : (s.target === 'copy' ? '选择复制日期' : '选择日期'),
       '<div class="dp-wrap">' + tabs + summary + crumb +
       '<div class="dp-body">' + body + '</div>' + foot + '</div>',
       null, 'date-sheet');
@@ -1842,7 +1932,8 @@ body.theme-cute .add-date-btn .adb-sub,body.theme-cute .add-date-btn .adb-arrow{
       '<div class="reco-result"><div class="rr-cap">食材明细合计</div><div class="rr-big">' + fmt(est.nutrition.calories) +
       '<span class="unit">kcal/份</span></div><div class="hint">蛋白 ' + fmt(est.nutrition.protein) + 'g · 脂肪 ' +
       fmt(est.nutrition.fat) + 'g · 碳水 ' + fmt(est.nutrition.carbs) + 'g · 钠 ' + fmt(est.nutrition.sodium) + 'mg</div></div>' +
-      '<div class="btn-row"><button class="glass-btn" data-act="ing-lib">管理食材营养</button>' +
+      '<div class="btn-row"><button class="glass-btn" data-act="toggle-fav" data-id="' + esc(d.id) + '">' + (repo.favorites().indexOf(d.id) >= 0 ? '★ 已收藏' : '☆ 收藏常吃') + '</button>' +
+      '<button class="glass-btn" data-act="ing-lib">管理食材营养</button>' +
       '<button class="glass-btn" data-act="close-sheet">关闭</button></div>';
     openSheet(d.name + ' · 食材构成', body);
   }
@@ -1862,7 +1953,8 @@ body.theme-cute .add-date-btn .adb-sub,body.theme-cute .add-date-btn .adb-arrow{
       var kcal = C.nutritionOf(es, g.meal.key, cat).calories;
       html += '<div class="meal-head"><span class="t">' + g.meal.emoji + ' ' + g.meal.label + '</span>' +
         '<span class="pill">' + g.entries.length + ' 道</span>' +
-        '<span class="kcal">' + fmt(kcal) + ' kcal</span></div>';
+        '<span class="kcal">' + fmt(kcal) + ' kcal</span>' +
+        '<button class="mini-btn copy-meal-btn" data-act="copy-meal" data-meal="' + g.meal.key + '" aria-label="复制' + g.meal.label + '到其他日期">复制</button></div>';
       g.entries.forEach(function (e) {
         var d = cat[e.dishId];
         if (!d) return;
@@ -1889,9 +1981,13 @@ body.theme-cute .add-date-btn .adb-sub,body.theme-cute .add-date-btn .adb-arrow{
 
   function shoppingHtml(es, cat) {
     var ing = C.aggregatedIngredients(es, cat);
+    var checked = repo.shoppingChecked(state.date);
+    function skey(x) { return x.type + '|' + x.name; }
+    var doneCount = 0;
+    ing.forEach(function (x) { if (checked.indexOf(skey(x)) >= 0) doneCount++; });
     var html = '<div class="glass-panel panel summary-panel">' +
       '<div class="panel-title">🛒 需要采购的食材与调料</div>' +
-      '<div class="hint">已按份数自动汇总用量</div>' +
+      '<div class="hint">已按份数自动汇总用量' + (ing.length ? ' · 已备 ' + doneCount + ' / ' + ing.length : '') + '</div>' +
       '<button class="mini-btn" style="float:right;margin-top:-34px" data-act="copy-list">📋 复制清单</button>';
     if (ing.length === 0) {
       html += '<div class="hint" style="margin-top:18px">暂无食材，添加菜品后自动生成</div>';
@@ -1899,8 +1995,12 @@ body.theme-cute .add-date-btn .adb-sub,body.theme-cute .add-date-btn .adb-arrow{
       var cur = null;
       ing.forEach(function (x) {
         if (x.type !== cur) { cur = x.type; html += '<div class="group-label">' + (cur === 'MAIN' ? '主料' : '调料') + '</div>'; }
-        html += '<div class="ing-row"><span>· ' + esc(x.name) + '</span><span class="amt">' + C.amountText(x) + '</span></div>';
+        var done = checked.indexOf(skey(x)) >= 0;
+        html += '<div class="ing-row' + (done ? ' done' : '') + '">' +
+          '<button class="shop-check" data-act="toggle-shop" data-key="' + esc(skey(x)) + '" role="checkbox" aria-checked="' + (done ? 'true' : 'false') + '" aria-label="' + (done ? '取消已备：' : '标记已备：') + esc(x.name) + '">✓</button>' +
+          '<span class="ing-nm">' + esc(x.name) + '</span><span class="amt">' + C.amountText(x) + '</span></div>';
       });
+      if (doneCount > 0) html += '<button class="mini-btn shop-clear" data-act="shop-clear">取消全部勾选</button>';
     }
     html += '<button class="glass-btn btn-danger full-btn" data-act="clear-day">清空当天食谱</button></div>';
     return html;
@@ -2448,6 +2548,26 @@ body.theme-cute .add-date-btn .adb-sub,body.theme-cute .add-date-btn .adb-arrow{
     return { main: C.formatDate(d), sub: parts.join(' · ') };
   }
 
+  /* 记一餐顶部「常吃与最近」：收藏优先，不足再补最近吃过的菜 */
+  function quickRowInner() {
+    var cat = catalog(), favs = repo.favorites();
+    var ids = favs.slice(0, 8);
+    repo.recentDishIds(8).forEach(function (id) {
+      if (ids.length < 8 && ids.indexOf(id) < 0) ids.push(id);
+    });
+    var html = '';
+    ids.forEach(function (id) {
+      var d = cat[id];
+      if (!d) return;
+      var fav = favs.indexOf(id) >= 0;
+      html += '<button class="quick-chip" data-act="quick-add" data-id="' + esc(id) + '" title="' + (fav ? '常吃收藏' : '最近吃过') + '">' +
+        '<span class="q-ic">' + (fav ? '⭐' : '🕒') + '</span>' +
+        '<span class="q-nm">' + esc(d.name) + '</span>' +
+        '<span class="q-add">＋</span></button>';
+    });
+    return html || '<div class="quick-empty">还没有常吃菜：在下方列表点 ☆ 收藏，或先记几餐，最近吃过的会自动出现在这里</div>';
+  }
+
   function openAddDish() {
     function body() {
       var ad = addDateParts(state.addDate || state.date);
@@ -2457,6 +2577,8 @@ body.theme-cute .add-date-btn .adb-sub,body.theme-cute .add-date-btn .adb-arrow{
         '<span class="adb-text"><b class="adb-main">' + esc(ad.main) + '</b>' +
         '<span class="adb-sub">' + esc(ad.sub) + '</span></span>' +
         '<span class="adb-arrow">›</span></button></div>';
+      html += '<div class="label" style="margin-top:12px">常吃与最近<span class="quick-tip">点一下记一份</span></div>' +
+        '<div class="quick-row" id="quickRow">' + quickRowInner() + '</div>';
       html += '<div class="label">添加到餐次</div><div class="filter-row" id="mealPick">';
       C.MEALS.forEach(function (mt) {
         html += '<button class="glass-btn' + (state.addMeal === mt.key ? ' on' : '') + '" data-act="pick-meal" data-meal="' + mt.key + '">' + mt.emoji + ' ' + mt.label + '</button>';
@@ -2488,11 +2610,14 @@ body.theme-cute .add-date-btn .adb-sub,body.theme-cute .add-date-btn .adb-arrow{
       var el = $('#pickList');
       if (!el) return;
       if (list.length === 0) { el.innerHTML = '<div class="hint" style="padding:20px;text-align:center">没有匹配的菜品</div>'; return; }
+      var favs = repo.favorites();
       el.innerHTML = list.map(function (d) {
+        var fav = favs.indexOf(d.id) >= 0;
         return '<div class="pick" data-act="choose-dish" data-id="' + esc(d.id) + '">' +
           '<div class="pe">' + C.categoryFrom(d.category).emoji + '</div>' +
           '<div class="pn"><b>' + esc(d.name) + (d.custom ? ' <span class="tag">自定义</span>' : '') + '</b>' +
           '<span>' + C.categoryFrom(d.category).label + ' · ' + (d.tags || []).join('、') + '</span></div>' +
+          '<button class="fav-btn' + (fav ? ' on' : '') + '" data-act="toggle-fav" data-id="' + esc(d.id) + '" aria-label="' + (fav ? '取消收藏' : '收藏常吃') + '" aria-pressed="' + (fav ? 'true' : 'false') + '">' + (fav ? '★' : '☆') + '</button>' +
           '<div class="pk">' + fmt(d.nutrition.calories) + ' kcal</div></div>';
       }).join('');
     }
@@ -2501,6 +2626,46 @@ body.theme-cute .add-date-btn .adb-sub,body.theme-cute .add-date-btn .adb-arrow{
       $('#dishSearch').addEventListener('input', function (e) { state.q = e.target.value; fillList(); });
       $('#cuisinePick').addEventListener('change', function (e) { state.cuisine = e.target.value; fillList(); });
     });
+  }
+
+  /* ---------- 复制某一餐到指定日期 / 餐次 ---------- */
+  function openCopyMeal(date, meal) {
+    if (date) {
+      var m = C.mealFrom(meal).key;
+      copyState.fromDate = date; copyState.fromMeal = m;
+      copyState.toDate = C.shiftDate(date, 1); copyState.toMeal = m;
+    }
+    renderCopySheet();
+  }
+  function renderCopySheet() {
+    var from = C.mealFrom(copyState.fromMeal), to = C.mealFrom(copyState.toMeal);
+    var cat = catalog();
+    var src = repo.getDay(copyState.fromDate).filter(function (e) { return e.mealType === from.key && cat[e.dishId]; });
+    var names = src.map(function (e) {
+      return cat[e.dishId].name + (Math.round(e.servings * 10) / 10 !== 1 ? ' ×' + (Math.round(e.servings * 10) / 10) : '');
+    }).join('、');
+    var parts = [];
+    if (copyState.toDate === C.todayStr()) parts.push('今天');
+    if (copyState.toDate === state.date) parts.push('当前查看的日期');
+    if (repo.recordedDates().indexOf(copyState.toDate) >= 0) parts.push('已有记录');
+    parts.push('点击更换日期');
+    var same = copyState.fromDate === copyState.toDate && copyState.fromMeal === copyState.toMeal;
+    var html = '<div class="copy-src hint">把「' + esc(C.formatDate(copyState.fromDate) + ' · ' + from.label) + '」的 ' + src.length + ' 道菜复制到下面所选日期与餐次' +
+      (names ? '<div class="copy-names">' + esc(names) + '</div>' : '') + '</div>' +
+      '<div class="add-date-block" style="margin-top:12px"><div class="label">复制到日期</div>' +
+      '<button class="add-date-btn" data-act="copy-date-pick" aria-label="更换复制目标日期">' +
+      '<span class="adb-ic">📅</span><span class="adb-text"><b class="adb-main">' + esc(C.formatDate(copyState.toDate)) + '</b>' +
+      '<span class="adb-sub">' + esc(parts.join(' · ')) + '</span></span><span class="adb-arrow">›</span></button></div>' +
+      '<div class="label" style="margin-top:12px">复制到餐次</div><div class="filter-row" id="copyMealPick">';
+    C.MEALS.forEach(function (mt) {
+      html += '<button class="glass-btn' + (copyState.toMeal === mt.key ? ' on' : '') + '" data-act="copy-pick-meal" data-meal="' + mt.key + '">' + mt.emoji + ' ' + mt.label + '</button>';
+    });
+    html += '</div>';
+    if (same) html += '<div class="copy-src hint" style="margin-top:10px;color:var(--color-champagne)">目标与来源相同，换个日期或餐次才能复制。</div>';
+    html += '<div class="btn-row" style="margin-top:14px">' +
+      '<button class="glass-btn" data-act="do-copy-meal">确认复制</button>' +
+      '<button class="glass-btn" data-act="close-sheet">取消</button></div>';
+    openSheet('复制' + from.label + ' · 选目标', html);
   }
 
   function openMove(dishId, from) {
@@ -2545,16 +2710,19 @@ body.theme-cute .add-date-btn .adb-sub,body.theme-cute .add-date-btn .adb-arrow{
 
   function openExport() {
     var text = repo.exportData();
-    openSheet('导出数据', '<div class="hint">复制下面文本，保存到备忘录；换机后可在「恢复数据」粘贴</div>' +
+    openSheet('导出数据', '<div class="hint">下载 JSON 文件保存，或复制文本到备忘录；包含全部日期记录、自定义菜、食材营养、收藏与设置，换机后可合并或覆盖恢复</div>' +
       '<textarea class="glass-input" id="exportText" rows="10" style="margin-top:12px;font-family:ui-monospace,monospace;font-size:11px" readonly>' + esc(text) + '</textarea>' +
-      '<div class="btn-row"><button class="glass-btn" data-act="copy-export">复制全部</button>' +
-      '<button class="glass-btn" data-act="close-sheet">关闭</button></div>');
+      '<div class="btn-row"><button class="glass-btn" data-act="download-export">⬇️ 下载 .json</button>' +
+      '<button class="glass-btn" data-act="copy-export">复制全部</button></div>' +
+      '<button class="glass-btn full-btn" data-act="close-sheet">关闭</button>');
   }
   function openImport() {
-    openSheet('恢复数据', '<div class="hint">粘贴之前导出的 JSON 文本，确认后将覆盖当前所有数据</div>' +
-      '<textarea class="glass-input" id="importText" rows="10" placeholder="在这里粘贴备份文本" style="margin-top:12px;font-family:ui-monospace,monospace;font-size:11px"></textarea>' +
-      '<div class="btn-row"><button class="glass-btn" data-act="do-import">确认恢复</button>' +
-      '<button class="glass-btn" data-act="close-sheet">取消</button></div>');
+    openSheet('恢复或合并数据', '<div class="hint">选择之前下载的 .json 备份文件，或粘贴备份文本。<b>合并导入</b>会保留当前数据，只补齐备份里多出的记录；<b>覆盖恢复</b>会用备份替换当前全部数据。</div>' +
+      '<input class="glass-input" id="importFile" type="file" accept=".json,application/json,text/plain" style="margin-top:12px;padding:10px" aria-label="选择备份文件">' +
+      '<textarea class="glass-input" id="importText" rows="8" placeholder="或在这里粘贴备份文本" style="margin-top:10px;font-family:ui-monospace,monospace;font-size:11px"></textarea>' +
+      '<div class="btn-row"><button class="glass-btn" data-act="do-merge">合并导入</button>' +
+      '<button class="glass-btn btn-danger" data-act="do-import">覆盖恢复</button></div>' +
+      '<button class="glass-btn full-btn" data-act="close-sheet">取消</button>');
   }
 
   /* ---------- 复制helper ---------- */
@@ -2674,11 +2842,13 @@ body.theme-cute .add-date-btn .adb-sub,body.theme-cute .add-date-btn .adb-arrow{
       case 'cal-pick-day':
         (function (picked) {
           if (calState.target === 'add') { state.addDate = picked; openAddDish(); }
+          else if (calState.target === 'copy') { copyState.toDate = picked; renderCopySheet(); }
           else { state.date = picked; closeSheet(); renderAll(); }
         })(el.getAttribute('data-date'));
         break;
       case 'cal-today':
         if (calState.target === 'add') { state.addDate = C.todayStr(); openAddDish(); }
+        else if (calState.target === 'copy') { copyState.toDate = C.todayStr(); renderCopySheet(); }
         else { state.date = C.todayStr(); closeSheet(); renderAll(); toast('已回到今天'); }
         break;
       case 'add':
@@ -2715,6 +2885,66 @@ body.theme-cute .add-date-btn .adb-sub,body.theme-cute .add-date-btn .adb-arrow{
           toast('已添加到 ' + C.formatDate(targetDate) + ' · ' + (mt ? mt.label : state.addMeal));
         })(state.addDate || state.date);
         break;
+      case 'quick-add':
+        (function (targetDate) {
+          var d = catalog()[id];
+          if (!d) { toast('菜品不存在'); return; }
+          repo.addDish(targetDate, id, 1, state.addMeal);
+          state.date = targetDate;
+          closeSheet(); renderAll();
+          var mt = C.mealFrom(state.addMeal);
+          toast('已添加「' + d.name + '」到 ' + C.formatDate(targetDate) + ' · ' + mt.label);
+        })(state.addDate || state.date);
+        break;
+      case 'toggle-fav':
+        (function () {
+          var on = repo.toggleFavorite(id);
+          $$('[data-act="toggle-fav"]').forEach(function (b) {
+            if (b.getAttribute('data-id') !== id) return;
+            if (b.classList.contains('fav-btn')) {
+              b.classList.toggle('on', on);
+              b.textContent = on ? '★' : '☆';
+              b.setAttribute('aria-pressed', on ? 'true' : 'false');
+              b.setAttribute('aria-label', on ? '取消收藏' : '收藏常吃');
+            } else {
+              b.textContent = on ? '★ 已收藏' : '☆ 收藏常吃';
+            }
+          });
+          var qr = $('#quickRow');
+          if (qr) qr.innerHTML = quickRowInner();
+          toast(on ? '已收藏为常吃 ★ 记一餐顶部可一键添加' : '已取消收藏');
+        })();
+        break;
+      /* 复制本餐到指定日期/餐次 */
+      case 'copy-meal': openCopyMeal(state.date, meal); break;
+      case 'copy-date-pick': openDatePicker('copy'); break;
+      case 'copy-date-cancel': renderCopySheet(); break;
+      case 'copy-pick-meal': copyState.toMeal = el.getAttribute('data-meal'); renderCopySheet(); break;
+      case 'do-copy-meal':
+        (function () {
+          if (copyState.fromDate === copyState.toDate && copyState.fromMeal === copyState.toMeal) {
+            toast('目标和来源相同，换个日期或餐次'); return;
+          }
+          var n = repo.copyMeal(copyState.fromDate, copyState.fromMeal, copyState.toDate, copyState.toMeal);
+          if (!n) { toast('这餐没有可复制的菜'); return; }
+          state.date = copyState.toDate;
+          closeSheet(); renderAll();
+          toast('已复制 ' + n + ' 道菜到 ' + C.formatDate(copyState.toDate) + ' · ' + C.mealFrom(copyState.toMeal).label);
+        })();
+        break;
+      /* 采购清单勾选 */
+      case 'toggle-shop':
+        (function () {
+          var key = el.getAttribute('data-key');
+          var list = repo.shoppingChecked(state.date);
+          var idx = list.indexOf(key);
+          if (idx >= 0) list.splice(idx, 1); else list.push(key);
+          repo.setShoppingChecked(state.date, list);
+          renderRecipe();
+        })();
+        break;
+      case 'shop-clear':
+        repo.setShoppingChecked(state.date, []); renderRecipe(); toast('已取消全部勾选'); break;
       case 'new-custom': openCustomDish(); break;
       case 'add-ing':
         $('#ingList').insertAdjacentHTML('beforeend', ingLine()); break;
@@ -2753,12 +2983,30 @@ body.theme-cute .add-date-btn .adb-sub,body.theme-cute .add-date-btn .adb-arrow{
         if (!isFinite(v) || v <= 0) { toast('请输入有效数值'); return; }
         repo.setCalorieTarget(v); renderAll(); toast('目标已保存'); break;
       case 'export': openExport(); break;
+      case 'download-export':
+        (function () {
+          var t = $('#exportText'); if (!t) return;
+          downloadText('每日食谱备份-' + C.todayStr() + '.json', t.value);
+          toast('备份文件已生成，检查浏览器下载');
+        })(); break;
       case 'copy-export': copyText($('#exportText').value, '备份文本已复制'); break;
       case 'import': openImport(); break;
+      case 'do-merge':
+        (function () {
+          var text = ($('#importText') || {}).value || '';
+          if (!text.trim()) { toast('请先选择备份文件或粘贴备份文本'); return; }
+          try { JSON.parse(text); } catch (e) { toast('备份格式不正确（不是有效 JSON）'); return; }
+          openConfirm('合并导入备份', '将保留当前全部数据，只把备份里多出的记录、菜品、食材营养和收藏补进来。同一天同一餐同一道菜保留份数较大者，不会重复累加。', function () {
+            var cnt = repo.mergeData(text);
+            if (cnt < 0) { toast('合并失败：备份格式不正确'); return; }
+            renderAll();
+            toast(cnt > 0 ? '已合并 ' + cnt + ' 项内容' : '没有新的内容可合并');
+          }, '确认合并', '不会删除现有数据');
+        })(); break;
       case 'do-import':
         (function () {
           var text = $('#importText').value;
-          openConfirm('恢复备份', '将用备份内容覆盖当前的全部食谱记录、自定义菜与设置。', function () {
+          openConfirm('恢复备份', '将用备份内容覆盖当前的全部食谱记录、自定义菜、食材营养、收藏与设置。', function () {
             var cnt = repo.importData(text);
             if (cnt < 0) { toast('恢复失败：文本格式不正确'); return; }
             renderAll(); toast('已恢复 ' + cnt + ' 条记录');
@@ -2871,6 +3119,17 @@ body.theme-cute .add-date-btn .adb-sub,body.theme-cute .add-date-btn .adb-arrow{
       reader.readAsText(file, 'UTF-8');
       return;
     }
+    if (e.target.id === 'importFile') {
+      var bakFile = e.target.files && e.target.files[0];
+      if (!bakFile) return;
+      var bakReader = new FileReader();
+      bakReader.onload = function () {
+        var ta = $('#importText');
+        if (ta) { ta.value = bakReader.result; toast('已读取备份文件，可选择「合并导入」或「覆盖恢复」'); }
+      };
+      bakReader.readAsText(bakFile, 'UTF-8');
+      return;
+    }
     if (['reco-activity', 'reco-stage'].indexOf(e.target.id) < 0) return;
     clearTimeout(window.__recoTimer);
     readRecoForm(); calcReco();
@@ -2882,7 +3141,7 @@ body.theme-cute .add-date-btn .adb-sub,body.theme-cute .add-date-btn .adb-arrow{
   SHARE.load();
   renderAll();
   SHARE.autoJoin();
-  window.__recipeApp = { state: state, repo: repo, recoState: recoState, renderAll: renderAll, renderSettings: renderSettings, closeSheet: closeSheet, SHARE: SHARE, getTheme: getTheme, applyTheme: applyTheme };
+  window.__recipeApp = { state: state, repo: repo, recoState: recoState, copyState: copyState, renderAll: renderAll, renderSettings: renderSettings, closeSheet: closeSheet, SHARE: SHARE, getTheme: getTheme, applyTheme: applyTheme };
 })();
 </script>
 </body>

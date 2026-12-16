@@ -12,12 +12,14 @@
   'use strict';
 
   /* ==================== 常量 / 枚举 ==================== */
-  var APP_VERSION = 'v0.0.0.01';
+  var APP_VERSION = 'v0.0.0.02';
   var DEFAULT_CALORIE_TARGET = 2000;
   var KEY_CUSTOM_DISHES = '_custom_dishes';
   var KEY_CALORIE_TARGET = '_calorie_target';
   var KEY_INGREDIENTS = '_ingredient_nutrition';
   var KEY_NUTRITION_MODE = '_nutrition_mode';
+  var KEY_FAVORITES = '_favorites';
+  var KEY_SHOPPING = '_shopping_checked';
   var BACKUP_VERSION = 1;
 
   var IngredientType = { MAIN: 'MAIN', SEASONING: 'SEASONING' };
@@ -1076,9 +1078,53 @@
       this.saveDay(date, entries);
       return entries;
     },
-    clearDay: function (date) { this.storage.removeItem(date); },
+    clearDay: function (date) {
+      this.storage.removeItem(date);
+      var checked = safeParseObject(this.storage.getItem(KEY_SHOPPING));
+      if (checked[date]) { delete checked[date]; this.storage.setItem(KEY_SHOPPING, JSON.stringify(checked)); }
+    },
     recordedDates: function () {
       return this.storage.keys().filter(isDateKey).sort();
+    },
+    /* ---------- 常吃 / 最近 ---------- */
+    favorites: function () {
+      return safeParseArray(this.storage.getItem(KEY_FAVORITES)).filter(function (x) { return typeof x === 'string'; });
+    },
+    toggleFavorite: function (dishId) {
+      var list = this.favorites(), idx = list.indexOf(dishId);
+      if (idx >= 0) list.splice(idx, 1); else list.unshift(dishId);
+      this.storage.setItem(KEY_FAVORITES, JSON.stringify(list));
+      return idx < 0;
+    },
+    recentDishIds: function (limit) {
+      limit = limit || 6;
+      var out = [];
+      var dates = this.recordedDates().slice().reverse();
+      for (var i = 0; i < dates.length && out.length < limit; i++) {
+        this.getDay(dates[i]).forEach(function (e) {
+          if (out.length < limit && out.indexOf(e.dishId) < 0) out.push(e.dishId);
+        });
+      }
+      return out;
+    },
+    /* ---------- 复制某一餐到指定日期 / 餐次（同菜合并份数） ---------- */
+    copyMeal: function (fromDate, fromMeal, toDate, toMeal) {
+      var from = mealFrom(fromMeal).key, to = mealFrom(toMeal).key;
+      var src = this.getDay(fromDate).filter(function (e) { return e.mealType === from; });
+      var self = this;
+      src.forEach(function (e) { self.addDish(toDate, e.dishId, e.servings, to); });
+      return src.length;
+    },
+    /* ---------- 采购清单勾选状态（按日期保存） ---------- */
+    shoppingChecked: function (date) {
+      var all = safeParseObject(this.storage.getItem(KEY_SHOPPING));
+      var arr = all[date];
+      return Array.isArray(arr) ? arr.filter(function (x) { return typeof x === 'string'; }) : [];
+    },
+    setShoppingChecked: function (date, keys) {
+      var all = safeParseObject(this.storage.getItem(KEY_SHOPPING));
+      if (Array.isArray(keys) && keys.length) all[date] = keys.slice(); else delete all[date];
+      this.storage.setItem(KEY_SHOPPING, JSON.stringify(all));
     },
     customDishes: function () {
       var arr = safeParseArray(this.storage.getItem(KEY_CUSTOM_DISHES));
@@ -1167,6 +1213,7 @@
         _nutrition_mode: this.nutritionMode()
       };
       root[KEY_CUSTOM_DISHES] = this.customDishes().map(dishToJson);
+      root[KEY_FAVORITES] = this.favorites();
       root[KEY_INGREDIENTS] = this.ingredientOverrides();
       var plans = {};
       var self = this;
@@ -1204,6 +1251,9 @@
         this.recordedDates().forEach(function (d) { self.storage.removeItem(d); });
         parsedDays.forEach(function (pd) { self.saveDay(pd.date, pd.entries); });
         this._writeCustom(parsedCustom);
+        if (Array.isArray(root[KEY_FAVORITES])) {
+          this.storage.setItem(KEY_FAVORITES, JSON.stringify(root[KEY_FAVORITES].filter(function (x) { return typeof x === 'string'; })));
+        }
         var target = root[KEY_CALORIE_TARGET] != null ? parseFloat(root[KEY_CALORIE_TARGET]) : NaN;
         if (isFinite(target) && target > 0) this.setCalorieTarget(target);
         if (root[KEY_INGREDIENTS] && typeof root[KEY_INGREDIENTS] === 'object') {
@@ -1217,6 +1267,82 @@
         return -1;
       }
     },
+    /* 合并导入：保留现有数据，把备份里多出来的部分补进来。
+       - 同一天+餐次+菜品：保留份数较大者（重复导入同一份备份不会翻倍）
+       - 自定义菜按 id：备份同 id 覆盖，其他保留
+       - 食材营养、收藏：取并集，备份同键覆盖
+       - 目标/口径：仅当前尚未设置时采用备份值
+       返回实际新增或更新的条目数；JSON 无效返回 -1。 */
+    mergeData: function (json) {
+      try {
+        var root = JSON.parse(json);
+        if (!root || typeof root !== 'object' || Array.isArray(root)) return -1;
+        var plans = root.plans && typeof root.plans === 'object' && !Array.isArray(root.plans) ? root.plans : {};
+        var self = this, changes = 0;
+        Object.keys(plans).forEach(function (date) {
+          if (!isDateKey(date)) return;
+          var arr = Array.isArray(plans[date]) ? plans[date] : [];
+          var existing = self.getDay(date), changed = false;
+          arr.forEach(function (o) {
+            if (!o || !o.dishId) return;
+            var servings = typeof o.servings === 'number' && o.servings > 0 ? o.servings : 1;
+            var mealType = o.mealType ? mealFrom(o.mealType).key : MealType.LUNCH.key;
+            var found = false;
+            for (var i = 0; i < existing.length; i++) {
+              if (existing[i].dishId === o.dishId && existing[i].mealType === mealType) {
+                found = true;
+                if (servings > existing[i].servings) { existing[i].servings = servings; changed = true; changes++; }
+                break;
+              }
+            }
+            if (!found) { existing.push({ dishId: o.dishId, servings: servings, mealType: mealType }); changed = true; changes++; }
+          });
+          if (changed) self.saveDay(date, existing);
+        });
+        var customArr = Array.isArray(root[KEY_CUSTOM_DISHES]) ? root[KEY_CUSTOM_DISHES] : [];
+        var incomingCustom = customArr.map(dishFromJson).filter(Boolean);
+        if (incomingCustom.length) {
+          var cur = this.customDishes();
+          incomingCustom.forEach(function (d) {
+            var idx = -1;
+            for (var i = 0; i < cur.length; i++) if (cur[i].id === d.id) { idx = i; break; }
+            if (idx >= 0) {
+              if (JSON.stringify(dishToJson(cur[idx])) !== JSON.stringify(dishToJson(d))) { cur[idx] = d; changes++; }
+            } else { cur.push(d); changes++; }
+          });
+          this._writeCustom(cur);
+        }
+        if (root[KEY_INGREDIENTS] && typeof root[KEY_INGREDIENTS] === 'object' && !Array.isArray(root[KEY_INGREDIENTS])) {
+          var ingMap = this.ingredientOverrides();
+          Object.keys(root[KEY_INGREDIENTS]).forEach(function (k) {
+            var rec = normalizeIngredientRecord(root[KEY_INGREDIENTS][k]);
+            if (!rec) return;
+            var key = normIngredientName(rec.name);
+            var before = ingMap[key] ? JSON.stringify(ingMap[key]) : '';
+            if (JSON.stringify(rec) !== before) { ingMap[key] = rec; changes++; }
+          });
+          this.storage.setItem(KEY_INGREDIENTS, JSON.stringify(ingMap));
+        }
+        if (Array.isArray(root[KEY_FAVORITES])) {
+          var favs = this.favorites();
+          root[KEY_FAVORITES].forEach(function (id) {
+            if (typeof id === 'string' && favs.indexOf(id) < 0) { favs.push(id); changes++; }
+          });
+          this.storage.setItem(KEY_FAVORITES, JSON.stringify(favs));
+        }
+        if (this.storage.getItem(KEY_CALORIE_TARGET) == null) {
+          var target = root[KEY_CALORIE_TARGET] != null ? parseFloat(root[KEY_CALORIE_TARGET]) : NaN;
+          if (isFinite(target) && target > 0) this.setCalorieTarget(target);
+        }
+        if (this.storage.getItem(KEY_NUTRITION_MODE) == null &&
+            (root._nutrition_mode === 'ingredient' || root._nutrition_mode === 'dish')) {
+          this.setNutritionMode(root._nutrition_mode);
+        }
+        return changes;
+      } catch (e) {
+        return -1;
+      }
+    },
     clearAll: function () {
       var self = this;
       this.recordedDates().forEach(function (d) { self.storage.removeItem(d); });
@@ -1224,6 +1350,8 @@
       this.storage.removeItem(KEY_CALORIE_TARGET);
       this.storage.removeItem(KEY_INGREDIENTS);
       this.storage.removeItem(KEY_NUTRITION_MODE);
+      this.storage.removeItem(KEY_FAVORITES);
+      this.storage.removeItem(KEY_SHOPPING);
     }
   };
 

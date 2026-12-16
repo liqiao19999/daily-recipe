@@ -14,7 +14,7 @@ var mime = {
 };
 http.createServer(function (req, res) {
   var p = decodeURIComponent(req.url.split('?')[0]);
-  if (p === '/') p = '/preview-v0.0.0.01.html';
+  if (p === '/') p = '/preview-v0.0.0.02.html';
   var f = path.join(root, p);
   fs.readFile(f, function (e, b) {
     if (e) { res.writeHead(404); res.end('not found'); return; }

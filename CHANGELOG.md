@@ -1,6 +1,6 @@
 # 版本记录
 
-> 当前已保存版本：**v0.0.0.01**
+> 当前已保存版本：**v0.0.0.02**
 > 规则：v0.0.0.01 之后，**每次修改（功能 / 样式 / 修复）都新增一个版本号**（末位 +1：v0.0.0.02、v0.0.0.03……），先改版本号再改代码。
 
 ## 版本号怎么加
@@ -19,6 +19,33 @@ node bump-version.js 0.0.1.00   # 也可以指定目标版本
 5. 需要时同步更新线上分享版（`web/` 目录发布）
 
 **版本号出现位置**：`VERSION`（构建时自动注入模板的 `<title>`、顶栏、底部与页面标题）；Android 的 `app/build.gradle`；`preview-v<版本>.html` 文件名；README 当前版本行。模板里写的是 `v__VERSION__` 占位符，不要手写死版本号。
+
+## v0.0.0.02 · 2026-12-16（已保存 ✅）
+
+按「增功能建议」优先做的一版：常吃与最近、复制本餐、采购清单勾选、JSON 合并备份。
+
+**新增功能**
+- 常吃与最近：记一餐顶部快捷区（收藏 ⭐ 优先 + 最近吃过 🕒，最多 8 个），点一下按 1 份记入所选日期与餐次；菜品列表与菜品明细可收藏/取消。收藏存于 `_favorites`，随导出 / 覆盖恢复 / 云端共享同步
+- 复制本餐：每个餐次标题右侧「复制」→ 选目标日期（复用年/月/日三级日历，`copy` 模式：标题「选择复制日期」、摘要「将复制到这一天」、图例「将复制到」、底部「返回复制」/「回到今天」）+ 目标餐次，默认次日同餐次；来源与目标相同时拦截提示；复制按份数并入目标并切到目标日期
+- 采购清单勾选：每项可标记已备，进度「已备 x / N」，勾选按日期保存（`_shopping_checked`），刷新不丢；清空当天自动清勾选；临时勾选不写入备份
+- 备份增强：导出弹层新增「下载 .json」；恢复弹层支持选择 `.json` 文件或粘贴，新增「合并导入」`repo.mergeData()`——保留现有数据，同天同餐同菜份数取较大者（重复导入不翻倍，幂等），自定义菜同 id 以备份为准，食材营养 / 收藏取并集，目标 / 口径仅本机未设时采用备份值；原「覆盖恢复」保留
+- 核心 Repository 新增：`favorites / toggleFavorite / recentDishIds / copyMeal / shoppingChecked / setShoppingChecked / mergeData`；`clearDay` 连带清勾选，`clearAll` 清收藏与勾选；旧版备份（无收藏字段）可正常恢复且不清掉本机收藏
+
+**验收（全部实际运行）**
+
+| 脚本 | 结果 |
+|---|---|
+| verify-v002.js（新增） | 149 / 149 |
+| test-recipe-core.js | 349 / 349 |
+| test-ui-browser.js | 118 / 118 |
+| verify-date-sheet-size.js | 32 / 32 |
+| verify-doodle.js | 31 / 31 |
+| verify-themes.js | 77 / 77 |
+| verify-glass.js | 26 / 26 |
+| verify-share-panel.js | 18 / 18 |
+| verify-add-date.js | 46 / 46 |
+
+**改动文件**：`recipe-core.js`、`preview.template.html`、构建产物（`preview-v0.0.0.02.html`、`index.html`、`web/index.html`）、新增 `verify-v002.js`、`README.md`、`CHANGELOG.md`、`VERSION`、`app/build.gradle`。线上共享版（`web/` 发布）尚未同步，需要时另行发布。
 
 <!-- 新版本写在这里 -->
 
