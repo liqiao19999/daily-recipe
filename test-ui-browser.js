@@ -48,7 +48,7 @@ async function main() {
 
   await send('Runtime.enable');
   await send('Page.enable');
-  await send('Page.navigate', { url: 'http://127.0.0.1:8733/preview-v0.0.0.02.html' });
+  await send('Page.navigate', { url: 'http://127.0.0.1:8733/preview-v0.0.0.03.html' });
   await sleep(900);
   // 每次从干净存储开始，保证基线数据一致（避免上轮测试残留影响断言）
   await evalJs('localStorage.clear()');
@@ -61,8 +61,8 @@ async function main() {
   ok((await evalJs("document.querySelectorAll('.page.active').length")) === 1, '默认只有一个激活页');
   ok((await evalJs("document.querySelector('#page-recipe').classList.contains('active')")) === true, '默认显示食谱页');
   ok((await evalJs("document.querySelectorAll('.dish').length")) > 0, '示例数据已渲染出菜品');
-  ok((await evalJs("window.RecipeCore.BUILTIN_DISHES.length")) === 154, '内置菜谱 154 道');
-  ok((await evalJs("window.RecipeCore.CUISINES.length")) === 13, '菜系/场景标签 13 类');
+  ok((await evalJs("window.RecipeCore.BUILTIN_DISHES.length")) === 441, '内置菜谱 441 道');
+  ok((await evalJs("window.RecipeCore.CUISINES.length")) === 19, '菜系/场景标签 19 类');
 
   console.log('\n▸ 日期切换');
   var d0 = await evalJs('window.__recipeApp.state.date');

@@ -18,16 +18,16 @@ function group(name) { console.log('\n▸ ' + name); }
 
 /* ---------- 1. 数据目录 ---------- */
 group('数据目录');
-eq(C.BUILTIN_DISHES.length, 154, '内置菜谱共 154 道');
+eq(C.BUILTIN_DISHES.length, 441, '内置菜谱共 441 道');
 var ids = C.BUILTIN_DISHES.map(function (d) { return d.id; });
-eq(new Set(ids).size, 154, '菜谱 id 无重复');
-eq(new Set(C.BUILTIN_DISHES.map(function (d) { return d.name; })).size, 154, '菜名无重复');
+eq(new Set(ids).size, 441, '菜谱 id 无重复');
+eq(new Set(C.BUILTIN_DISHES.map(function (d) { return d.name; })).size, 441, '菜名无重复');
 var catCount = {};
 C.BUILTIN_DISHES.forEach(function (d) { catCount[d.category] = (catCount[d.category] || 0) + 1; });
-eq(catCount.MEAT, 57, '荤菜 57 道');
-eq(catCount.VEGETABLE, 32, '素菜 32 道');
-eq(catCount.STAPLE, 45, '主食 45 道');
-eq(catCount.SOUP, 20, '汤羹 20 道');
+eq(catCount.MEAT, 154, '荤菜 154 道');
+eq(catCount.VEGETABLE, 71, '素菜 71 道');
+eq(catCount.STAPLE, 122, '主食 122 道');
+eq(catCount.SOUP, 52, '汤羹 52 道');
 C.BUILTIN_DISHES.forEach(function (d) {
   ok(d.nutrition.calories > 0 && d.nutrition.protein >= 0 && d.ingredients.length > 0, d.name + ' 营养与食材完整');
 });
@@ -282,7 +282,7 @@ C.BUILTIN_DISHES.forEach(function (d) {
     if (!C.findIngredient(i.name, idb) && !seenIng[i.name]) { missingIng.push(i.name); seenIng[i.name] = 1; }
   });
 });
-eq(missingIng.length, 0, '154 道菜的全部食材均有营养数据' + (missingIng.length ? '：' + missingIng.join(',') : ''));
+eq(missingIng.length, 0, '441 道菜的全部食材均有营养数据' + (missingIng.length ? '：' + missingIng.join(',') : ''));
 ok(C.findIngredient('蒜', idb).name === '大蒜', '别名「蒜」解析到「大蒜」');
 ok(C.findIngredient('黑木耳', idb).name === '木耳', '别名「黑木耳」解析到「木耳」');
 eq(C.findIngredient('不存在的食材', idb), null, '未知食材返回 null');
