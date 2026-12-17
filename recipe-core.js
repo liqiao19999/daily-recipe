@@ -12,7 +12,7 @@
   'use strict';
 
   /* ==================== 常量 / 枚举 ==================== */
-  var APP_VERSION = 'v0.0.0.03';
+  var APP_VERSION = 'v0.0.0.04';
   var DEFAULT_CALORIE_TARGET = 2000;
   var KEY_CUSTOM_DISHES = '_custom_dishes';
   var KEY_CALORIE_TARGET = '_calorie_target';
@@ -21,7 +21,11 @@
   var KEY_FAVORITES = '_favorites';
   var KEY_SHOPPING = '_shopping_checked';
   var KEY_DISH_OVERRIDES = '_dish_overrides';
+  var KEY_PANTRY = '_pantry';
+  var KEY_NUTRIENT_TARGETS = '_nutrient_targets';
   var BACKUP_VERSION = 1;
+  var DEFAULT_NUTRIENT_TARGETS = { protein: 60, fat: 60, carbs: 275, fiber: 25, sodium: 2000 };
+  var NUTRIENT_TARGET_KEYS = ['protein', 'fat', 'carbs', 'fiber', 'sodium'];
 
   var IngredientType = { MAIN: 'MAIN', SEASONING: 'SEASONING' };
   var DishCategory = {
@@ -1687,6 +1691,215 @@
     return num + ing.unit;
   }
 
+  /* ==================== 冰箱库存 / 营养目标 / 评分 / 热力图 / 随机推荐 ==================== */
+  function normalizeNutrientTargets(obj) {
+    var out = {};
+    var src = obj && typeof obj === 'object' ? obj : {};
+    NUTRIENT_TARGET_KEYS.forEach(function (k) {
+      var v = parseFloat(src[k]);
+      out[k] = isFinite(v) && v > 0 ? v : DEFAULT_NUTRIENT_TARGETS[k];
+    });
+    return out;
+  }
+  /* 单项营养评分（0-100）：达到目标区间为 100；钠是上限项，超过按超出比例扣分 */
+  function nutrientScore(entries, catalog, calorieTarget, nutrientTargets) {
+    var n = totalNutrition(entries, catalog);
+    var ct = calorieTarget > 0 ? calorieTarget : DEFAULT_CALORIE_TARGET;
+    var nt = normalizeNutrientTargets(nutrientTargets);
+    var defs = [
+      { key: 'calories', label: '热量', unit: 'kcal', actual: n.calories, target: ct, limit: false },
+      { key: 'protein', label: '蛋白质', unit: 'g', actual: n.protein, target: nt.protein, limit: false },
+      { key: 'fat', label: '脂肪', unit: 'g', actual: n.fat, target: nt.fat, limit: false },
+      { key: 'carbs', label: '碳水', unit: 'g', actual: n.carbs, target: nt.carbs, limit: false },
+      { key: 'fiber', label: '膳食纤维', unit: 'g', actual: n.fiber, target: nt.fiber, limit: false },
+      { key: 'sodium', label: '钠', unit: 'mg', actual: n.sodium, target: nt.sodium, limit: true }
+    ];
+    var items = defs.map(function (d) {
+      var ratio = d.target > 0 ? d.actual / d.target : 0;
+      var status = 'good', score = 100;
+      if (d.limit) {
+        if (ratio > 1) { status = 'high'; score = Math.max(0, 100 - (ratio - 1) * 100); }
+        else if (d.actual === 0) { status = 'good'; score = 100; }
+      } else {
+        if (ratio < 0.85) { status = 'low'; score = Math.max(0, ratio / 0.85 * 100); }
+        else if (ratio > 1.15) { status = 'high'; score = Math.max(0, 100 - (ratio - 1.15) * 100); }
+      }
+      return {
+        key: d.key, label: d.label, unit: d.unit, actual: d.actual, target: d.target,
+        ratio: ratio, status: status, score: Math.round(score), limit: d.limit
+      };
+    });
+    var avg = items.reduce(function (s, x) { return s + x.score; }, 0) / items.length;
+    avg = Math.round(avg);
+    var level = avg >= 85 ? '优秀' : (avg >= 70 ? '良好' : (avg >= 50 ? '一般' : '需改善'));
+    return { score: avg, level: level, items: items, targets: nt, calorieTarget: ct };
+  }
+  /* 热量热力等级：0 无记录，1 很低，2 偏低，3 适中，4 偏高 */
+  function heatLevel(calories, target) {
+    if (!(calories > 0)) return 0;
+    var t = target > 0 ? target : DEFAULT_CALORIE_TARGET;
+    var r = calories / t;
+    if (r < 0.5) return 1;
+    if (r < 0.85) return 2;
+    if (r <= 1.1) return 3;
+    return 4;
+  }
+  function normPantryName(name) { return String(name == null ? '' : name).trim(); }
+  function normalizePantryList(list) {
+    var out = [], seen = {};
+    (Array.isArray(list) ? list : []).forEach(function (x) {
+      if (!x) return;
+      var name = normPantryName(typeof x === 'string' ? x : x.name);
+      if (!name) return;
+      var amount = parseFloat(x.amount);
+      if (!isFinite(amount) || amount < 0) amount = 0;
+      var unit = (x.unit && String(x.unit).trim()) || 'g';
+      var key = normIngredientName(name);
+      var item = { name: name, amount: amount, unit: unit };
+      if (seen[key] != null) out[seen[key]] = item;
+      else { seen[key] = out.length; out.push(item); }
+    });
+    return out;
+  }
+  /* 库存是否覆盖某项食材：同名即可；库存未填数量视为不限量；填了数量则需同单位且不少于所需 */
+  function pantryCovers(pantryList, name, amount, unit) {
+    var key = normIngredientName(name);
+    var list = normalizePantryList(pantryList);
+    for (var i = 0; i < list.length; i++) {
+      if (normIngredientName(list[i].name) !== key) continue;
+      if (!(list[i].amount > 0)) return true;
+      if (unit && list[i].unit === unit && list[i].amount >= (parseFloat(amount) || 0) - 1e-9) return true;
+      return false;
+    }
+    return false;
+  }
+  function pantryHas(pantryList, name) {
+    var key = normIngredientName(name);
+    return normalizePantryList(pantryList).some(function (p) { return normIngredientName(p.name) === key; });
+  }
+  /* 多日食材汇总：dayEntries = [{ date, entries }, ...]；返回同 aggregatedIngredients 结构并附带 days 出现天数 */
+  function aggregateIngredientsRange(dayEntries, catalog) {
+    var map = {}, order = [];
+    (Array.isArray(dayEntries) ? dayEntries : []).forEach(function (de) {
+      if (!de) return;
+      var date = de.date || '';
+      var items = aggregatedIngredients(de.entries || [], catalog);
+      items.forEach(function (ing) {
+        var key = ing.name + '|' + ing.unit + '|' + ing.type;
+        if (!map[key]) {
+          map[key] = { name: ing.name, amount: ing.amount, unit: ing.unit, type: ing.type, days: [] };
+          order.push(key);
+        } else {
+          map[key].amount += ing.amount;
+        }
+        if (date && map[key].days.indexOf(date) < 0) map[key].days.push(date);
+      });
+    });
+    var typeOrd = { MAIN: 0, SEASONING: 1 };
+    return order.map(function (k) { return map[k]; }).sort(function (a, b) {
+      if (typeOrd[a.type] !== typeOrd[b.type]) return typeOrd[a.type] - typeOrd[b.type];
+      return b.amount - a.amount;
+    });
+  }
+  /* 「今天吃什么」：按餐次适配 + 剩余热量 + 冰箱库存覆盖率 + 收藏加权随机挑菜。
+     opts: { remaining: 数值或 null, exclude: [菜品 id], count: 3, favorites: [id], pantry: [...], rng: fn, catalog: {...} }
+     返回 [{ id, name, category, calories, reason, pantryHits, pantryTotal }] */
+  function recommendDishes(catalogMap, mealKey, opts) {
+    opts = opts || {};
+    var meal = mealFrom(mealKey).key;
+    var exclude = Array.isArray(opts.exclude) ? opts.exclude : [];
+    var favorites = Array.isArray(opts.favorites) ? opts.favorites : [];
+    var pantry = Array.isArray(opts.pantry) ? opts.pantry : [];
+    var rng = typeof opts.rng === 'function' ? opts.rng : Math.random;
+    var slots = meal === 'BREAKFAST' ? ['STAPLE', 'SOUP', 'VEGETABLE']
+      : (meal === 'SNACK' ? ['OTHER', 'STAPLE', 'VEGETABLE'] : ['MEAT', 'VEGETABLE', 'STAPLE']);
+    var remaining = typeof opts.remaining === 'number' && isFinite(opts.remaining) ? opts.remaining : null;
+    var all = Object.keys(catalogMap || {}).map(function (k) { return catalogMap[k]; }).filter(function (d) { return d && d.id && d.name; });
+    if (remaining != null && remaining >= 100) {
+      var within = all.filter(function (d) { return d.nutrition.calories <= remaining; });
+      if (within.length >= Math.min(count, 3)) all = within;
+    }
+    function mealFit(d) {
+      var tags = d.tags || [];
+      var isBreakfastTag = tags.indexOf('早餐') >= 0;
+      if (meal === 'BREAKFAST') {
+        if (isBreakfastTag) return 3;
+        if (d.category === 'STAPLE' || d.category === 'SOUP') return 2;
+        if (d.category === 'VEGETABLE' || d.category === 'OTHER') return 1.2;
+        return 0.4;
+      }
+      if (meal === 'SNACK') {
+        if (d.category === 'OTHER' || tags.indexOf('小吃') >= 0 || tags.indexOf('甜品') >= 0) return 2.5;
+        if (d.category === 'STAPLE' || d.category === 'VEGETABLE') return 1.2;
+        return 0.4;
+      }
+      if (d.category === 'MEAT' || d.category === 'VEGETABLE' || d.category === 'STAPLE') return 1.6;
+      if (d.category === 'SOUP') return 1.2;
+      return 1;
+    }
+    function makeCand(d) {
+      var ings = (d.ingredients || []).filter(function (i) { return i.type !== 'SEASONING'; });
+      var hits = 0;
+      ings.forEach(function (i) { if (pantryHas(pantry, i.name)) hits++; });
+      var cov = ings.length ? hits / ings.length : 0;
+      var fav = favorites.indexOf(d.id) >= 0;
+      var fit = mealFit(d);
+      var score = fit + cov * 4 + (fav ? 0.6 : 0);
+      var roll = rng();
+      return {
+        d: d, hits: hits, total: ings.length, cov: cov, fav: fav, fit: fit,
+        score: score + roll * 1.8, roll: roll
+      };
+    }
+    function pickFrom(pool) {
+      pool.sort(function (a, b) { return b.score - a.score; });
+      return pool.length ? pool[0] : null;
+    }
+    var picked = [], pickedCal = 0;
+    var count = typeof opts.count === 'number' && opts.count > 0 ? Math.floor(opts.count) : 3;
+    var used = {};
+    exclude.concat([]).forEach(function (id) { used[id] = 1; });
+    slots.forEach(function (slotCat, idx) {
+      if (picked.length >= count) return;
+      var cands = all.filter(function (d) { return !used[d.id]; }).map(makeCand);
+      if (!cands.length) return;
+      var pool = cands.filter(function (c) { return c.d.category === slotCat; });
+      if (!pool.length) pool = cands;
+      if (remaining != null && remaining > 0) {
+        var left = remaining - pickedCal;
+        var allowance = Math.max(left, 150);
+        var fitting = pool.filter(function (c) { return c.d.nutrition.calories <= allowance; });
+        if (fitting.length) pool = fitting;
+        else pool = pool.slice().sort(function (a, b) { return a.d.nutrition.calories - b.d.nutrition.calories; });
+      }
+      var best = pickFrom(pool);
+      if (!best) return;
+      picked.push(best);
+      used[best.d.id] = 1;
+      pickedCal += best.d.nutrition.calories;
+    });
+    // 若分类槽位不足，补齐到 count（排除已选）
+    while (picked.length < count) {
+      var rest = all.filter(function (d) { return !used[d.id]; }).map(makeCand);
+      if (!rest.length) break;
+      var b = pickFrom(rest);
+      picked.push(b); used[b.d.id] = 1; pickedCal += b.d.nutrition.calories;
+    }
+    return picked.map(function (c) {
+      var d = c.d, reason;
+      if (c.total > 0 && c.hits > 0) reason = '冰箱已有 ' + c.hits + '/' + c.total + ' 种主料';
+      else if (c.fav) reason = '常吃收藏';
+      else if (d.category === 'VEGETABLE') reason = '来点蔬菜';
+      else if (d.category === 'STAPLE') reason = '配个主食';
+      else if (meal === 'BREAKFAST') reason = '适合早餐';
+      else reason = '换换口味';
+      return {
+        id: d.id, name: d.name, category: d.category, calories: d.nutrition.calories,
+        tags: d.tags || [], reason: reason, pantryHits: c.hits, pantryTotal: c.total
+      };
+    });
+  }
+
   /* ==================== 存储抽象 ==================== */
   function createMemoryStorage(seed) {
     var data = {};
@@ -1838,6 +2051,66 @@
       if (Array.isArray(keys) && keys.length) all[date] = keys.slice(); else delete all[date];
       this.storage.setItem(KEY_SHOPPING, JSON.stringify(all));
     },
+    /* ---------- 冰箱库存（家里有什么） ---------- */
+    pantry: function () {
+      var raw = this.storage.getItem(KEY_PANTRY);
+      if (!raw) return [];
+      try { return normalizePantryList(JSON.parse(raw)); } catch (e) { return []; }
+    },
+    setPantry: function (list) {
+      var norm = normalizePantryList(list);
+      if (norm.length) this.storage.setItem(KEY_PANTRY, JSON.stringify(norm));
+      else this.storage.removeItem(KEY_PANTRY);
+      return norm;
+    },
+    addPantryItem: function (item) {
+      var name = normPantryName(item && (typeof item === 'string' ? item : item.name));
+      if (!name) return null;
+      var list = this.pantry();
+      var amount = parseFloat(item && item.amount);
+      if (!isFinite(amount) || amount < 0) amount = 0;
+      var unit = (item && item.unit && String(item.unit).trim()) || 'g';
+      var key = normIngredientName(name);
+      var found = false;
+      for (var i = 0; i < list.length; i++) {
+        if (normIngredientName(list[i].name) !== key) continue;
+        list[i].name = name;
+        // 已有记录且本次填了数量：已有具体数量则累加，原先不限量则改为该数量；本次未填数量：改为不限量（0）
+        if (amount > 0) list[i].amount = list[i].amount > 0 ? list[i].amount + amount : amount;
+        else list[i].amount = 0;
+        list[i].unit = unit;
+        found = true;
+        break;
+      }
+      if (!found) list.push({ name: name, amount: amount, unit: unit });
+      return this.setPantry(list);
+    },
+    removePantryItem: function (name) {
+      var key = normIngredientName(name);
+      var list = this.pantry().filter(function (p) { return normIngredientName(p.name) !== key; });
+      return this.setPantry(list);
+    },
+    clearPantry: function () { this.storage.removeItem(KEY_PANTRY); },
+    /* ---------- 每日营养目标（蛋白/脂肪/碳水/纤维/钠） ---------- */
+    nutrientTargets: function () {
+      var raw = this.storage.getItem(KEY_NUTRIENT_TARGETS);
+      var obj = null;
+      if (raw) { try { obj = JSON.parse(raw); } catch (e) { obj = null; } }
+      return normalizeNutrientTargets(obj);
+    },
+    setNutrientTargets: function (partial) {
+      var cur = this.nutrientTargets();
+      if (partial && typeof partial === 'object') {
+        NUTRIENT_TARGET_KEYS.forEach(function (k) {
+          if (partial[k] == null) return;
+          var v = parseFloat(partial[k]);
+          if (isFinite(v) && v > 0) cur[k] = v;
+        });
+      }
+      this.storage.setItem(KEY_NUTRIENT_TARGETS, JSON.stringify(cur));
+      return cur;
+    },
+    resetNutrientTargets: function () { this.storage.removeItem(KEY_NUTRIENT_TARGETS); },
     customDishes: function () {
       var arr = safeParseArray(this.storage.getItem(KEY_CUSTOM_DISHES));
       return arr.map(dishFromJson).filter(Boolean);
@@ -1979,6 +2252,8 @@
       })(this.dishOverrides());
       root[KEY_FAVORITES] = this.favorites();
       root[KEY_INGREDIENTS] = this.ingredientOverrides();
+      root[KEY_PANTRY] = this.pantry();
+      root[KEY_NUTRIENT_TARGETS] = this.nutrientTargets();
       var plans = {};
       var self = this;
       this.recordedDates().forEach(function (date) {
@@ -2032,6 +2307,12 @@
         if (isFinite(target) && target > 0) this.setCalorieTarget(target);
         if (root[KEY_INGREDIENTS] && typeof root[KEY_INGREDIENTS] === 'object') {
           this.storage.setItem(KEY_INGREDIENTS, JSON.stringify(root[KEY_INGREDIENTS]));
+        }
+        if (Array.isArray(root[KEY_PANTRY])) {
+          this.setPantry(root[KEY_PANTRY]);
+        }
+        if (root[KEY_NUTRIENT_TARGETS] && typeof root[KEY_NUTRIENT_TARGETS] === 'object' && !Array.isArray(root[KEY_NUTRIENT_TARGETS])) {
+          this.storage.setItem(KEY_NUTRIENT_TARGETS, JSON.stringify(normalizeNutrientTargets(root[KEY_NUTRIENT_TARGETS])));
         }
         if (root._nutrition_mode === 'ingredient' || root._nutrition_mode === 'dish') {
           this.setNutritionMode(root._nutrition_mode);
@@ -2118,6 +2399,24 @@
           });
           this.storage.setItem(KEY_FAVORITES, JSON.stringify(favs));
         }
+        if (Array.isArray(root[KEY_PANTRY])) {
+          var curPantry = this.pantry();
+          var pantryChanged = false;
+          normalizePantryList(root[KEY_PANTRY]).forEach(function (p) {
+            var pk = normIngredientName(p.name);
+            var existing = null;
+            for (var i = 0; i < curPantry.length; i++) if (normIngredientName(curPantry[i].name) === pk) { existing = curPantry[i]; break; }
+            if (!existing) { curPantry.push(p); pantryChanged = true; changes++; return; }
+            if (existing.unit !== p.unit) return;
+            if (p.amount === 0 && existing.amount !== 0) { existing.amount = 0; pantryChanged = true; changes++; }
+            else if (p.amount > existing.amount) { existing.amount = p.amount; pantryChanged = true; changes++; }
+          });
+          if (pantryChanged) this.setPantry(curPantry);
+        }
+        if (this.storage.getItem(KEY_NUTRIENT_TARGETS) == null &&
+            root[KEY_NUTRIENT_TARGETS] && typeof root[KEY_NUTRIENT_TARGETS] === 'object' && !Array.isArray(root[KEY_NUTRIENT_TARGETS])) {
+          this.setNutrientTargets(root[KEY_NUTRIENT_TARGETS]);
+        }
         if (this.storage.getItem(KEY_CALORIE_TARGET) == null) {
           var target = root[KEY_CALORIE_TARGET] != null ? parseFloat(root[KEY_CALORIE_TARGET]) : NaN;
           if (isFinite(target) && target > 0) this.setCalorieTarget(target);
@@ -2141,6 +2440,8 @@
       this.storage.removeItem(KEY_NUTRITION_MODE);
       this.storage.removeItem(KEY_FAVORITES);
       this.storage.removeItem(KEY_SHOPPING);
+      this.storage.removeItem(KEY_PANTRY);
+      this.storage.removeItem(KEY_NUTRIENT_TARGETS);
     }
   };
 
@@ -2205,8 +2506,9 @@
   }
 
   /* ==================== 建议规则引擎（对应 buildAdvice） ==================== */
-  function buildAdvice(entries, catalog, calorieTarget) {
+  function buildAdvice(entries, catalog, calorieTarget, nutrientTargets) {
     var result = [];
+    var nt = normalizeNutrientTargets(nutrientTargets);
     var nutri = totalNutrition(entries, catalog);
     var target = calorieTarget > 0 ? calorieTarget : 2000;
     var cal = nutri.calories;
@@ -2222,11 +2524,11 @@
     else add('WARN', '热量摄入偏高',
       '当日 ' + Math.round(cal) + ' kcal，超出目标 ' + Math.round(cal - target) + ' kcal。可减少高油高糖菜品或适当增加运动量。');
 
-    // 2. 蛋白质
-    if (nutri.protein < 45) add('TIP', '蛋白质不足',
-      '蛋白质 ' + Math.round(nutri.protein) + ' g，低于推荐（约 60 g）。建议增加鱼、蛋、瘦肉、豆制品。');
+    // 2. 蛋白质（目标值的 75% 以下算不足）
+    if (nutri.protein < nt.protein * 0.75) add('TIP', '蛋白质不足',
+      '蛋白质 ' + Math.round(nutri.protein) + ' g，低于目标（约 ' + Math.round(nt.protein) + ' g）。建议增加鱼、蛋、瘦肉、豆制品。');
     else add('GOOD', '蛋白质充足',
-      '蛋白质 ' + Math.round(nutri.protein) + ' g，满足日常所需，有助于维持肌肉与免疫力。');
+      '蛋白质 ' + Math.round(nutri.protein) + ' g，满足目标 ' + Math.round(nt.protein) + ' g，有助于维持肌肉与免疫力。');
 
     // 3. 脂肪供能比
     var te = totalEnergy(nutri);
@@ -2251,12 +2553,12 @@
     else add('GOOD', '蔬菜搭配不错',
       '安排了 ' + veggieCount + ' 道素菜，符合多样搭配的原则。');
 
-    if (nutri.fiber < 15 && nutri.calories > 0) add('TIP', '膳食纤维不足',
-      '膳食纤维 ' + Math.round(nutri.fiber) + ' g，建议增至 25 g 左右。可多选粗粮、豆类和高纤维蔬菜。');
+    if (nutri.fiber < nt.fiber * 0.6 && nutri.calories > 0) add('TIP', '膳食纤维不足',
+      '膳食纤维 ' + Math.round(nutri.fiber) + ' g，建议增至 ' + Math.round(nt.fiber) + ' g 左右。可多选粗粮、豆类和高纤维蔬菜。');
 
-    // 5. 钠
-    if (nutri.sodium > 2000) add('WARN', '钠摄入偏高',
-      '估算钠 ' + Math.round(nutri.sodium) + ' mg，偏高。建议少放盐和酱油，少吃腌制、加工食品。');
+    // 5. 钠（按上限目标判断）
+    if (nutri.sodium > nt.sodium) add('WARN', '钠摄入偏高',
+      '估算钠 ' + Math.round(nutri.sodium) + ' mg，超出目标上限 ' + Math.round(nt.sodium) + ' mg，偏高。建议少放盐和酱油，少吃腌制、加工食品。');
 
     // 6. 多样性
     var cats = {};
@@ -2280,6 +2582,18 @@
     var bkCal = nutritionOf(entries, 'BREAKFAST', catalog).calories;
     if (entries.some(function (e) { return e.mealType === 'BREAKFAST'; }) && bkCal < target * 0.15) add('TIP', '早餐偏少',
       '早餐仅 ' + Math.round(bkCal) + ' kcal。建议早餐占全天 25-30%，可加主食、蛋或牛奶。');
+
+    // 9. 按项目标打分：列出偏离目标的项目
+    if (entries.length > 0) {
+      var sc = nutrientScore(entries, catalog, target, nt);
+      var off = sc.items.filter(function (x) { return x.status !== 'good'; }).map(function (x) {
+        return x.label + (x.status === 'high' ? '偏高' : '偏低') + '（' + Math.round(x.actual) + '/' + Math.round(x.target) + x.unit + '）';
+      });
+      if (sc.score >= 85) add('GOOD', '营养目标综合评分 ' + sc.score + ' 分（' + sc.level + '）',
+        off.length ? '各项基本达标，' + off.join('、') + '，可按需微调。' : '热量与各项营养均在目标区间内，继续保持。');
+      else add('TIP', '营养目标综合评分 ' + sc.score + ' 分（' + sc.level + '）',
+        off.length ? '偏离目标的项目：' + off.join('、') + '。可在设置里调整每日营养目标。' : '可在设置里调整每日营养目标，让评分更贴合你的情况。');
+    }
 
     return result;
   }
@@ -2305,6 +2619,10 @@
     estimateDishNutrition: estimateDishNutrition, effectiveCatalog: effectiveCatalog,
     parseIngredientNutrition: parseIngredientNutrition,
     ingredientCsv: ingredientCsv, ING_CSV_HEADER: ING_CSV_HEADER,
+    DEFAULT_NUTRIENT_TARGETS: DEFAULT_NUTRIENT_TARGETS, NUTRIENT_TARGET_KEYS: NUTRIENT_TARGET_KEYS,
+    normalizeNutrientTargets: normalizeNutrientTargets, nutrientScore: nutrientScore, heatLevel: heatLevel,
+    normalizePantryList: normalizePantryList, pantryCovers: pantryCovers, pantryHas: pantryHas,
+    aggregateIngredientsRange: aggregateIngredientsRange, recommendDishes: recommendDishes,
     createMemoryStorage: createMemoryStorage, createBrowserStorage: createBrowserStorage,
     Repository: Repository, dishToJson: dishToJson, dishFromJson: dishFromJson,
     buildAdvice: buildAdvice

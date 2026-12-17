@@ -3,7 +3,7 @@
  * 运行：node verify-glass.js
  */
 var fs = require('fs');
-var h = fs.readFileSync('preview-v0.0.0.03.html', 'utf8');
+var h = fs.readFileSync('preview-v0.0.0.04.html', 'utf8');
 var pass = 0, fail = 0;
 function ok(cond, name) { if (cond) pass++; else { fail++; console.error('  ✗ ' + name); } }
 function has(s, name) { ok(h.indexOf(s) >= 0, name); }
