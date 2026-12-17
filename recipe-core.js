@@ -12,7 +12,7 @@
   'use strict';
 
   /* ==================== 常量 / 枚举 ==================== */
-  var APP_VERSION = 'v0.0.0.04';
+  var APP_VERSION = 'v0.0.0.05';
   var DEFAULT_CALORIE_TARGET = 2000;
   var KEY_CUSTOM_DISHES = '_custom_dishes';
   var KEY_CALORIE_TARGET = '_calorie_target';

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b2b47"/>
+      <stop offset="0.55" stop-color="#101c31"/>
+      <stop offset="1" stop-color="#0a1020"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.32" r="0.62">
+      <stop offset="0" stop-color="#7c9cc4" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#7c9cc4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bowl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fb0d6"/>
+      <stop offset="1" stop-color="#33517a"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c9a24d"/>
+      <stop offset="0.5" stop-color="#f0d591"/>
+      <stop offset="1" stop-color="#c9a24d"/>
+    </linearGradient>
+    <linearGradient id="steam" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#7c9cc4"/>
+      <stop offset="1" stop-color="#f0d591"/>
+    </linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="112" fill="url(#halo)"/>
+  <rect x="6" y="6" width="500" height="500" rx="107" fill="none" stroke="#7c9cc4" stroke-opacity="0.22" stroke-width="3"/>
+
+  <!-- 碗底投影 -->
+  <ellipse cx="256" cy="392" rx="118" ry="22" fill="#000" opacity="0.35" filter="url(#soft)"/>
+
+  <!-- 蒸汽（热量） -->
+  <g fill="none" stroke="url(#steam)" stroke-width="11" stroke-linecap="round" opacity="0.95">
+    <path d="M212 226 C194 198 232 182 212 152 C200 133 220 120 213 106"/>
+    <path d="M256 218 C238 186 276 168 256 134 C244 112 263 99 256 84"/>
+    <path d="M300 226 C282 198 320 182 300 152 C288 133 308 120 301 106"/>
+  </g>
+  <g fill="#f0d591" filter="url(#glow)">
+    <circle cx="213" cy="104" r="6"/>
+    <circle cx="256" cy="82" r="6"/>
+    <circle cx="301" cy="104" r="6"/>
+  </g>
+
+  <!-- 碗内食材（三大营养素色） -->
+  <path d="M158 250 A98 30 0 0 1 354 250 L354 256 L158 256 Z" fill="#ff6b6b" opacity="0.92"/>
+  <path d="M186 250 A70 22 0 0 1 326 250 L326 256 L186 256 Z" fill="#4ecdc4" opacity="0.92"/>
+  <path d="M216 250 A40 13 0 0 1 296 250 L296 256 L216 256 Z" fill="#ffd93d" opacity="0.95"/>
+
+  <!-- 碗身 -->
+  <path d="M150 250 C150 344 198 388 256 388 C314 388 362 344 362 250 Z" fill="url(#bowl)" stroke="url(#rim)" stroke-width="5"/>
+  <!-- 碗身高光 -->
+  <path d="M170 274 C176 332 206 360 236 370" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="9" stroke-linecap="round"/>
+  <!-- 碗口描边 -->
+  <ellipse cx="256" cy="250" rx="106" ry="30" fill="none" stroke="url(#rim)" stroke-width="7"/>
+  <ellipse cx="256" cy="250" rx="106" ry="30" fill="#0b1322" opacity="0.18"/>
+
+  <!-- 每日日历角标 -->
+  <g>
+    <rect x="352" y="118" width="76" height="82" rx="16" fill="#f0d591"/>
+    <rect x="352" y="118" width="76" height="26" rx="16" fill="#c9a24d"/>
+    <rect x="364" y="106" width="10" height="24" rx="5" fill="#e4b863"/>
+    <rect x="406" y="106" width="10" height="24" rx="5" fill="#e4b863"/>
+    <circle cx="378" cy="168" r="7" fill="#2c2c2c"/>
+    <circle cx="402" cy="168" r="7" fill="#2c2c2c"/>
+    <circle cx="378" cy="186" r="7" fill="#2c2c2c" opacity="0.35"/>
+    <circle cx="402" cy="186" r="7" fill="#2c2c2c" opacity="0.35"/>
+  </g>
+</svg>

@@ -30,7 +30,7 @@
   参数 `nutrientTargets`（默认值与旧版一致，保持向后兼容）；`APP_VERSION` 同步为 `v0.0.0.04`。
 
 **验收（全部实际运行通过）**
-- 新增 `verify-v004.js`：**129 / 129**（核心 68 + 浏览器 61）
+- 新增 `verify-v004.js`：**129 / 129**（核心 68 + 浏览器 61；v0.0.0.05 管理页改版后适配为 131 项全通过）
 - 回归：`test-recipe-core` 642 / 642、`test-ui-browser` 118 / 118、`verify-date-sheet-size` 32 / 32、
   `verify-doodle` 31 / 31、`verify-themes` 77 / 77、`verify-glass` 26 / 26、`verify-share-panel` 18 / 18、
   `verify-add-date` 46 / 46、`verify-v002` 149 / 149、`verify-v003` 30 / 30、`verify-v003b` 89 / 89
@@ -38,11 +38,42 @@
 
 **改动文件**：`recipe-core.js`、`preview.template.html`、新增 `verify-v004.js`、`verify-v002.js / verify-v003.js / verify-v003b.js`（版本号断言同步）、构建产物（`preview-v0.0.0.04.html`、`index.html`、`web/index.html`）、`README.md`、`CHANGELOG.md`、`VERSION`、`app/build.gradle`。线上共享版（`web/` 发布）需另行发布。
 
+## v0.0.0.05 · 2026-12-17（已保存 ✅）
+
+冰箱库存与菜谱管理从设置页拆出，独立成「管理」页面。
+
+**新增 / 调整**
+- **底部「🗂️ 管理」标签（独立页面）**：底部导航由 4 个标签变为 5 个（食谱 / 统计 / 建议 / 管理 / 设置），
+  新增 `#page-manage`，标题「冰箱与菜谱管理」；进入管理页时隐藏全局日期条，页面顶部只保留品牌与「+ 记一餐」。
+- **冰箱库存（管理页内联）**：由原来的设置页弹层改为管理页内联面板（`#pantryPanel`）：
+  标题带数量、空状态提示、食材名/数量/单位/加入表单（加入后自动清空输入框）、列表逐项移除、
+  清空库存；移除与清空仍保留二次确认，数量留空 = 不限量，同名食材累加。
+- **菜谱管理（管理页）**：`#dishManagePanel` 汇总菜谱总数 / 自定义数量 / 内置已改数量，
+  提供「🍲 菜谱明细管理」与「＋ 新建自定义菜品」两个入口卡片，并直接列出全部自定义菜品（可删除，需二次确认）。
+  从管理页进入菜谱明细管理后返回按钮显示「返回管理页」；从食材营养库进入仍显示「返回食材营养库」。
+- **设置页精简**：移除原「🧊 冰箱库存」与「🍳 自定义菜品」两个面板，改为「🧊 冰箱与菜谱管理」入口面板，
+  显示「冰箱库存 N 项 / 菜谱 N 道 / 自定义 N 道」计数与「进入管理页」按钮（点击跳到管理标签并高亮）。
+- `renderAll` / `render()` 纳入 `renderManage()`；`body.tab-manage` 控制日期条隐藏；
+  `window.__recipeApp` 暴露 `renderManage`；`recipe-core.js` 版本常量同步 `v0.0.0.05`。
+
+**验收（全部实际运行通过）**
+- 新增 `verify-v005.js`：**54 / 54**（核心 2 + 浏览器 52）
+- 回归：`test-recipe-core` 642 / 642、`test-ui-browser` 118 / 118、`verify-date-sheet-size` 32 / 32、
+  `verify-doodle` 31 / 31、`verify-themes` 77 / 77、`verify-glass` 26 / 26、`verify-share-panel` 18 / 18、
+  `verify-add-date` 46 / 46、`verify-v002` 149 / 149、`verify-v003` 30 / 30、`verify-v003b` 89 / 89、
+  `verify-v004` 131 / 131（冰箱库存段落适配为管理页内联）
+- 四主题截图检查：玻璃 / 涂鸦 / 韩式 / 可爱四套主题下管理页两块面板、表单、入口卡片与 5 标签底栏均正常无溢出。
+
+**改动文件**：`VERSION`、`preview.template.html`、`recipe-core.js`（APP_VERSION）、`verify-v005.js`（新增）、
+`verify-v004.js` / `verify-v002.js` / `verify-v003.js` / `verify-v003b.js`（版本号与选择器/流程适配）、
+`test-ui-browser.js`（自定义菜流程改走管理页）、`app/build.gradle`、构建产物（`preview-v0.0.0.05.html`、
+`index.html`、`web/index.html`）、`README.md`、`CHANGELOG.md`。线上共享版（`web/` 发布）需另行发布。
+
 <!-- 新版本写在这里 -->
 
 # 版本记录
 
-> 当前已保存版本：**v0.0.0.04**
+> 当前已保存版本：**v0.0.0.05**
 > 规则：v0.0.0.01 之后，**每次修改（功能 / 样式 / 修复）都新增一个版本号**（末位 +1：v0.0.0.02、v0.0.0.03……），先改版本号再改代码。
 
 ## 版本号怎么加

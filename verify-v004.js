@@ -1,4 +1,4 @@
-/* v0.0.0.04 新功能验收：
+/* v0.0.0.05 新功能验收：
  *   1) 「今天吃什么」随机推荐（餐次适配 + 剩余热量 + 库存优先 + 换一批）
  *   2) 按周汇总采购清单（多日食材合并、已备/库存排除、复制）
  *   3) 冰箱库存（家里有什么：管理 + 采购清单标已有 + 推荐优先）
@@ -20,7 +20,7 @@ function fresh() {
 
 /* ================= 一、核心纯逻辑 ================= */
 console.log('\n▸ 版本与接口');
-ok(C.APP_VERSION === 'v0.0.0.04', '核心版本为 v0.0.0.04', C.APP_VERSION);
+ok(C.APP_VERSION === 'v0.0.0.05', '核心版本为 v0.0.0.05', C.APP_VERSION);
 ['normalizeNutrientTargets', 'nutrientScore', 'heatLevel', 'normalizePantryList', 'pantryCovers', 'pantryHas',
   'aggregateIngredientsRange', 'recommendDishes', 'DEFAULT_NUTRIENT_TARGETS'].forEach(function (fn) {
   ok(typeof C[fn] !== 'undefined', '核心导出 ' + fn);
@@ -200,12 +200,12 @@ async function main() {
   await send('Runtime.enable'); await send('Page.enable');
   await send('Page.bringToFront');
   await send('Emulation.setDeviceMetricsOverride', { width: 430, height: 900, deviceScaleFactor: 2, mobile: true });
-  await send('Page.navigate', { url: 'http://127.0.0.1:8733/preview-v0.0.0.04.html' });
+  await send('Page.navigate', { url: 'http://127.0.0.1:8733/preview-v0.0.0.05.html' });
   await sleep(1400);
   await ev('localStorage.clear();location.reload()');
   await sleep(1500);
   await ready();
-  ok((await ev('document.title')).indexOf('v0.0.0.04') >= 0, '页面标题版本号为 v0.0.0.04', await ev('document.title'));
+  ok((await ev('document.title')).indexOf('v0.0.0.05') >= 0, '页面标题版本号为 v0.0.0.05', await ev('document.title'));
 
   /* ---------- 统计页：时间线 / 评分 / 热力图 ---------- */
   console.log('\n▸ 统计页：进食时间线 + 营养评分 + 热力图');
@@ -285,49 +285,48 @@ async function main() {
   await ev("document.querySelector('#sheet [data-act=close-sheet]').click()"); await sleep(250);
 
   /* ---------- 冰箱库存 ---------- */
-  console.log('\n▸ 冰箱库存：管理 + 采购清单标已有 + 排除待买');
-  await ev("document.querySelector('[data-tab=settings]').click()"); await sleep(350);
-  ok(await ev("!!document.querySelector('[data-act=pantry-open]')") === true, '设置页有「管理冰箱库存」入口');
-  await ev("document.querySelector('[data-act=pantry-open]').click()"); await sleep(400);
-  ok((await ev("document.querySelector('#sheet .st').textContent")).indexOf('冰箱库存') >= 0, '打开冰箱库存弹层');
-  ok(await ev("!!document.querySelector('#sheet .ws-empty')") === true, '初始库存为空并显示提示');
-  await ev("(function(){document.querySelector('#pantryName').value='五花肉';document.querySelector('#pantryAmount').value='';document.querySelector('#pantryUnit').value='g';document.querySelector('[data-act=pantry-add]').click();})()"); await sleep(450);
-  var pantry1 = await ev("(function(){var rows=document.querySelectorAll('#sheet .pantry-row');var r=rows[0];return {n:rows.length,txt:r?r.textContent:'',name:document.querySelector('#pantryName')?document.querySelector('#pantryName').value:''};})()");
-  ok(pantry1.n === 1 && pantry1.txt.indexOf('五花肉') >= 0 && pantry1.txt.indexOf('不限量') >= 0, '加入不限量食材「五花肉」并显示在列表', pantry1);
-  await ev("(function(){document.querySelector('#pantryName').value='鸡蛋';document.querySelector('#pantryAmount').value='2';document.querySelector('#pantryUnit').value='个';document.querySelector('[data-act=pantry-add]').click();})()"); await sleep(450);
-  var pantry2 = await ev("(function(){var rows=document.querySelectorAll('#sheet .pantry-row');return {n:rows.length,txts:[].slice.call(rows).map(function(r){return r.textContent;})};})()");
-  ok(pantry2.n === 2 && pantry2.txts.some(function (t) { return t.indexOf('鸡蛋') >= 0 && t.indexOf('2个') >= 0; }), '带数量加入「鸡蛋 2 个」', pantry2);
-  await ev("window.__recipeApp.closeSheet()"); await sleep(200);
+  console.log("\n▸ 冰箱库存：独立管理页 + 采购清单标已有 + 排除待买");
+  await ev("document.querySelector('[data-tab=manage]').click()"); await sleep(350);
+  var manageInfo = await ev("(function(){return {tab:window.__recipeApp.state.tab,active:document.querySelector('#page-manage').classList.contains('active'),cls:document.body.classList.contains('tab-manage'),title:document.querySelector('#page-manage .sec-title').textContent,datebar:getComputedStyle(document.querySelector('.datebar')).display,navs:document.querySelectorAll('.bottomnav .nav').length,pantryForm:!!document.querySelector('#pantryPanel #pantryName'),sheetOpen:document.querySelector('#sheetBackdrop').classList.contains('open')};})()");
+  ok(manageInfo.tab === 'manage' && manageInfo.active && manageInfo.cls, "底部新增「管理」标签并打开独立的冰箱与菜谱管理页", manageInfo);
+  ok(manageInfo.navs === 5 && manageInfo.title.indexOf('冰箱与菜谱管理') >= 0 && manageInfo.datebar === 'none', "管理页标题正确且不显示全局日期条", manageInfo);
+  ok(manageInfo.pantryForm && !manageInfo.sheetOpen, "冰箱库存改为在管理页内联展示（不再弹层）", manageInfo);
+  ok(await ev("!!document.querySelector('#dishManagePanel [data-act=dish-lib]') && !!document.querySelector('#dishManagePanel [data-act=new-custom]')") === true, "管理页同时提供菜谱明细管理与新建自定义菜品入口");
+  ok(await ev("!!document.querySelector('#pantryPanel .ws-empty')") === true, "初始库存为空并显示提示");
+  await ev("(function(){document.querySelector('#pantryName').value='五花肉';document.querySelector('#pantryAmount').value='';document.querySelector('#pantryUnit').value='g';document.querySelector('#page-manage [data-act=pantry-add]').click();})()"); await sleep(450);
+  var pantry1 = await ev("(function(){var rows=document.querySelectorAll('#page-manage .pantry-row');var r=rows[0];return {n:rows.length,txt:r?r.textContent:'',title:document.querySelector('#pantryPanel .panel-title').textContent};})()");
+  ok(pantry1.n === 1 && pantry1.txt.indexOf('五花肉') >= 0 && pantry1.txt.indexOf('不限量') >= 0 && pantry1.title.indexOf('(1)') >= 0, "加入不限量食材「五花肉」并显示在列表与计数", pantry1);
+  await ev("(function(){document.querySelector('#pantryName').value='鸡蛋';document.querySelector('#pantryAmount').value='2';document.querySelector('#pantryUnit').value='个';document.querySelector('#page-manage [data-act=pantry-add]').click();})()"); await sleep(450);
+  var pantry2 = await ev("(function(){var rows=document.querySelectorAll('#page-manage .pantry-row');return {n:rows.length,txts:[].slice.call(rows).map(function(r){return r.textContent;}),title:document.querySelector('#pantryPanel .panel-title').textContent};})()");
+  ok(pantry2.n === 2 && pantry2.txts.some(function (t) { return t.indexOf('鸡蛋') >= 0 && t.indexOf('2个') >= 0; }) && pantry2.title.indexOf('(2)') >= 0, "带数量加入「鸡蛋 2 个」", pantry2);
 
   await ev("document.querySelector('[data-tab=recipe]').click()"); await sleep(350);
   var shopHave = await ev("(function(){var rows=document.querySelectorAll('.summary-panel .ing-row');var have=document.querySelectorAll('.summary-panel .ing-row.have');var r0=have[0];return {n:rows.length,have:have.length,badge:r0?r0.textContent:'',hint:document.querySelector('.summary-panel .hint').textContent,checkboxes:document.querySelectorAll('.summary-panel .shop-check').length};})()");
-  ok(shopHave.have >= 1 && String(shopHave.badge).indexOf('已有') >= 0, '采购清单里冰箱已有的食材标为「已有」', shopHave);
-  ok(String(shopHave.hint).indexOf('冰箱已有 ' + shopHave.have + ' 项') >= 0, '采购清单提示显示冰箱已有项数', shopHave.hint);
-  ok(shopHave.n - shopHave.have === shopHave.checkboxes, '已有项不再显示勾选框（只剩余待买项可勾选）', shopHave);
+  ok(shopHave.have >= 1 && String(shopHave.badge).indexOf('已有') >= 0, "采购清单里冰箱已有的食材标为「已有」", shopHave);
+  ok(String(shopHave.hint).indexOf('冰箱已有 ' + shopHave.have + ' 项') >= 0, "采购清单提示显示冰箱已有项数", shopHave.hint);
+  ok(shopHave.n - shopHave.have === shopHave.checkboxes, "已有项不再显示勾选框（只剩余待买项可勾选）", shopHave);
   await ev("document.querySelector('.summary-panel .shop-all').click()"); await sleep(350);
   var shopAllState = await ev("(function(){var rows=document.querySelectorAll('.summary-panel .ing-row');var have=document.querySelectorAll('.summary-panel .ing-row.have');var done=document.querySelectorAll('.summary-panel .ing-row.done');var ls=(JSON.parse(localStorage.getItem('_shopping_checked')||'{}'))[window.RecipeCore.todayStr()]||[];return {n:rows.length,have:have.length,done:done.length,keys:ls.length,all:document.querySelectorAll('.summary-panel .shop-all').length,clear:document.querySelectorAll('.summary-panel .shop-clear').length,hint:document.querySelector('.summary-panel .hint').textContent};})()");
-  ok(shopAllState.done === shopAllState.n - shopAllState.have && shopAllState.keys === shopAllState.n - shopAllState.have, '「全部勾选配料」只勾选待买项，不含冰箱已有', shopAllState);
-  ok(shopAllState.hint.indexOf('已备 ' + (shopAllState.n - shopAllState.have) + ' / ' + shopAllState.n) >= 0 && shopAllState.all === 0 && shopAllState.clear === 1, '全选后进度与按钮状态正确', shopAllState);
+  ok(shopAllState.done === shopAllState.n - shopAllState.have && shopAllState.keys === shopAllState.n - shopAllState.have, "「全部勾选配料」只勾选待买项，不含冰箱已有", shopAllState);
+  ok(shopAllState.hint.indexOf('已备 ' + (shopAllState.n - shopAllState.have) + ' / ' + shopAllState.n) >= 0 && shopAllState.all === 0 && shopAllState.clear === 1, "全选后进度与按钮状态正确", shopAllState);
   await ev("document.querySelector('.summary-panel .shop-clear').click()"); await sleep(300);
   await ev("document.querySelector('.summary-panel .shop-week').click()"); await sleep(450);
   var wsHave = await ev("(function(){var s=document.querySelector('#sheet');return {rows:document.querySelectorAll('#sheet .ws-row').length,have:document.querySelectorAll('#sheet .ws-row.have').length,haveTxt:(document.querySelector('#sheet .ws-row.have')||{textContent:''}).textContent,sum:(s.querySelector('.ws-sum')||{}).textContent};})()");
-  ok(wsHave.rows > 0 && wsHave.have >= 1 && wsHave.haveTxt.indexOf('已有') >= 0 && /冰箱已有 \d+ 项/.test(wsHave.sum), '按周汇总同样把冰箱已有的食材标为「已有」并计入排除', wsHave);
+  ok(wsHave.rows > 0 && wsHave.have >= 1 && wsHave.haveTxt.indexOf('已有') >= 0 && /冰箱已有 \d+ 项/.test(wsHave.sum), "按周汇总同样把冰箱已有的食材标为「已有」并计入排除", wsHave);
   await ev("document.querySelector('#sheet [data-act=close-sheet]').click()"); await sleep(250);
 
   /* 移除 / 清空库存（均需二次确认） */
-  await ev("document.querySelector('[data-tab=settings]').click()"); await sleep(300);
-  await ev("document.querySelector('[data-act=pantry-open]').click()"); await sleep(400);
-  await ev("(function(){var b=[].slice.call(document.querySelectorAll('#sheet [data-act=pantry-remove]')).filter(function(x){return x.getAttribute('data-name')==='五花肉';})[0];b.click();})()"); await sleep(350);
-  ok((await ev("document.querySelector('#sheet .st').textContent")) === '移除库存食材' && await ev("!!document.querySelector('#sheet .confirm-warn')") === true, '移除库存食材先弹二次确认');
+  await ev("document.querySelector('[data-tab=manage]').click()"); await sleep(300);
+  await ev("(function(){var b=[].slice.call(document.querySelectorAll('#page-manage [data-act=pantry-remove]')).filter(function(x){return x.getAttribute('data-name')==='五花肉';})[0];b.click();})()"); await sleep(350);
+  ok((await ev("document.querySelector('#sheet .st').textContent")) === '移除库存食材' && await ev("!!document.querySelector('#sheet .confirm-warn')") === true, "移除库存食材先弹二次确认");
   await ev("document.querySelector('#sheet [data-act=confirm-yes]').click()"); await sleep(600);
-  var afterRemove = await ev("(function(){var rows=document.querySelectorAll('#sheet .pantry-row');return {title:document.querySelector('#sheet .st').textContent,n:rows.length,txts:[].slice.call(rows).map(function(r){return r.textContent;})};})()");
-  ok(afterRemove.title.indexOf('冰箱库存') >= 0 && afterRemove.n === 1 && afterRemove.txts[0].indexOf('鸡蛋') >= 0, '确认后移除「五花肉」并回到库存列表', afterRemove);
-  await ev("document.querySelector('#sheet [data-act=pantry-clear]').click()"); await sleep(350);
-  ok((await ev("document.querySelector('#sheet .st').textContent")) === '清空冰箱库存', '清空库存前弹二次确认');
+  var afterRemove = await ev("(function(){var rows=document.querySelectorAll('#page-manage .pantry-row');return {title:document.querySelector('#pantryPanel .panel-title').textContent,sheetOpen:document.querySelector('#sheetBackdrop').classList.contains('open'),n:rows.length,txts:[].slice.call(rows).map(function(r){return r.textContent;})};})()");
+  ok(afterRemove.title.indexOf('冰箱库存 (1)') >= 0 && !afterRemove.sheetOpen && afterRemove.n === 1 && afterRemove.txts[0].indexOf('鸡蛋') >= 0, "确认后移除「五花肉」并更新管理页列表与计数", afterRemove);
+  await ev("document.querySelector('#page-manage [data-act=pantry-clear]').click()"); await sleep(350);
+  ok((await ev("document.querySelector('#sheet .st').textContent")) === '清空冰箱库存', "清空库存前弹二次确认");
   await ev("document.querySelector('#sheet [data-act=confirm-yes]').click()"); await sleep(600);
-  var afterClear = await ev("(function(){return {empty:!!document.querySelector('#sheet .ws-empty'),rows:document.querySelectorAll('#sheet .pantry-row').length};})()");
-  ok(afterClear.rows === 0 && afterClear.empty, '确认后清空库存');
-  await ev("window.__recipeApp.closeSheet()"); await sleep(200);
+  var afterClear = await ev("(function(){return {empty:!!document.querySelector('#pantryPanel .ws-empty'),rows:document.querySelectorAll('#page-manage .pantry-row').length,title:document.querySelector('#pantryPanel .panel-title').textContent};})()");
+  ok(afterClear.rows === 0 && afterClear.empty && afterClear.title.indexOf('(0)') >= 0, "确认后清空库存并更新计数", afterClear);
 
   /* ---------- 营养目标按项设置 ---------- */
   console.log('\n▸ 每日营养目标：按项设置 + 统计/建议联动 + 恢复默认');

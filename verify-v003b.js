@@ -1,4 +1,4 @@
-/* v0.0.0.04 补充修订验收（版本号保持 v0.0.0.04 不变）：
+/* v0.0.0.05 补充修订验收（版本号保持 v0.0.0.05 不变）：
  *   1) 记一餐页上下间距统一（四主题共用）
  *   2) 采购清单「全部勾选配料」/「取消全部勾选」
  *   3) 食材营养库 →「菜谱明细管理」：修改已添加菜谱的明细（内置菜本地覆盖可恢复、自定义菜直接改）
@@ -18,7 +18,7 @@ function fresh() {
 
 /* ---------- 一、核心数据：菜谱明细管理 ---------- */
 console.log('\n▸ 版本与接口');
-ok(C.APP_VERSION === 'v0.0.0.04', '核心版本保持 v0.0.0.04', C.APP_VERSION);
+ok(C.APP_VERSION === 'v0.0.0.05', '核心版本保持 v0.0.0.05', C.APP_VERSION);
 var p0 = fresh().repo;
 ['dishOverrides', 'saveDishDetails', 'resetDishDetail', 'resetAllDishOverrides'].forEach(function (fn) {
   ok(typeof p0[fn] === 'function', 'Repository 提供 ' + fn + '()');
@@ -130,12 +130,12 @@ async function main() {
   }
   await send('Runtime.enable'); await send('Page.enable');
   await send('Emulation.setDeviceMetricsOverride', { width: 430, height: 900, deviceScaleFactor: 2, mobile: true });
-  await send('Page.navigate', { url: 'http://127.0.0.1:8733/preview-v0.0.0.04.html' });
+  await send('Page.navigate', { url: 'http://127.0.0.1:8733/preview-v0.0.0.05.html' });
   await sleep(1400);
   await ev('localStorage.clear();location.reload()');
   await sleep(1500);
   await ready();
-  ok((await ev('document.title')).indexOf('v0.0.0.04') >= 0, '页面版本号保持 v0.0.0.04', await ev('document.title'));
+  ok((await ev('document.title')).indexOf('v0.0.0.05') >= 0, '页面版本号保持 v0.0.0.05', await ev('document.title'));
 
   /* ---------- 记一餐页上下间距 ---------- */
   console.log('\n▸ 记一餐页上下间距（玻璃）');
@@ -181,7 +181,7 @@ async function main() {
   ok(shopState.hint.indexOf('已备 ' + shopState.n + ' / ' + shopState.n) >= 0, '进度显示已备 N / N', shopState.hint);
   ok(shopState.all === 0 && shopState.clear === 1, '全部勾选后隐藏全选按钮、显示「取消全部勾选」');
   ok(shopState.ls === 1, '勾选状态写入 localStorage（_shopping_checked）', shopState.ls);
-  await send('Page.navigate', { url: 'http://127.0.0.1:8733/preview-v0.0.0.04.html' });
+  await send('Page.navigate', { url: 'http://127.0.0.1:8733/preview-v0.0.0.05.html' });
   await sleep(1300); await ready();
   await ev("document.querySelector('[data-tab=recipe]').click()"); await sleep(250);
   var shopReload = await ev("(function(){var rows=document.querySelectorAll('.summary-panel .ing-row');var done=document.querySelectorAll('.summary-panel .ing-row.done');return {n:rows.length,done:done.length,hint:document.querySelector('.summary-panel .hint').textContent,clear:document.querySelectorAll('.summary-panel .shop-clear').length};})()");
@@ -195,9 +195,9 @@ async function main() {
   await ev("document.querySelector('[data-tab=settings]').click()"); await sleep(300);
   await ev("document.querySelector('[data-act=ing-lib]').click()"); await sleep(400);
   ok((await ev("document.querySelector('#sheet .st').textContent")) === '食材营养库', '打开食材营养库');
-  var entryTxt = await ev("(function(){var e=document.querySelector('.lib-entry[data-act=dish-lib]');return e?e.textContent:'';})()");
+  var entryTxt = await ev("(function(){var e=document.querySelector('#sheet .lib-entry[data-act=dish-lib]');return e?e.textContent:'';})()");
   ok(entryTxt.indexOf('菜谱明细管理') >= 0 && entryTxt.indexOf('441') >= 0, '营养库顶部出现「菜谱明细管理」菜单（含 441 道）', entryTxt);
-  await ev("document.querySelector('.lib-entry[data-act=dish-lib]').click()"); await sleep(500);
+  await ev("document.querySelector('#sheet .lib-entry[data-act=dish-lib]').click()"); await sleep(500);
   ok((await ev("document.querySelector('#sheet .st').textContent")) === '菜谱明细管理', '进入菜谱明细管理');
   ok(await ev("document.querySelectorAll('#dishLibList .dish-lib-row').length") === 441, '默认「全部」列出 441 道菜谱', await ev("document.querySelectorAll('#dishLibList .dish-lib-row').length"));
   ok(await ev("document.querySelectorAll('#dishLibFilter .glass-btn').length") === 4, '提供 4 个筛选：全部 / 今日已添加 / 自定义 / 已改内置');
@@ -237,7 +237,7 @@ async function main() {
   console.log('\n▸ 恢复内置默认明细');
   await ev("document.querySelector('[data-tab=settings]').click()"); await sleep(250);
   await ev("document.querySelector('[data-act=ing-lib]').click()"); await sleep(400);
-  await ev("document.querySelector('.lib-entry[data-act=dish-lib]').click()"); await sleep(450);
+  await ev("document.querySelector('#sheet .lib-entry[data-act=dish-lib]').click()"); await sleep(450);
   await ev("document.querySelector('#dishLibFilter [data-filter=OVERRIDE]').click()"); await sleep(450);
   ok(await ev("document.querySelectorAll('#dishLibList .dish-lib-row').length") === 1, '「已改内置」筛选出 1 道已改菜谱');
   await ev("document.querySelector('#dishLibList [data-act=dish-edit]').click()"); await sleep(400);
@@ -255,7 +255,7 @@ async function main() {
   console.log('\n▸ 自定义菜：管理页新建与修改明细');
   await ev("document.querySelector('[data-tab=settings]').click()"); await sleep(250);
   await ev("document.querySelector('[data-act=ing-lib]').click()"); await sleep(400);
-  await ev("document.querySelector('.lib-entry[data-act=dish-lib]').click()"); await sleep(450);
+  await ev("document.querySelector('#sheet .lib-entry[data-act=dish-lib]').click()"); await sleep(450);
   await ev("(function(){var i=document.querySelector('#dishLibSearch');i.value='';i.dispatchEvent(new Event('input',{bubbles:true}));})()"); await sleep(250);
   await ev("document.querySelector('#sheet [data-act=new-custom][data-src=dishlib]').click()"); await sleep(400);
   ok((await ev("document.querySelector('#sheet .st').textContent")) === '新建自定义菜', '管理页可新建自定义菜');
@@ -280,7 +280,7 @@ async function main() {
     await ev('window.__recipeApp.applyTheme(' + JSON.stringify(th2) + ', true)'); await sleep(400);
     await ev("document.querySelector('[data-tab=settings]').click()"); await sleep(200);
     await ev("document.querySelector('[data-act=ing-lib]').click()"); await sleep(350);
-    var thRes = await ev("(function(){var e=document.querySelector('.lib-entry[data-act=dish-lib]');var r=e.getBoundingClientRect();var s=document.querySelector('#sheet');return {w:Math.round(r.width),overflow:s.scrollWidth-s.clientWidth};})()");
+    var thRes = await ev("(function(){var e=document.querySelector('#sheet .lib-entry[data-act=dish-lib]');var r=e.getBoundingClientRect();var s=document.querySelector('#sheet');return {w:Math.round(r.width),overflow:s.scrollWidth-s.clientWidth};})()");
     ok(thRes && thRes.w > 260 && thRes.overflow <= 0, th2 + ' 主题：菜谱明细管理菜单正常显示且无溢出', thRes);
   }
   await ev("window.__recipeApp.closeSheet()"); await sleep(150);

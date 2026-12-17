@@ -48,7 +48,7 @@ async function main() {
 
   await send('Runtime.enable');
   await send('Page.enable');
-  await send('Page.navigate', { url: 'http://127.0.0.1:8733/preview-v0.0.0.04.html' });
+  await send('Page.navigate', { url: 'http://127.0.0.1:8733/preview-v0.0.0.05.html' });
   await sleep(900);
   // 每次从干净存储开始，保证基线数据一致（避免上轮测试残留影响断言）
   await evalJs('localStorage.clear()');
@@ -192,7 +192,7 @@ async function main() {
   ok((await evalJs("document.querySelectorAll('.advice').length")) > 0, '建议卡片已生成');
   ok((await evalJs("!!document.querySelector('.disclaimer')")) === true, '免责声明存在');
 
-  console.log('\n▸ 设置页：目标 / 备份 / 恢复 / 自定义菜');
+  console.log('\n▸ 设置页：目标 / 备份 / 恢复；管理页：自定义菜');
   await evalJs("document.querySelector('[data-tab=settings]').click()");
   await sleep(150);
   await evalJs("document.querySelector('#targetInput').value='1800';document.querySelector('[data-act=save-target]').click()");
@@ -202,14 +202,18 @@ async function main() {
   var backup = await evalJs("document.querySelector('#exportText').value");
   ok(backup.indexOf('plans') > 0 && backup.indexOf('_calorie_target') > 0, '导出包含计划与目标');
   await evalJs("document.querySelector('[data-act=close-sheet]').click()");
-  // 自定义菜
-  await evalJs("document.querySelector('[data-act=new-custom]').click()");
+  // 自定义菜（管理页）
+  await evalJs("document.querySelector('[data-tab=manage]').click()");
+  await sleep(150);
+  await evalJs("document.querySelector('#page-manage [data-act=new-custom]').click()");
   await sleep(100);
   await evalJs("document.querySelector('#cd-name').value='测试菜';document.querySelector('#cd-cal').value='333';document.querySelector('.ing-name').value='测试食材';document.querySelector('.ing-amount').value='100'");
   await evalJs("document.querySelector('[data-act=save-custom]').click()");
   await sleep(150);
   ok((await evalJs("Object.values(window.__recipeApp.repo.dishCatalog()).some(d=>d.name==='测试菜')")) === true, '自定义菜已保存进目录');
-  ok((await evalJs("document.body.textContent.indexOf('测试菜')") ) >= 0, '自定义菜显示在设置页');
+  ok((await evalJs("document.querySelector('#manageBody').textContent.indexOf('测试菜')") ) >= 0, '自定义菜显示在管理页');
+  await evalJs("document.querySelector('[data-tab=settings]').click()");
+  await sleep(120);
   // 恢复备份（覆盖式）
   var restored = await evalJs("(function(){var r=window.__recipeApp.repo;var b=r.exportData();r.clearAll();var n=r.importData(b);return {n:n,target:r.calorieTarget(),hasCustom:Object.values(r.dishCatalog()).some(d=>d.name==='测试菜')}})()");
   ok(restored.n > 0 && restored.target === 1800 && restored.hasCustom, '备份→清空→恢复数据完整（' + restored.n + ' 条）');
