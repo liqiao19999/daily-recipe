@@ -98,6 +98,35 @@
 `test-ui-browser.js`（自定义菜流程改走管理页）、`app/build.gradle`、构建产物（`preview-v0.0.0.05.html`、
 `index.html`、`web/index.html`）、`README.md`、`CHANGELOG.md`。线上共享版（`web/` 发布）需另行发布。
 
+**补充修订三（2026-12-17，版本号保持 v0.0.0.05 不变）**
+按建议一次性补齐「最推荐先做 5 项 + 值得做 8 项」共 13 项功能：
+
+*一、最推荐先做*
+- **一周菜单规划**：食谱页顶部「🗓️ 一周菜单」或管理页「打开一周菜单」进入 `plan-sheet`：按周（周一–周日，可前后翻周）给每天早/午/晚各餐安排菜品，选菜弹层 `plan-pick-sheet` 支持搜索、分类与忌口过滤；可「🎲 自动排未安排」「✅ 应用到当天」「📅 应用整周」（覆盖已有记录前二次确认）、「🛒 计划采购清单」（按超市分区，可复制待买清单）、「📄 复制上周」「清空本周」。菜单计划独立保存（`_week_plan`），不影响食谱记录。
+- **记餐自动扣减冰箱库存（可开关、可撤销）**：记一餐 / 补餐 / 今天吃什么 / 快捷加菜按食材用量扣减已填数量的库存（单位一致才扣，扣到 0 自动移除；不限量不扣）；管理页可切换「记餐自动扣库存：开 / 关」（`_auto_deduct_pantry`），每次扣减写入 `_pantry_undo`，管理页显示「上次扣减：菜名（N 项）」并提供「撤销扣减」；提示条显示「已扣减冰箱 N 项」。
+- **今日营养缺口与补餐建议**：食谱页有记录时显示 `#gapPanel`，4 个缺口标签（热量 / 蛋白质 / 膳食纤维 / 钠余量或超量），按缺口给出 3 道补餐建议（优先高蛋白 / 高纤维 / 清淡低热量，应用忌口过滤），点一下即按当前建议餐次记入。
+- **体重与目标**：统计页新增 `#weightPanel`：记录体重（20–400kg、按日期覆盖）、目标（减脂 / 维持 / 增肌）与目标体重；显示最新体重、较首次记录变化、多条记录时绘制趋势折线图；「按体重重算推荐热量」与热量推荐弹层自动带入最新体重与目标（存储 `_weight_log` / `_weight_goal`）。
+- **菜谱做法步骤**：菜品详情新增「📖 做法步骤」区域与「✍️ 编辑做法」弹层：可填写烹饪时间、难度（简单 / 中等 / 较难）与步骤（每行一步，自动去编号）；保存后详情显示有序步骤与「⏱ 分钟 · 难度」，食谱卡片同步显示时长与难度；随菜谱明细覆盖保存与导出 / 共享同步。
+
+*二、值得做*
+- **份量快捷调整**：记一餐弹层新增 0.5 / 1 / 1.5 / 2 份快捷选择（`#servPick`），添加提示显示份数，添加后回到默认 1 份。
+- **整日 / 整周复制**：食谱页「📄 复制整天」进入 `copyday-sheet`：把当天全部菜品复制到任选日期（前后翻日），目标已有菜品时二次确认并按同菜合并份数；另提供「复制本周 → 下周」整周复制（同样二次确认合并）。
+- **忌口与过敏原过滤**：管理页新增 `#dietPanel`，9 项忌口（海鲜 / 花生坚果 / 乳制品 / 鸡蛋 / 麸质 / 猪肉 / 牛肉 / 辛辣 / 素食）；开启后记一餐列表、菜单选菜、今天吃什么、补餐建议统一过滤（列表上方显示已启用的忌口提示），存储 `_diet_filters`。
+- **冰箱临期提醒**：冰箱库存可填保质期（选填），库存行显示临期标签（3 天内 / 已过期）；食谱页顶部出现 `#expirePanel` 临期提醒条（3 天内与已过期食材）。
+- **采购清单按超市分区**：当日清单、按周汇总、菜单计划采购清单及对应的复制文本统一按「蔬菜水果 → 肉蛋水产 → 米面粮油 → 豆制品 / 其他 → 调料干货」分区并排序，逛超市按动线走。
+- **周报 / 月报**：食谱页「📊 周报 / 月报」或统计页、管理页入口进入 `report-sheet`：周报（可翻周）/ 月报（可翻月）展示记录天数、平均热量与达标天数、平均营养评分与等级、平均蛋白 / 纤维 / 钠与常吃菜品；支持「复制文本」与「🖼️ 保存分享图」（720×1000 PNG canvas）。
+- **分享码**：管理页 `#shareCodePanel` 可「生成我的分享码」（包含自定义菜与一周菜单，`SR1-` 前缀 UTF-8 base64 文本）与「导入分享码」；导入前解析校验并二次确认，只合并新增 / 同 id 更新，不删除本机数据。
+
+**数据与兼容**
+- 新增存储键 `_week_plan` / `_weight_log` / `_weight_goal` / `_diet_filters` / `_auto_deduct_pantry` / `_pantry_undo`，`_pantry` 项新增可选 `expire`；`exportData / importData / mergeData / clearAll` 全部纳入（合并时周计划按日期餐次并集、体重只补缺日期、忌口取并集）。
+- `recipe-core.js` 新增纯函数：`normalizeSteps / normalizeDifficulty / normalizeCookMinutes / difficultyLabel / pantryExpiryInfo / expiringPantry / deductPantry / dishFilterWords / normalizeDietFilters / dishMatchesFilters / filterDishesByFilters / shoppingSection / groupBySupermarket / nutritionGaps / periodReport / encodeShareCode / decodeShareCode` 等；`Repository` 新增周计划、体重目标、忌口、自动扣减与撤销、整日 / 整周复制、分享码导入导出、做法步骤保存等方法。
+- 版本号保持 **v0.0.0.05** 不变（`VERSION`、核心 `APP_VERSION`、页面标题均未变）。
+
+**验收（全部实际运行通过）**
+- 新增 `verify-v005c.js`：**588 / 588**（版本与静态检查 + 13 项功能浏览器端到端 + 7 个新弹层 × 3 视口 × 4 主题一屏检查 + 无 JS 异常）
+- 回归：`test-recipe-core` 642/642、`test-ui-browser` 118/118、`verify-v002` 149/149、`verify-v003` 30/30、`verify-v003b` 89/89、`verify-v004` 131/131、`verify-v005` 56/56、`verify-v005b` 444/444、`verify-themes` 77/77、`verify-glass` 26/26、`verify-doodle` 31/31、`verify-share-panel` 18/18、`verify-add-date` 46/46、`verify-date-sheet-size` 32/32。
+- 改动文件：`recipe-core.js`、`preview.template.html`、新增 `verify-v005c.js`、构建产物（`preview-v0.0.0.05.html`、`index.html`、`web/index.html`）、`README.md`、`CHANGELOG.md`、`versions/v0.0.0.05/` 快照与 zip。
+
 <!-- 新版本写在这里 -->
 
 # 版本记录
