@@ -192,7 +192,7 @@ async function main() {
 
   /* ---------- 食材营养库 → 菜谱明细管理 ---------- */
   console.log('\n▸ 食材营养库入口 → 菜谱明细管理');
-  await ev("document.querySelector('[data-tab=settings]').click()"); await sleep(300);
+  await ev("document.querySelector('[data-tab=manage]').click()"); await sleep(300);
   await ev("document.querySelector('[data-act=ing-lib]').click()"); await sleep(400);
   ok((await ev("document.querySelector('#sheet .st').textContent")) === '食材营养库', '打开食材营养库');
   var entryTxt = await ev("(function(){var e=document.querySelector('#sheet .lib-entry[data-act=dish-lib]');return e?e.textContent:'';})()");
@@ -216,7 +216,7 @@ async function main() {
   ok((await ev("document.querySelector('#sheet .st').textContent")).indexOf('编辑菜谱明细') >= 0, '点编辑进入菜谱明细编辑页');
   var ed1 = await ev("(function(){return {name:document.querySelector('#de-name').value,cal:document.querySelector('#de-cal').value,ings:document.querySelectorAll('#dishIngList .ing-line').length,tags:document.querySelector('#de-tags').value};})()");
   ok(ed1.name === '红烧肉' && ed1.cal === '680' && ed1.ings === 6, '编辑页带出原菜名、热量与 6 行食材明细', ed1);
-  var statsBefore = await ev("(function(){document.querySelector('[data-tab=stats]').click();var v=parseFloat(document.querySelector('#statsBody .hero .num').textContent.replace(/,/g,''));document.querySelector('[data-tab=settings]').click();return v;})()");
+  var statsBefore = await ev("(function(){document.querySelector('[data-tab=stats]').click();var v=parseFloat(document.querySelector('#statsBody .hero .num').textContent.replace(/,/g,''));document.querySelector('[data-tab=manage]').click();return v;})()");
   // 修改热量、标签，新增一行食材后保存
   await ev("(function(){var c=document.querySelector('#de-cal');c.value='520';var t=document.querySelector('#de-tags');t.value=t.value+'、拿手菜';document.querySelector('[data-act=add-ing]').click();var rows=document.querySelectorAll('#dishIngList .ing-line');var last=rows[rows.length-1];last.querySelector('.ing-name').value='秘制酱';last.querySelector('.ing-amount').value='12';last.querySelector('.ing-unit').value='g';last.querySelector('.ing-type').value='SEASONING';document.querySelector('[data-act=dish-save]').click();})()");
   await sleep(600);
@@ -235,7 +235,7 @@ async function main() {
   ok(Math.abs((statsBefore - statsAfter) - 160 * hServ) < 0.01, '统计总热量随明细修改按份数减少（每份 -160 kcal × ' + hServ + ' 份）', { before: statsBefore, after: statsAfter, servings: hServ });
 
   console.log('\n▸ 恢复内置默认明细');
-  await ev("document.querySelector('[data-tab=settings]').click()"); await sleep(250);
+  await ev("document.querySelector('[data-tab=manage]').click()"); await sleep(250);
   await ev("document.querySelector('[data-act=ing-lib]').click()"); await sleep(400);
   await ev("document.querySelector('#sheet .lib-entry[data-act=dish-lib]').click()"); await sleep(450);
   await ev("document.querySelector('#dishLibFilter [data-filter=OVERRIDE]').click()"); await sleep(450);
@@ -253,7 +253,7 @@ async function main() {
   ok(recipeReset.card && recipeReset.no && recipeReset.noIng, '恢复后卡片回到 680 kcal 且新增食材消失', recipeReset);
 
   console.log('\n▸ 自定义菜：管理页新建与修改明细');
-  await ev("document.querySelector('[data-tab=settings]').click()"); await sleep(250);
+  await ev("document.querySelector('[data-tab=manage]').click()"); await sleep(250);
   await ev("document.querySelector('[data-act=ing-lib]').click()"); await sleep(400);
   await ev("document.querySelector('#sheet .lib-entry[data-act=dish-lib]').click()"); await sleep(450);
   await ev("(function(){var i=document.querySelector('#dishLibSearch');i.value='';i.dispatchEvent(new Event('input',{bubbles:true}));})()"); await sleep(250);
@@ -278,7 +278,7 @@ async function main() {
     var th2 = ['glass', 'doodle', 'korean', 'cute'][tj];
     await ev("window.__recipeApp.closeSheet()"); await sleep(120);
     await ev('window.__recipeApp.applyTheme(' + JSON.stringify(th2) + ', true)'); await sleep(400);
-    await ev("document.querySelector('[data-tab=settings]').click()"); await sleep(200);
+    await ev("document.querySelector('[data-tab=manage]').click()"); await sleep(200);
     await ev("document.querySelector('[data-act=ing-lib]').click()"); await sleep(350);
     var thRes = await ev("(function(){var e=document.querySelector('#sheet .lib-entry[data-act=dish-lib]');var r=e.getBoundingClientRect();var s=document.querySelector('#sheet');return {w:Math.round(r.width),overflow:s.scrollWidth-s.clientWidth};})()");
     ok(thRes && thRes.w > 260 && thRes.overflow <= 0, th2 + ' 主题：菜谱明细管理菜单正常显示且无溢出', thRes);

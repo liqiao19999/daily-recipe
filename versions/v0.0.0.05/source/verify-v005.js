@@ -1,9 +1,9 @@
 /* v0.0.0.05 验收：冰箱库存与菜谱管理独立为「管理」页面
  *   1) 底部新增「管理」标签（5 标签），独立页面 #page-manage，管理页不显示全局日期条
- *   2) 设置页仅保留入口与计数（go-manage），不再内嵌冰箱库存与自定义菜品管理
+ *   2) 设置页不再显示「食材营养库」「冰箱与菜谱管理」入口卡片，两张卡片全部移入管理页
  *   3) 冰箱库存在管理页内联管理：加入 / 不限量 / 数量合并 / 刷新保持 / 二次确认移除与清空
  *   4) 菜谱管理：菜谱明细管理入口（返回管理页）、新建与删除自定义菜品、计数联动
- *   5) 甘特入口兼容：食材营养库内的菜谱明细管理仍可返回食材营养库
+ *   5) 食材营养库在管理页内提供查看/编辑、导入与统计口径；从营养库进入菜谱明细管理仍返回营养库
  *   6) 四主题下管理页布局正常无溢出
  * 前置：node build-preview.js + node serve.js（8733）+ 调试浏览器 9223
  */
@@ -75,17 +75,19 @@ async function main() {
   ok(m2.dishHint.indexOf('441') >= 0 && m2.dishEntries.join(',') === 'dish-lib,new-custom', '菜谱管理区块：提示 441 道菜谱，提供菜谱明细管理与新建自定义菜品入口', m2);
   ok(m2.group.indexOf('自定义菜品 (0)') >= 0 && m2.customHint, '自定义菜品列表为空并给出提示', m2);
 
-  /* ---------- 设置页只保留入口 ---------- */
-  console.log('\n▸ 设置页只保留入口与计数');
+  /* ---------- 设置页不再出现这两个功能块 ---------- */
+  console.log('\n▸ 设置页移除食材营养库与冰箱管理入口');
   await ev("document.querySelector('[data-tab=settings]').click()"); await sleep(350);
-  var s1 = await ev("(function(){var s=document.querySelector('#page-settings');return {active:s.classList.contains('active'),cls:document.body.classList.contains('tab-manage'),hasPantryInput:!!s.querySelector('#pantryName'),hasPantryOpen:!!s.querySelector('[data-act=pantry-open]'),hasNewCustom:!!s.querySelector('[data-act=new-custom]'),hasCustomRow:!!s.querySelector('.custom-row'),hasGoManage:!!s.querySelector('[data-act=go-manage]'),txt:s.querySelector('[data-act=go-manage]')?s.querySelector('[data-act=go-manage]').closest('.set-block').textContent:''};})()");
+  var s1 = await ev("(function(){var s=document.querySelector('#page-settings');return {active:s.classList.contains('active'),cls:document.body.classList.contains('tab-manage'),hasPantryInput:!!s.querySelector('#pantryName'),hasPantryOpen:!!s.querySelector('[data-act=pantry-open]'),hasNewCustom:!!s.querySelector('[data-act=new-custom]'),hasCustomRow:!!s.querySelector('.custom-row'),hasGoManage:!!s.querySelector('[data-act=go-manage]'),hasIngLib:!!s.querySelector('[data-act=ing-lib]'),hasIngImport:!!s.querySelector('[data-act=ing-import]'),hasIngMode:!!s.querySelector('[data-act=ing-mode]'),hasManageCard:s.textContent.indexOf('冰箱与菜谱管理')>=0,hasLibCard:s.textContent.indexOf('食材营养库')>=0};})()");
   ok(s1.active && !s1.cls, '切回设置页后恢复日期条显示状态', s1);
   ok(!s1.hasPantryInput && !s1.hasPantryOpen && !s1.hasNewCustom && !s1.hasCustomRow, '设置页不再内嵌冰箱库存输入与自定义菜品管理', s1);
-  ok(s1.hasGoManage && s1.txt.indexOf('冰箱库存 0 项') >= 0 && s1.txt.indexOf('菜谱 441 道') >= 0 && s1.txt.indexOf('自定义 0 道') >= 0, '设置页提供「进入管理页」入口并显示三项计数', s1.txt);
+  ok(!s1.hasGoManage && !s1.hasManageCard && !s1.hasIngLib && !s1.hasIngImport && !s1.hasIngMode && !s1.hasLibCard, '设置页不再显示「食材营养库」与「冰箱与菜谱管理」两张卡片', s1);
 
-  await ev("document.querySelector('#page-settings [data-act=go-manage]').click()"); await sleep(350);
-  var s2 = await ev("(function(){return {tab:window.__recipeApp.state.tab,manageActive:document.querySelector('#page-manage').classList.contains('active'),settingsActive:document.querySelector('#page-settings').classList.contains('active'),navActive:document.querySelector('.nav.active').getAttribute('data-tab'),cls:document.body.classList.contains('tab-manage'),datebar:getComputedStyle(document.querySelector('.datebar')).display};})()");
-  ok(s2.tab === 'manage' && s2.manageActive && !s2.settingsActive && s2.navActive === 'manage' && s2.cls && s2.datebar === 'none', '设置页「进入管理页」跳转到管理标签并高亮', s2);
+  await ev("document.querySelector('[data-tab=manage]').click()"); await sleep(350);
+  var s2 = await ev("(function(){var p=document.querySelector('#page-manage');var sum=p.querySelector('#manageSummary');var lib=p.querySelector('#ingNutriPanel');return {tab:window.__recipeApp.state.tab,manageActive:p.classList.contains('active'),settingsActive:document.querySelector('#page-settings').classList.contains('active'),navActive:document.querySelector('.nav.active').getAttribute('data-tab'),cls:document.body.classList.contains('tab-manage'),datebar:getComputedStyle(document.querySelector('.datebar')).display,sumTxt:sum?sum.textContent:'',libBtn:[].slice.call(p.querySelectorAll('#ingNutriPanel [data-act]')).map(function(b){return b.getAttribute('data-act');}).join(','),libHint:lib?lib.textContent:''};})()");
+  ok(s2.tab === 'manage' && s2.manageActive && !s2.settingsActive && s2.navActive === 'manage' && s2.cls && s2.datebar === 'none', '切到管理标签并高亮', s2);
+  ok(s2.sumTxt.indexOf('冰箱与菜谱管理') >= 0 && s2.sumTxt.indexOf('冰箱库存 0 项') >= 0 && s2.sumTxt.indexOf('菜谱 441 道') >= 0 && s2.sumTxt.indexOf('自定义 0 道') >= 0 && s2.sumTxt.indexOf('进入管理页') < 0, '管理页顶部显示「冰箱与菜谱管理」概览与三项计数（无跳转按钮）', s2.sumTxt);
+  ok(s2.libBtn.indexOf('ing-lib') >= 0 && s2.libBtn.indexOf('ing-import') >= 0 && s2.libBtn.indexOf('ing-mode') >= 0 && s2.libHint.indexOf('441 道内置菜') >= 0, '管理页新增「食材营养库」卡片：查看/编辑、导入与统计口径齐全', s2);
 
   /* ---------- 冰箱库存内联管理 ---------- */
   console.log('\n▸ 冰箱库存：管理页内联加入 / 数量 / 持久化');
@@ -157,9 +159,9 @@ async function main() {
   ok(c1.n === 1 && c1.txt.indexOf('测试管理菜') >= 0 && c1.txt.indexOf('120 kcal/份') >= 0, '自定义菜品列表显示新菜与热量', c1);
   ok(c1.group.indexOf('自定义菜品 (1)') >= 0 && c1.hint.indexOf('自定义 1 道') >= 0, '菜谱管理计数与提示更新为 1 道自定义', c1);
 
-  await ev("document.querySelector('[data-tab=settings]').click()"); await sleep(350);
-  var c2 = await ev("(function(){var b=document.querySelector('#page-settings [data-act=go-manage]').closest('.set-block').textContent;return b;})()");
-  ok(c2.indexOf('冰箱库存 0 项') >= 0 && c2.indexOf('自定义 1 道') >= 0 && c2.indexOf('菜谱 442 道') >= 0, '设置页入口计数同步（442 道菜谱 / 1 道自定义 / 冰箱 0 项）', c2);
+  await ev("document.querySelector('[data-tab=manage]').click()"); await sleep(350);
+  var c2 = await ev("(function(){var b=document.querySelector('#manageSummary').textContent;return b;})()");
+  ok(c2.indexOf('冰箱库存 0 项') >= 0 && c2.indexOf('自定义 1 道') >= 0 && c2.indexOf('菜谱 442 道') >= 0, '管理页概览计数同步（442 道菜谱 / 1 道自定义 / 冰箱 0 项）', c2);
   await ev("document.querySelector('[data-tab=manage]').click()"); await sleep(300);
 
   await ev("document.querySelector('#dishManagePanel [data-act=del-custom]').click()"); await sleep(350);
@@ -173,9 +175,9 @@ async function main() {
 
   /* ---------- 食材营养库内入口保持原有返回行为 ---------- */
   console.log('\n▸ 食材营养库入口兼容');
-  await ev("document.querySelector('[data-tab=settings]').click()"); await sleep(300);
-  await ev("document.querySelector('[data-act=ing-lib]').click()"); await sleep(400);
-  ok((await ev("document.querySelector('#sheet .st').textContent")) === '食材营养库', '设置页仍可打开食材营养库');
+  await ev("document.querySelector('[data-tab=manage]').click()"); await sleep(300);
+  await ev("document.querySelector('#ingNutriPanel [data-act=ing-lib]').click()"); await sleep(400);
+  ok((await ev("document.querySelector('#sheet .st').textContent")) === '食材营养库', '管理页的食材营养库卡片可打开营养库');
   await ev("document.querySelector('#sheet .lib-entry[data-act=dish-lib]').click()"); await sleep(450);
   var lib1 = await ev("(function(){var s=document.querySelector('#sheet');var back=s.querySelector('.btn-row [data-act=ing-lib]');return {title:s.querySelector('.st').textContent,back:back?back.textContent:''};})()");
   ok(lib1.title === '菜谱明细管理' && lib1.back === '返回食材营养库', '从食材营养库进入仍显示「返回食材营养库」', lib1);
@@ -194,9 +196,9 @@ async function main() {
     var th = themes[i];
     await ev('window.__recipeApp.applyTheme(' + JSON.stringify(th.key) + ', true)'); await sleep(420);
     await ev("document.querySelector('[data-tab=manage]').click()"); await sleep(320);
-    var tr = await ev("(function(){var p=document.querySelector('#page-manage');var pp=p.querySelector('#pantryPanel');var dp=p.querySelector('#dishManagePanel');var form=p.querySelector('.pantry-form');var name=p.querySelector('#pantryName');var entry=p.querySelector('#dishManagePanel .lib-entry');var row=p.querySelector('.pantry-row');return {cls:document.body.classList.contains('" + th.cls + "'),pantryW:Math.round(pp.getBoundingClientRect().width),dishW:Math.round(dp.getBoundingClientRect().width),formW:Math.round(form.getBoundingClientRect().width),nameW:Math.round(name.getBoundingClientRect().width),entryW:Math.round(entry.getBoundingClientRect().width),rowTxt:row?row.textContent:'',overflow:p.scrollWidth-p.clientWidth,docOverflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,datebar:getComputedStyle(document.querySelector('.datebar')).display};})()");
+    var tr = await ev("(function(){var p=document.querySelector('#page-manage');var pp=p.querySelector('#pantryPanel');var dp=p.querySelector('#dishManagePanel');var ip=p.querySelector('#ingNutriPanel');var sm=p.querySelector('#manageSummary');var form=p.querySelector('.pantry-form');var name=p.querySelector('#pantryName');var entry=p.querySelector('#dishManagePanel .lib-entry');var row=p.querySelector('.pantry-row');return {cls:document.body.classList.contains('" + th.cls + "'),pantryW:Math.round(pp.getBoundingClientRect().width),dishW:Math.round(dp.getBoundingClientRect().width),ingW:ip?Math.round(ip.getBoundingClientRect().width):0,sumW:sm?Math.round(sm.getBoundingClientRect().width):0,formW:Math.round(form.getBoundingClientRect().width),nameW:Math.round(name.getBoundingClientRect().width),entryW:Math.round(entry.getBoundingClientRect().width),rowTxt:row?row.textContent:'',overflow:p.scrollWidth-p.clientWidth,docOverflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,datebar:getComputedStyle(document.querySelector('.datebar')).display};})()");
     var clsOk = th.cls === '' ? tr.cls === false : tr.cls === true;
-    ok(clsOk && tr.pantryW > 280 && tr.dishW > 280 && tr.formW > 280 && tr.nameW >= 80 && tr.entryW > 240, th.key + ' 主题：管理页两块面板与表单、入口宽度正常', tr);
+    ok(clsOk && tr.pantryW > 280 && tr.dishW > 280 && tr.ingW > 280 && tr.sumW > 280 && tr.formW > 280 && tr.nameW >= 80 && tr.entryW > 240, th.key + ' 主题：管理页四块面板与表单、入口宽度正常', tr);
     ok(tr.overflow <= 0 && tr.docOverflow <= 0 && tr.datebar === 'none' && tr.rowTxt.indexOf('鸡蛋') >= 0, th.key + ' 主题：管理页无溢出且不显示日期条', { overflow: tr.overflow, doc: tr.docOverflow, datebar: tr.datebar, row: tr.rowTxt });
   }
   await ev('window.__recipeApp.applyTheme("glass", true)'); await sleep(300);

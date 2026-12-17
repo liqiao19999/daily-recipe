@@ -266,10 +266,10 @@ async function main() {
   await evalJs("document.querySelector('[data-act=close-sheet]').click()");
 
   console.log('\n▸ 食材营养库与导入');
-  await evalJs("document.querySelector('[data-tab=settings]').click()");
+  await evalJs("document.querySelector('[data-tab=manage]').click()");
   await sleep(120);
-  ok((await evalJs("!!document.querySelector('[data-act=ing-lib]')")) === true, '设置页提供食材营养库入口');
-  ok((await evalJs("!!document.querySelector('[data-act=ing-import]')")) === true, '设置页提供导入入口');
+  ok((await evalJs("!!document.querySelector('#page-manage [data-act=ing-lib]')")) === true, '管理页提供食材营养库入口');
+  ok((await evalJs("!!document.querySelector('#page-manage [data-act=ing-import]')")) === true, '管理页提供导入入口');
   await evalJs("document.querySelector('[data-act=ing-lib]').click()");
   await sleep(120);
   ok((await evalJs("document.querySelectorAll('#ingLibList .ing-lib-row').length")) > 150, '营养库列出 150+ 种食材');
@@ -347,7 +347,7 @@ async function main() {
   ok((await evalJs("document.querySelectorAll('#sheet .ing-lib-row').length")) > 0, '菜品可查看食材构成明细');
   ok((await evalJs("document.querySelector('#sheet .rr-big').textContent.indexOf('kcal')>=0")) === true, '食材明细显示估算热量');
   await evalJs("document.querySelector('[data-act=close-sheet]').click()");
-  await evalJs("document.querySelector('[data-tab=settings]').click()");
+  await evalJs("document.querySelector('[data-tab=manage]').click()");
   await sleep(100);
   await evalJs("document.querySelector('[data-act=ing-mode][data-mode=ingredient]').click()");
   await sleep(150);
@@ -356,11 +356,13 @@ async function main() {
   await sleep(120);
   var perDishAfter = await evalJs("document.querySelector('.dish .meta').textContent");
   ok(perDishAfter !== perDishBefore, '切换口径后菜品热量显示变化 ' + perDishBefore + ' → ' + perDishAfter);
-  await evalJs("document.querySelector('[data-tab=settings]').click()");
+  await evalJs("document.querySelector('[data-tab=manage]').click()");
   await sleep(100);
   await evalJs("document.querySelector('[data-act=ing-mode][data-mode=dish]').click()");
   await sleep(120);
   ok((await evalJs("window.__recipeApp.repo.nutritionMode()")) === 'dish', '可切回按菜品标称值');
+  await evalJs("document.querySelector('[data-tab=settings]').click()");
+  await sleep(100);
   await evalJs("document.querySelector('[data-act=export]').click()");
   await sleep(100);
   ok((await evalJs("document.querySelector('#exportText').value.indexOf('_ingredient_nutrition')>=0")) === true, '备份包含食材营养库');

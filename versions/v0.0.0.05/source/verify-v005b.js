@@ -138,30 +138,30 @@ ok(/\.sheet\{[^}]*max-height:92vh/.test(htmlSrc) && /\.sheet\{[^}]*overflow:hidd
     var reco = await check('热量推荐');
     if (reco) ok(reco.bodyOver <= 1 || h <= 667, '热量推荐在常见视口一屏显示完（溢出 ' + reco.bodyOver + 'px）', { bodyOver: reco.bodyOver });
     await ev("window.__recipeApp.closeSheet()"); await sleep(150);
-    // 9 食材营养库
-    await ev("document.querySelector('#page-settings [data-act=ing-lib]').click()"); await sleep(450);
+    // 9 食材营养库（管理页内）
+    await ev("document.querySelector('[data-tab=manage]').click()"); await sleep(220);
+    await ev("document.querySelector('#ingNutriPanel [data-act=ing-lib]').click()"); await sleep(450);
     await check('食材营养库', { innerScroll: 'ing-lib-list' });
     // 10 编辑食材
     await ev("document.querySelector('#ingLibList [data-act=ing-edit]').click()"); await sleep(400);
     await check('编辑食材', { noBodyScroll: true });
     await ev("window.__recipeApp.closeSheet()"); await sleep(150);
     // 11 新增食材
-    await ev("document.querySelector('#page-settings [data-act=ing-lib]').click()"); await sleep(400);
+    await ev("document.querySelector('#ingNutriPanel [data-act=ing-lib]').click()"); await sleep(400);
     await ev("document.querySelector('#sheet [data-act=ing-add]').click()"); await sleep(400);
     await check('新增食材', { noBodyScroll: true });
     await ev("window.__recipeApp.closeSheet()"); await sleep(150);
     // 12 导入食材营养
-    await ev("document.querySelector('#page-settings [data-act=ing-import]').click()"); await sleep(400);
+    await ev("document.querySelector('#ingNutriPanel [data-act=ing-import]').click()"); await sleep(400);
     await check('导入食材营养', { noBodyScroll: true });
     await ev("window.__recipeApp.closeSheet()"); await sleep(150);
     // 13 导出食材营养
-    await ev("document.querySelector('#page-settings [data-act=ing-lib]').click()"); await sleep(400);
+    await ev("document.querySelector('#ingNutriPanel [data-act=ing-lib]').click()"); await sleep(400);
     await ev("document.querySelector('#sheet [data-act=ing-export]').click()"); await sleep(400);
     await check('导出食材营养', { noBodyScroll: true });
     await ev("window.__recipeApp.closeSheet()"); await sleep(150);
 
     // 14 菜谱明细管理
-    await ev("document.querySelector('[data-tab=manage]').click()"); await sleep(250);
     await ev("document.querySelector('#dishManagePanel [data-act=dish-lib]').click()"); await sleep(450);
     await check('菜谱明细管理', { innerScroll: 'dishLibList' });
     // 15 编辑菜谱明细：再追加多行食材，确认仍一屏且只滚动食材区
@@ -225,10 +225,10 @@ ok(/\.sheet\{[^}]*max-height:92vh/.test(htmlSrc) && /\.sheet\{[^}]*overflow:hidd
     await ev("document.querySelector('#page-settings [data-act=open-cal-reco]').click()"); await sleep(540);
     await check(th + ' · 热量推荐', { noBodyScroll: true });
     await ev("window.__recipeApp.closeSheet()"); await sleep(150);
-    await ev("document.querySelector('#page-settings [data-act=ing-lib]').click()"); await sleep(540);
+    await ev("document.querySelector('[data-tab=manage]').click()"); await sleep(220);
+    await ev("document.querySelector('#ingNutriPanel [data-act=ing-lib]').click()"); await sleep(540);
     await check(th + ' · 食材营养库', { innerScroll: 'ing-lib-list' });
     await ev("window.__recipeApp.closeSheet()"); await sleep(150);
-    await ev("document.querySelector('[data-tab=manage]').click()"); await sleep(220);
     await ev("document.querySelector('#dishManagePanel [data-act=dish-lib]').click()"); await sleep(540);
     await check(th + ' · 菜谱明细管理', { innerScroll: 'dishLibList' });
     await ev("document.querySelector('#dishLibList [data-act=dish-edit]').click()"); await sleep(540);

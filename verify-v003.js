@@ -134,7 +134,7 @@ async function main() {
   ok(s2 >= 2, '搜索「冬阴功」命中多道', s2);
   await ev("(function(){var i=document.querySelector('#dishSearch');i.value='';i.dispatchEvent(new Event('input',{bubbles:true}));})()");
   await ev("window.__recipeApp.closeSheet()"); await sleep(200);
-  await ev("document.querySelector('[data-tab=settings]').click()"); await sleep(300);
+  await ev("document.querySelector('[data-tab=manage]').click()"); await sleep(300);
   await ev("document.querySelector('[data-act=ing-lib]').click()"); await sleep(400);
   var rows = await ev("document.querySelectorAll('#ingLibList .ing-lib-row').length");
   ok(rows === 303, '食材营养库列出 303 条', rows);

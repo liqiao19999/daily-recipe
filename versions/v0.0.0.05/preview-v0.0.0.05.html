@@ -5508,7 +5508,6 @@ body.theme-doodle .hm-cell:hover{border-color:var(--color-ink)}
 
   /* ---------- 渲染：设置 ---------- */
   function renderSettings() {
-    var customs = repo.customDishes();
     var html = '';
     var theme = getTheme();
     html += '<div class="glass-panel panel set-block"><div class="panel-title">🎨 外观风格</div>' +
@@ -5522,16 +5521,6 @@ body.theme-doodle .hm-cell:hover{border-color:var(--color-ink)}
     html += '<div class="glass-panel panel set-block"><div class="panel-title">🔥 热量推荐</div>' +
       '<div class="hint">按年龄阶段快速估算，或输入性别、年龄、身高、体重与活动量精确计算</div>' +
       '<div class="btn-row"><button class="glass-btn" data-act="open-cal-reco">计算我的推荐热量</button></div></div>';
-    var mode = repo.nutritionMode();
-    html += '<div class="glass-panel panel set-block"><div class="panel-title">🥗 食材营养库</div>' +
-      '<div class="hint">每种食材每 100g 的热量与营养，可导入 CSV / JSON。441 道内置菜的食材已全部收录。</div>' +
-      '<div class="btn-row"><button class="glass-btn" data-act="ing-lib">查看 / 编辑食材</button>' +
-      '<button class="glass-btn" data-act="ing-import">导入营养数据</button></div>' +
-      '<div class="hint" style="margin-top:14px">统计口径</div>' +
-      '<div class="seg-picks" style="margin-top:6px">' +
-      '<button class="glass-btn' + (mode === 'dish' ? ' on' : '') + '" data-act="ing-mode" data-mode="dish">按菜品标称值</button>' +
-      '<button class="glass-btn' + (mode === 'ingredient' ? ' on' : '') + '" data-act="ing-mode" data-mode="ingredient">按食材明细估算</button>' +
-      '</div><div class="hint" style="margin-top:8px">标称值是整道菜的常见估算；食材口径按你录入的用量与食材营养逐项累加，导入自己的数据后更贴合实际。</div></div>';
     var nt = repo.nutrientTargets();
     html += '<div class="glass-panel panel set-block"><div class="panel-title">🎯 每日营养目标</div>' +
       '<div class="hint">统计进度、综合评分与饮食建议都参考这些值（热量默认 2000 kcal；钠为上限，越低越好）</div>' +
@@ -5546,14 +5535,6 @@ body.theme-doodle .hm-cell:hover{border-color:var(--color-ink)}
       '<div class="nt-field"><label for="nt-sodium">钠上限 (mg)</label><input class="glass-input" id="nt-sodium" type="number" min="1" step="100" value="' + nt.sodium + '"></div>' +
       '</div>' +
       '<div class="btn-row"><button class="glass-btn" data-act="reset-targets">恢复默认营养目标</button></div></div>';
-    var pantry = repo.pantry();
-    var dishTotal = Object.keys(repo.dishCatalog()).length;
-    html += '<div class="glass-panel panel set-block"><div class="panel-title">🧊 冰箱与菜谱管理</div>' +
-      '<div class="hint">冰箱库存与菜谱管理已单独放到「🗂️ 管理」页，不再混在设置里。</div>' +
-      '<div class="manage-counts"><span class="manage-count">冰箱库存 ' + pantry.length + ' 项</span>' +
-      '<span class="manage-count">菜谱 ' + dishTotal + ' 道</span>' +
-      '<span class="manage-count">自定义 ' + customs.length + ' 道</span></div>' +
-      '<div class="btn-row"><button class="glass-btn" data-act="go-manage">进入管理页</button></div></div>';
     html += '<div class="glass-panel panel set-block"><div class="panel-title">💾 数据备份与恢复</div>' +
       '<div class="hint">导出为文本复制到备忘录；换机或重装后粘贴恢复</div>' +
       '<div class="btn-row"><button class="glass-btn" data-act="export">导出数据</button>' +
@@ -5938,13 +5919,21 @@ body.theme-doodle .hm-cell:hover{border-color:var(--color-ink)}
     return html;
   }
 
-  /* ---------- 管理页（冰箱库存 + 菜谱管理，独立页面） ---------- */
+  /* ---------- 管理页（冰箱库存 + 菜谱管理 + 食材营养库，独立页面） ---------- */
   function renderManage() {
     var cat = repo.dishCatalog();
     var total = Object.keys(cat).length;
     var customs = repo.customDishes();
     var overN = Object.keys(repo.dishOverrides()).length;
-    var html = pantryPanelHtml();
+    var pantry = repo.pantry();
+    var mode = repo.nutritionMode();
+    var html = '<div class="glass-panel panel set-block manage-panel" id="manageSummary">' +
+      '<div class="panel-title">🧊 冰箱与菜谱管理</div>' +
+      '<div class="hint">冰箱库存、菜谱与食材营养库都集中在这一页管理，不再混在设置里。</div>' +
+      '<div class="manage-counts"><span class="manage-count">冰箱库存 ' + pantry.length + ' 项</span>' +
+      '<span class="manage-count">菜谱 ' + total + ' 道</span>' +
+      '<span class="manage-count">自定义 ' + customs.length + ' 道</span></div></div>';
+    html += pantryPanelHtml();
     html += '<div class="glass-panel panel set-block manage-panel" id="dishManagePanel">' +
       '<div class="panel-title">🍲 菜谱管理</div>' +
       '<div class="hint">共 <b>' + total + '</b> 道菜谱（自定义 ' + customs.length + ' 道' +
@@ -5971,6 +5960,16 @@ body.theme-doodle .hm-cell:hover{border-color:var(--color-ink)}
       html += '</div>';
     }
     html += '</div>';
+    html += '<div class="glass-panel panel set-block manage-panel" id="ingNutriPanel">' +
+      '<div class="panel-title">🥗 食材营养库</div>' +
+      '<div class="hint">每种食材每 100g 的热量与营养，可导入 CSV / JSON。441 道内置菜的食材已全部收录。</div>' +
+      '<div class="btn-row"><button class="glass-btn" data-act="ing-lib">查看 / 编辑食材</button>' +
+      '<button class="glass-btn" data-act="ing-import">导入营养数据</button></div>' +
+      '<div class="hint" style="margin-top:14px">统计口径</div>' +
+      '<div class="seg-picks" style="margin-top:6px">' +
+      '<button class="glass-btn' + (mode === 'dish' ? ' on' : '') + '" data-act="ing-mode" data-mode="dish">按菜品标称值</button>' +
+      '<button class="glass-btn' + (mode === 'ingredient' ? ' on' : '') + '" data-act="ing-mode" data-mode="ingredient">按食材明细估算</button>' +
+      '</div><div class="hint" style="margin-top:8px">标称值是整道菜的常见估算；食材口径按你录入的用量与食材营养逐项累加，导入自己的数据后更贴合实际。</div></div>';
     var box = $('#manageBody');
     if (box) box.innerHTML = html;
   }
