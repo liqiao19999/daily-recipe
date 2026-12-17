@@ -62,6 +62,17 @@ node bump-version.js 0.0.1.00   # 也可以指定目标版本
 
 **改动文件**：`recipe-core.js`、`preview.template.html`（食材库提示文案）、`test-recipe-core.js`、`test-ui-browser.js`、`app/src/main/java/.../RecipeCatalog.kt`、`IngredientNutrition.kt`、构建产物（`preview-v0.0.0.03.html`、`index.html`、`web/index.html`）、新增 `verify-v003.js`、`README.md`、`CHANGELOG.md`、`VERSION`、`app/build.gradle`。线上共享版（`web/` 发布）尚未同步，需要时另行发布。
 
+### v0.0.0.03 补充修订 · 2026-12-17（版本号保持不变）
+
+按用户要求不改版本号，直接在 v0.0.0.03 上做三项调整：
+
+- **记一餐页上下间距**：弹层加 `add-sheet` 类，内容分为记录日期 / 常吃与最近 / 添加到餐次 / 搜索筛选 / 菜品列表 5 个区块，相邻区块统一 18px、组标题到内容 8px、搜索框→分类→菜系下拉各 10px、列表到「新建自定义菜」14px；四主题共用同一套间距
+- **全部勾选配料**：采购清单新增「✓ 全部勾选配料」按钮（添加菜品后可用），一次把当前日期全部主料/调料标记已备并写入 `_shopping_checked`；数项已备时同时提供「取消全部勾选」，清空当天仍自动清勾选；复制清单按钮移到标题右侧
+- **菜谱明细管理**：食材营养库顶部新增「🍲 菜谱明细管理」菜单 → 列出全部菜谱（全部 / 今日已添加 / 自定义 / 已改内置 四个筛选 + 搜索菜名/菜系/食材），点「编辑」可修改当前已添加菜谱的菜名、分类、菜系标签、热量/蛋白/脂肪/碳水/纤维/钠与食材用量行；内置菜修改另存本地覆盖（`_dish_overrides`，不改内置原始数据），支持单道「恢复默认」与「恢复全部内置明细」（二次确认）；自定义菜直接更新；保存后食谱卡片、统计、采购清单、建议立即生效，并随导出 / 恢复 / 合并 / 云端共享同步；核心新增 `dishOverrides / saveDishDetails / resetDishDetail / resetAllDishOverrides`，`APP_VERSION` 同步为 `v0.0.0.03`
+- 同时清理了 `CHANGELOG.md` 顶部遗留的 v0.0.0.03 空占位条目
+
+**补充修订验收（全部实际运行）**：新增 `verify-v003b.js` 89 / 89；`test-recipe-core.js` 642 / 642、`test-ui-browser.js` 118 / 118、`verify-v002.js` 149 / 149、`verify-v003.js` 30 / 30、`verify-add-date.js` 46 / 46、`verify-themes.js` 77 / 77、`verify-doodle.js` 31 / 31、`verify-date-sheet-size.js` 32 / 32、`verify-glass.js` 26 / 26、`verify-share-panel.js` 18 / 18。
+
 ## v0.0.0.02 · 2026-12-16（已保存 ✅）
 
 按「增功能建议」优先做的一版：常吃与最近、复制本餐、采购清单勾选、JSON 合并备份。
@@ -88,12 +99,6 @@ node bump-version.js 0.0.1.00   # 也可以指定目标版本
 | verify-add-date.js | 46 / 46 |
 
 **改动文件**：`recipe-core.js`、`preview.template.html`、构建产物（`preview-v0.0.0.02.html`、`index.html`、`web/index.html`）、新增 `verify-v002.js`、`README.md`、`CHANGELOG.md`、`VERSION`、`app/build.gradle`。线上共享版（`web/` 发布）尚未同步，需要时另行发布。
-
-## v0.0.0.03 · 2026-12-17（开发中）
-
-- 
-
-<!-- 新版本写在这里 -->
 
 ## v0.0.0.01 · 2026-12-15（已保存 ✅）
 

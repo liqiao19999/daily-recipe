@@ -17,7 +17,7 @@ function fresh() {
 
 function coreTests() {
   console.log('\n▸ 核心：版本与仓储接口');
-  ok(C.APP_VERSION === 'v0.0.0.02', '核心版本号为 v0.0.0.02', C.APP_VERSION);
+  ok(C.APP_VERSION === 'v0.0.0.03', '核心版本号为 v0.0.0.03', C.APP_VERSION);
   var p = fresh().repo;
   ['favorites', 'toggleFavorite', 'recentDishIds', 'copyMeal', 'shoppingChecked', 'setShoppingChecked', 'mergeData'].forEach(function (fn) {
     ok(typeof p[fn] === 'function', 'Repository 提供 ' + fn + '()');

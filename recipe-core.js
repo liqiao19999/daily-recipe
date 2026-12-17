@@ -12,7 +12,7 @@
   'use strict';
 
   /* ==================== 常量 / 枚举 ==================== */
-  var APP_VERSION = 'v0.0.0.02';
+  var APP_VERSION = 'v0.0.0.03';
   var DEFAULT_CALORIE_TARGET = 2000;
   var KEY_CUSTOM_DISHES = '_custom_dishes';
   var KEY_CALORIE_TARGET = '_calorie_target';
@@ -20,6 +20,7 @@
   var KEY_NUTRITION_MODE = '_nutrition_mode';
   var KEY_FAVORITES = '_favorites';
   var KEY_SHOPPING = '_shopping_checked';
+  var KEY_DISH_OVERRIDES = '_dish_overrides';
   var BACKUP_VERSION = 1;
 
   var IngredientType = { MAIN: 'MAIN', SEASONING: 'SEASONING' };
@@ -1861,12 +1862,59 @@
     _writeCustom: function (list) {
       this.storage.setItem(KEY_CUSTOM_DISHES, JSON.stringify(list.map(dishToJson)));
     },
+    /* ---------- 菜谱明细管理：内置菜的本地修改（覆盖值） ---------- */
+    dishOverrides: function () {
+      var raw = safeParseObject(this.storage.getItem(KEY_DISH_OVERRIDES));
+      var out = {};
+      Object.keys(raw).forEach(function (id) {
+        var d = dishOverrideFromJson(raw[id], id);
+        if (d) out[d.id] = d;
+      });
+      return out;
+    },
+    _writeDishOverrides: function (map) {
+      var raw = {};
+      Object.keys(map || {}).forEach(function (id) { raw[id] = dishOverrideToJson(map[id]); });
+      if (Object.keys(raw).length) this.storage.setItem(KEY_DISH_OVERRIDES, JSON.stringify(raw));
+      else this.storage.removeItem(KEY_DISH_OVERRIDES);
+    },
     dishCatalog: function () {
       var all = BUILTIN_DISHES.concat(this.customDishes());
       var map = {};
       all.forEach(function (d) { map[d.id] = d; });
+      var over = this.dishOverrides();
+      Object.keys(over).forEach(function (id) {
+        if (map[id] && !map[id].custom) map[id] = over[id];
+      });
       return map;
     },
+    /* 保存菜谱明细：自定义菜直接更新；内置菜写成本地覆盖，不改内置原始数据。
+       返回 'custom' / 'override'，无效菜品返回 ''。 */
+    saveDishDetails: function (d) {
+      if (!d || !d.id || typeof d.name !== 'string' || !d.name.trim()) return '';
+      d = Object.assign({}, d, { name: d.name.trim() });
+      var isCustom = this.customDishes().some(function (x) { return x.id === d.id; });
+      if (isCustom) {
+        var stored = Object.assign({}, d, { custom: true });
+        delete stored.overridden;
+        this.saveCustomDish(stored);
+        return 'custom';
+      }
+      var isBuiltin = BUILTIN_DISHES.some(function (x) { return x.id === d.id; });
+      if (!isBuiltin) return '';
+      var map = this.dishOverrides();
+      map[d.id] = Object.assign({}, d, { custom: false, overridden: true });
+      this._writeDishOverrides(map);
+      return 'override';
+    },
+    resetDishDetail: function (dishId) {
+      var map = this.dishOverrides();
+      if (!map[dishId]) return false;
+      delete map[dishId];
+      this._writeDishOverrides(map);
+      return true;
+    },
+    resetAllDishOverrides: function () { this.storage.removeItem(KEY_DISH_OVERRIDES); },
     /* ---------- 食材营养库 ---------- */
     ingredientOverrides: function () {
       var raw = safeParseObject(this.storage.getItem(KEY_INGREDIENTS));
@@ -1924,6 +1972,11 @@
         _nutrition_mode: this.nutritionMode()
       };
       root[KEY_CUSTOM_DISHES] = this.customDishes().map(dishToJson);
+      root[KEY_DISH_OVERRIDES] = (function (m) {
+        var o = {};
+        Object.keys(m).forEach(function (id) { o[id] = dishOverrideToJson(m[id]); });
+        return o;
+      })(this.dishOverrides());
       root[KEY_FAVORITES] = this.favorites();
       root[KEY_INGREDIENTS] = this.ingredientOverrides();
       var plans = {};
@@ -1962,6 +2015,16 @@
         this.recordedDates().forEach(function (d) { self.storage.removeItem(d); });
         parsedDays.forEach(function (pd) { self.saveDay(pd.date, pd.entries); });
         this._writeCustom(parsedCustom);
+        var ovRaw = root[KEY_DISH_OVERRIDES];
+        var ovMap = {};
+        if (ovRaw && typeof ovRaw === 'object' && !Array.isArray(ovRaw)) {
+          Object.keys(ovRaw).forEach(function (id) {
+            if (!BUILTIN_DISHES.some(function (b) { return b.id === id; })) return;
+            var od = dishOverrideFromJson(ovRaw[id], id);
+            if (od && od.id === id) ovMap[id] = od;
+          });
+        }
+        this._writeDishOverrides(ovMap);
         if (Array.isArray(root[KEY_FAVORITES])) {
           this.storage.setItem(KEY_FAVORITES, JSON.stringify(root[KEY_FAVORITES].filter(function (x) { return typeof x === 'string'; })));
         }
@@ -2023,6 +2086,20 @@
           });
           this._writeCustom(cur);
         }
+        var ovRaw = root[KEY_DISH_OVERRIDES];
+        if (ovRaw && typeof ovRaw === 'object' && !Array.isArray(ovRaw)) {
+          var ovMap = this.dishOverrides();
+          var ovChanged = false;
+          Object.keys(ovRaw).forEach(function (id) {
+            if (!BUILTIN_DISHES.some(function (b) { return b.id === id; })) return;
+            var od = dishOverrideFromJson(ovRaw[id], id);
+            if (!od || od.id !== id) return;
+            var before = ovMap[id] ? JSON.stringify(dishOverrideToJson(ovMap[id])) : '';
+            var after = JSON.stringify(dishOverrideToJson(od));
+            if (after !== before) { ovMap[id] = od; ovChanged = true; changes++; }
+          });
+          if (ovChanged) this._writeDishOverrides(ovMap);
+        }
         if (root[KEY_INGREDIENTS] && typeof root[KEY_INGREDIENTS] === 'object' && !Array.isArray(root[KEY_INGREDIENTS])) {
           var ingMap = this.ingredientOverrides();
           Object.keys(root[KEY_INGREDIENTS]).forEach(function (k) {
@@ -2058,6 +2135,7 @@
       var self = this;
       this.recordedDates().forEach(function (d) { self.storage.removeItem(d); });
       this.storage.removeItem(KEY_CUSTOM_DISHES);
+      this.storage.removeItem(KEY_DISH_OVERRIDES);
       this.storage.removeItem(KEY_CALORIE_TARGET);
       this.storage.removeItem(KEY_INGREDIENTS);
       this.storage.removeItem(KEY_NUTRITION_MODE);
@@ -2080,6 +2158,36 @@
       tags: d.tags || []
     };
   }
+  function dishOverrideToJson(d) {
+    var n = d.nutrition || {};
+    return {
+      id: d.id, name: d.name, category: d.category,
+      nutrition: {
+        calories: +n.calories || 0, protein: +n.protein || 0, fat: +n.fat || 0,
+        carbs: +n.carbs || 0, fiber: +n.fiber || 0, sodium: +n.sodium || 0
+      },
+      ingredients: (d.ingredients || []).map(function (i) {
+        return { name: i.name, amount: +i.amount || 0, unit: i.unit || 'g', type: i.type === 'SEASONING' ? 'SEASONING' : 'MAIN' };
+      }).filter(function (i) { return i.name; }),
+      tags: (d.tags || []).filter(function (t) { return typeof t === 'string'; })
+    };
+  }
+  function dishOverrideFromJson(o, fallbackId) {
+    try {
+      if (!o || !o.name) return null;
+      var id = o.id || fallbackId;
+      if (!id) return null;
+      var base = dishFromJson({
+        id: id, name: o.name, category: o.category, nutrition: o.nutrition,
+        ingredients: o.ingredients, tags: o.tags
+      });
+      if (!base) return null;
+      base.custom = false;
+      base.overridden = true;
+      return base;
+    } catch (e) { return null; }
+  }
+
   function dishFromJson(o) {
     try {
       if (!o || !o.id || !o.name) return null;
