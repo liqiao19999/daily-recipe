@@ -199,6 +199,7 @@ body{
 .cal-foot .glass-btn{flex:1}
 /* 日期选择弹层：固定外框尺寸，切换年/月/日或选择不同月份/日期都不改变大小 */
 .sheet.date-sheet{height:min(88vh,720px);display:flex;flex-direction:column;overflow:hidden}
+.date-sheet .sheet-body{display:flex;flex-direction:column;overflow:hidden;padding-bottom:20px}
 .date-sheet .dp-wrap{display:flex;flex-direction:column;flex:1;min-height:0}
 .date-sheet .dp-body{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain}
 .date-sheet .year-grid{flex:1;max-height:none;overflow:visible;align-content:center}
@@ -439,18 +440,21 @@ body.theme-cute .lib-entry .le-main span,body.theme-cute .lib-entry .le-arrow{co
   display:none;align-items:flex-end;justify-content:center}
 .sheet-backdrop.open{display:flex}
 .sheet{
-  width:100%;max-width:440px;max-height:86vh;overflow-y:auto;
+  width:100%;max-width:440px;max-height:92vh;
+  display:flex;flex-direction:column;overflow:hidden;
   background:rgba(255,255,255,0.10);
   backdrop-filter:var(--glass-blur); -webkit-backdrop-filter:var(--glass-blur);
   border:1px solid rgba(255,255,255,0.18);border-bottom:none;
   border-radius:var(--radius-panels) var(--radius-panels) 0 0;
   box-shadow:var(--glass-shadow-hover);
-  padding:24px 20px calc(28px + env(safe-area-inset-bottom));
+  padding:0;
   animation:sheetUp var(--dur) var(--ease)}
 @keyframes sheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
-.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;
-  position:sticky;top:-24px;z-index:2;padding:8px 0 10px;margin-top:-8px;
-  background:linear-gradient(180deg,rgba(11,19,34,0.97) 70%,rgba(11,19,34,0));}
+.sheet-head{flex:none;display:flex;align-items:center;justify-content:space-between;
+  margin:0;padding:18px 20px 10px;position:relative;z-index:2;
+  background:linear-gradient(180deg,rgba(11,19,34,0.97) 70%,rgba(11,19,34,0))}
+.sheet-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  padding:0 20px calc(24px + env(safe-area-inset-bottom))}
 .sheet-head .st{font-size:17px;font-weight:var(--fw-semibold)}
 .sheet-close{border:none;background:rgba(255,255,255,0.08);color:var(--muted);width:32px;height:32px;
   border-radius:var(--radius-pills);cursor:pointer;font-size:18px;line-height:1}
@@ -1602,6 +1606,74 @@ body.theme-doodle .hm-cell:hover{border-color:var(--color-ink)}
   body.theme-cute .sec-title{font-size:22px}
   body.theme-cute .mini-btn{padding:3px 8px}
 }
+
+/* ---------- 弹层一屏适配：所有弹窗固定在视口内，只有列表/明细区内部滚动 ---------- */
+.sheet.add-sheet{height:min(92vh,820px)}
+.sheet.add-sheet .sheet-body{display:flex;flex-direction:column;overflow:hidden;padding-bottom:16px}
+.sheet.add-sheet .add-sec{flex:none}
+.sheet.add-sheet .add-sec-pick{flex:1;min-height:0;display:flex;flex-direction:column}
+.sheet.add-sheet .pick-list{flex:1;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
+/* 记一餐：压缩固定区高度，把更多空间留给菜品列表（区块间距仍为 18px） */
+.sheet.add-sheet .add-date-btn{padding:8px 12px;gap:10px}
+.sheet.add-sheet .add-date-btn .adb-ic{font-size:18px}
+.sheet.add-sheet .add-date-btn .adb-main{font-size:14px;line-height:1.3}
+.sheet.add-sheet .add-date-btn .adb-sub{font-size:11px;line-height:1.35}
+.sheet.add-sheet .quick-chip{padding:6px 10px;font-size:12px}
+.sheet.add-sheet .quick-row{padding:1px 0 2px}
+.sheet.add-sheet .filter-row .glass-btn{padding:5px 9px;font-size:11px}
+.sheet.add-sheet #dishSearch{padding:9px 12px;font-size:13px}
+.sheet.add-sheet #catPick{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+.sheet.add-sheet #catPick::-webkit-scrollbar{display:none}
+.sheet.add-sheet #catPick .glass-btn{flex:none;white-space:nowrap}
+.sheet.add-sheet #cuisinePick{margin-top:10px;padding:8px 10px;font-size:13px}
+
+.sheet.week-sheet{height:min(88vh,720px)}
+.sheet.week-sheet .sheet-body{display:flex;flex-direction:column;overflow:hidden}
+.week-sheet .ws-range,.week-sheet .ws-sum,.week-sheet .ws-actions{flex:none}
+.week-sheet .week-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
+.week-sheet .ws-empty{flex:1;display:flex;align-items:center;justify-content:center}
+
+.sheet.we-sheet{max-height:92vh}
+.sheet.we-sheet .sheet-body{display:flex;flex-direction:column;overflow:hidden}
+.we-sheet .we-head,.we-sheet .we-meals,.we-sheet .we-actions{flex:none}
+.we-sheet .we-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
+.we-sheet .ws-empty{flex:1;display:flex;align-items:center;justify-content:center}
+
+.sheet.ing-sheet{height:min(88vh,720px)}
+.sheet.ing-sheet .sheet-body{display:flex;flex-direction:column;overflow:hidden}
+.ing-sheet .hint,.ing-sheet .lib-entry,.ing-sheet .toolbar,.ing-sheet .btn-row{flex:none}
+.ing-sheet .ing-lib-list{flex:1;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain}
+
+.sheet.dish-sheet{height:min(88vh,720px)}
+.sheet.dish-sheet .sheet-body{display:flex;flex-direction:column;overflow:hidden}
+.dish-sheet .hint,.dish-sheet .toolbar,.dish-sheet .filter-row,.dish-sheet .btn-row{flex:none}
+.dish-sheet .ing-lib-list{flex:1;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain}
+
+.sheet.detail-sheet{max-height:92vh}
+.sheet.detail-sheet .sheet-body{display:flex;flex-direction:column;overflow:hidden}
+.detail-sheet .hint,.detail-sheet .reco-result,.detail-sheet .btn-row{flex:none}
+.detail-sheet .ing-lib-list{flex:1;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain}
+
+.sheet.editor-sheet{max-height:92vh}
+.sheet.editor-sheet .sheet-body{display:flex;flex-direction:column;overflow:hidden}
+.editor-sheet .hint,.editor-sheet .form-grid,.editor-sheet .group-label,.editor-sheet .toolbar,.editor-sheet .btn-row{flex:none}
+.editor-sheet .ing-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
+.form-grid.cols3{grid-template-columns:repeat(3,1fr);gap:8px}
+.form-grid.cols3 .field{min-width:0}
+.form-grid.cols3 .field label{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}
+.form-grid.cols3 .field .glass-input{padding:9px 10px;font-size:13px}
+
+.sheet.reco-sheet .reco-mode{margin-bottom:8px}
+.sheet.reco-sheet .reco-mode .glass-btn{padding:7px 10px;font-size:12px}
+.sheet.reco-sheet .form-grid{gap:6px;margin-top:8px}
+.sheet.reco-sheet .field label{margin-bottom:4px}
+.sheet.reco-sheet .field .glass-input{padding:7px 10px;font-size:13px}
+.sheet.reco-sheet .reco-result{margin-top:10px;padding:10px 12px}
+.sheet.reco-sheet .reco-result .rr-big{font-size:26px;line-height:1.2;margin-top:2px}
+.sheet.reco-sheet .reco-stats{margin-top:8px}
+.sheet.reco-sheet .reco-stats div{padding:7px 4px}
+.sheet.reco-sheet .reco-note{margin-top:6px;line-height:1.5}
+.sheet.reco-sheet .btn-row{margin-top:8px}
 </style>
 </head>
 <body>
@@ -4601,7 +4673,7 @@ body.theme-doodle .hm-cell:hover{border-color:var(--color-ink)}
         '<div class="field field-full"><label>性别</label><div class="seg-picks">' + recoSexButtons() + '</div></div>' +
         '</div>';
     }
-    openSheet('热量推荐', modeTabs + form + recoResultHtml(), function () { calcReco(); });
+    openSheet('热量推荐', modeTabs + form + recoResultHtml(), function () { calcReco(); }, 'reco-sheet');
   }
   function openCalorieRecommender() { drawReco(); }
 
@@ -4625,7 +4697,7 @@ body.theme-doodle .hm-cell:hover{border-color:var(--color-ink)}
       '<button class="glass-btn" data-act="ing-import">导入数据</button></div>' +
       '<div class="btn-row"><button class="glass-btn" data-act="ing-add">＋ 新增食材</button>' +
       '<button class="glass-btn" data-act="ing-reset">恢复内置</button></div>';
-    openSheet('食材营养库', body, function () { fillIngredientList(); });
+    openSheet('食材营养库', body, function () { fillIngredientList(); }, 'ing-sheet');
   }
   function fillIngredientList() {
     var box = $('#ingLibList');
@@ -4825,7 +4897,7 @@ body.theme-doodle .hm-cell:hover{border-color:var(--color-ink)}
       '<div class="btn-row"><button class="glass-btn" data-act="' + (state.dishFrom === 'manage' ? 'go-manage' : 'ing-lib') + '">' +
       (state.dishFrom === 'manage' ? '返回管理页' : '返回食材营养库') + '</button>' +
       '<button class="glass-btn" data-act="new-custom" data-src="dishlib">＋ 新建菜品</button></div>';
-    openSheet('菜谱明细管理', body, function () { fillDishManager(); });
+    openSheet('菜谱明细管理', body, function () { fillDishManager(); }, 'dish-sheet');
   }
   function openDishEditor(dishId) {
     var d = repo.dishCatalog()[dishId];
@@ -4839,24 +4911,26 @@ body.theme-doodle .hm-cell:hover{border-color:var(--color-ink)}
         '" type="number" min="0" step="' + (step || '1') + '" value="' + (val || 0) + '"></div>';
     }
     var html = '<div class="hint">' + hint + '</div>' +
-      '<div class="form-grid">' +
+      '<div class="form-grid" style="margin-top:10px">' +
       '<div class="field field-full"><label>菜名</label><input class="glass-input" id="de-name" value="' + esc(d.name) + '"></div>' +
-      '<div class="field field-full"><label>分类</label><select class="glass-input" id="de-cat">' +
+      '<div class="field"><label>分类</label><select class="glass-input" id="de-cat">' +
       C.CATEGORIES.map(function (ct) {
         return '<option value="' + ct.key + '"' + (d.category === ct.key ? ' selected' : '') + '>' + ct.emoji + ' ' + ct.label + '</option>';
       }).join('') + '</select></div>' +
-      '<div class="field field-full"><label>菜系 / 标签（顿号或逗号分隔）</label><input class="glass-input" id="de-tags" value="' +
+      '<div class="field"><label>菜系标签（顿号或逗号分隔）</label><input class="glass-input" id="de-tags" value="' +
       esc((d.tags || []).join('、')) + '" placeholder="如：川菜、下饭"></div>' +
+      '</div>' +
+      '<div class="form-grid cols3" style="margin-top:8px">' +
       f('de-cal', '热量 kcal/份', n.calories) + f('de-pro', '蛋白质 g/份', n.protein, '0.1') +
       f('de-fat', '脂肪 g/份', n.fat, '0.1') + f('de-carb', '碳水 g/份', n.carbs, '0.1') +
       f('de-fiber', '膳食纤维 g/份', n.fiber, '0.1') + f('de-sodium', '钠 mg/份', n.sodium) +
-      '</div><div class="group-label">食材与调料（每份用量）</div><div id="dishIngList">' +
+      '</div><div class="group-label">食材与调料（每份用量）</div><div id="dishIngList" class="ing-scroll">' +
       ((d.ingredients && d.ingredients.length) ? d.ingredients.map(ingLine).join('') : ingLine()) + '</div>' +
       '<button class="glass-btn toolbar" data-act="add-ing">＋ 添加一行食材</button>' +
       '<div class="btn-row"><button class="glass-btn" data-act="dish-save" data-id="' + esc(d.id) + '">保存明细</button>' +
       (d.overridden ? '<button class="glass-btn" data-act="dish-reset" data-id="' + esc(d.id) + '">恢复默认</button>' : '') +
       '<button class="glass-btn" data-act="dish-lib">返回列表</button></div>';
-    openSheet('编辑菜谱明细 · ' + d.name, html);
+    openSheet('编辑菜谱明细 · ' + d.name, html, null, 'editor-sheet');
   }
 
   function openDishDetail(dishId) {
@@ -4883,7 +4957,7 @@ body.theme-doodle .hm-cell:hover{border-color:var(--color-ink)}
       '<div class="btn-row"><button class="glass-btn" data-act="toggle-fav" data-id="' + esc(d.id) + '">' + (repo.favorites().indexOf(d.id) >= 0 ? '★ 已收藏' : '☆ 收藏常吃') + '</button>' +
       '<button class="glass-btn" data-act="ing-lib">管理食材营养</button>' +
       '<button class="glass-btn" data-act="close-sheet">关闭</button></div>';
-    openSheet(d.name + ' · 食材构成', body);
+    openSheet(d.name + ' · 食材构成', body, null, 'detail-sheet');
   }
 
   /* ---------- 渲染：食谱 ---------- */
@@ -5509,15 +5583,22 @@ body.theme-doodle .hm-cell:hover{border-color:var(--color-ink)}
     var sheet = $('#sheet');
     sheet.className = 'sheet' + (extraClass ? ' ' + extraClass : '');
     sheet.innerHTML = '<div class="sheet-head"><div class="st">' + esc(title) + '</div>' +
-      '<button class="sheet-close" data-act="close-sheet" aria-label="关闭">×</button></div>' + bodyHtml;
+      '<button class="sheet-close" data-act="close-sheet" aria-label="关闭">×</button></div>' +
+      '<div class="sheet-body">' + bodyHtml + '</div>';
     $('#sheetBackdrop').classList.add('open');
     sheet.scrollTop = 0;
     if (onMount) onMount(sheet);
-    requestAnimationFrame(function () { sheet.scrollTop = 0; });
+    requestAnimationFrame(function () {
+      sheet.scrollTop = 0;
+      var body = sheet.querySelector('.sheet-body');
+      if (body) body.scrollTop = 0;
+    });
   }
   function closeSheet() {
     var sheet = $('#sheet');
     sheet.scrollTop = 0;
+    var body = sheet.querySelector('.sheet-body');
+    if (body) body.scrollTop = 0;
     $('#sheetBackdrop').classList.remove('open');
     sheet.innerHTML = '';
   }
@@ -5702,18 +5783,19 @@ body.theme-doodle .hm-cell:hover{border-color:var(--color-ink)}
       '<div class="field field-full"><label>菜名</label><input class="glass-input" id="cd-name" value="' + esc(d.name) + '" placeholder="例如：我的凉拌菜"></div>' +
       '<div class="field field-full"><label>分类</label><select class="glass-input" id="cd-cat">' +
       C.CATEGORIES.map(function (ct) { return '<option value="' + ct.key + '"' + (d.category === ct.key ? ' selected' : '') + '>' + ct.emoji + ' ' + ct.label + '</option>'; }).join('') + '</select></div>' +
+      '</div><div class="form-grid cols3" style="margin-top:8px">' +
       '<div class="field"><label>热量 kcal</label><input class="glass-input" id="cd-cal" type="number" min="0" value="' + n.calories + '"></div>' +
       '<div class="field"><label>蛋白质 g</label><input class="glass-input" id="cd-pro" type="number" min="0" step="0.1" value="' + n.protein + '"></div>' +
       '<div class="field"><label>脂肪 g</label><input class="glass-input" id="cd-fat" type="number" min="0" step="0.1" value="' + n.fat + '"></div>' +
       '<div class="field"><label>碳水 g</label><input class="glass-input" id="cd-carb" type="number" min="0" step="0.1" value="' + n.carbs + '"></div>' +
       '<div class="field"><label>膳食纤维 g</label><input class="glass-input" id="cd-fiber" type="number" min="0" step="0.1" value="' + n.fiber + '"></div>' +
       '<div class="field"><label>钠 mg</label><input class="glass-input" id="cd-sodium" type="number" min="0" value="' + n.sodium + '"></div>' +
-      '</div><div class="group-label">食材与调料</div><div id="ingList">' +
+      '</div><div class="group-label">食材与调料</div><div id="ingList" class="ing-scroll">' +
       (d.ingredients.length ? d.ingredients.map(ingLine).join('') : ingLine()) + '</div>' +
       '<button class="glass-btn toolbar" data-act="add-ing">＋ 添加一行食材</button>' +
       '<div class="btn-row"><button class="glass-btn" data-act="save-custom" data-id="' + esc(existing ? d.id : '') + '">保存菜品</button>' +
       '<button class="glass-btn" data-act="close-sheet">取消</button></div>';
-    openSheet(existing ? '编辑自定义菜' : '新建自定义菜', html);
+    openSheet(existing ? '编辑自定义菜' : '新建自定义菜', html, null, 'editor-sheet');
   }
 
   function openExport() {

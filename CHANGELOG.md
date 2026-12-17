@@ -64,7 +64,28 @@
   `verify-v004` 131 / 131（冰箱库存段落适配为管理页内联）
 - 四主题截图检查：玻璃 / 涂鸦 / 韩式 / 可爱四套主题下管理页两块面板、表单、入口卡片与 5 标签底栏均正常无溢出。
 
+**补充修订（2026-12-17，按要求版本号保持 v0.0.0.05 不变）**
+- **所有弹层一屏显示**：`openSheet` 统一输出 `.sheet-head`（固定标题栏）+ `.sheet-body`（内部滚动区）；
+  `.sheet` 改为纵向 flex 容器、`max-height:92vh`、`overflow:hidden`，不再整层滚动。
+- 各弹层分别限定布局，长列表只在内部滚动、操作按钮始终可见：
+  - 记一餐（`add-sheet`）：外框 `min(92vh, 820px)`，日期按钮/快捷区/筛选区高度压缩，分类按钮改为单行横向滚动，
+    菜品列表 `pick-list` 占满剩余空间并内部滚动；块间距仍保持 18px / 8px / 10px。
+  - 按周汇总（`week-sheet`）：外框 `min(88vh, 720px)`，`week-list` 内部滚动，翻周栏与复制按钮固定。
+  - 今天吃什么（`we-sheet`）：`we-list` 内部滚动，餐次与操作按钮固定。
+  - 食材营养库（`ing-sheet`）与菜谱明细管理（`dish-sheet`）：外框 `min(88vh, 720px)`，列表内部滚动，导出/导入/返回等按钮固定可见。
+  - 食材构成（`detail-sheet`）：食材列表内部滚动，合计与按钮固定。
+  - 编辑菜谱明细 / 新建（编辑）自定义菜（`editor-sheet`）：菜名与分类/标签同行、六项营养改为 3 列 2 行网格，
+    食材行区域 `dishIngList` / `ingList` 内部滚动，追加多行食材也不顶出屏幕。
+  - 热量推荐（`reco-sheet`）：压缩表单、结果卡与按钮间距，常见手机视口一屏完整显示。
+- 新增 `verify-v005b.js`：**444 / 444**（版本与骨架静态检查 + 3 个视口 × 全部 20 个弹层 + 追加食材行 + 四主题复检）。
+- 回归全部通过：`test-recipe-core` 642/642、`test-ui-browser` 118/118、`verify-date-sheet-size` 32/32、
+  `verify-doodle` 31/31、`verify-themes` 77/77、`verify-glass` 26/26、`verify-share-panel` 18/18、
+  `verify-add-date` 46/46、`verify-v002` 149/149、`verify-v003` 30/30、`verify-v003b` 89/89、
+  `verify-v004` 131/131、`verify-v005` 54/54。
+- 四主题截图检查：记一餐、按周汇总、热量推荐、食材营养库、菜谱管理、编辑菜谱明细均完整一屏、无溢出。
+
 **改动文件**：`VERSION`、`preview.template.html`、`recipe-core.js`（APP_VERSION）、`verify-v005.js`（新增）、
+`verify-v005b.js`（补充修订新增）、
 `verify-v004.js` / `verify-v002.js` / `verify-v003.js` / `verify-v003b.js`（版本号与选择器/流程适配）、
 `test-ui-browser.js`（自定义菜流程改走管理页）、`app/build.gradle`、构建产物（`preview-v0.0.0.05.html`、
 `index.html`、`web/index.html`）、`README.md`、`CHANGELOG.md`。线上共享版（`web/` 发布）需另行发布。
