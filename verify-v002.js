@@ -17,7 +17,7 @@ function fresh() {
 
 function coreTests() {
   console.log('\n▸ 核心：版本与仓储接口');
-  ok(C.APP_VERSION === 'v0.0.0.05', '核心版本号为 v0.0.0.05', C.APP_VERSION);
+  ok(C.APP_VERSION === 'v0.0.0.06', '核心版本号为 v0.0.0.06', C.APP_VERSION);
   var p = fresh().repo;
   ['favorites', 'toggleFavorite', 'recentDishIds', 'copyMeal', 'shoppingChecked', 'setShoppingChecked', 'mergeData'].forEach(function (fn) {
     ok(typeof p[fn] === 'function', 'Repository 提供 ' + fn + '()');
@@ -203,7 +203,7 @@ async function uiTests() {
 
   await send('Runtime.enable'); await send('Page.enable');
   await send('Emulation.setDeviceMetricsOverride', { width: 430, height: 844, deviceScaleFactor: 2, mobile: true });
-  await send('Page.navigate', { url: 'http://127.0.0.1:8733/preview-v0.0.0.05.html' });
+  await send('Page.navigate', { url: 'http://127.0.0.1:8733/preview-v0.0.0.06.html' });
   await sleep(1300);
   await ev('localStorage.clear();location.reload()');
   await sleep(1300);

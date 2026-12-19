@@ -58,7 +58,7 @@ async function main() {
 
   await send('Runtime.enable'); await send('Page.enable');
   await send('Emulation.setDeviceMetricsOverride', { width: 430, height: 844, deviceScaleFactor: 2, mobile: true });
-  await send('Page.navigate', { url: 'http://127.0.0.1:8733/preview-v0.0.0.05.html' });
+  await send('Page.navigate', { url: 'http://127.0.0.1:8733/preview-v0.0.0.06.html' });
   await sleep(1400);
   await ev('localStorage.clear();location.reload()');
   await sleep(1400);

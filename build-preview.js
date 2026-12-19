@@ -31,6 +31,12 @@ if (tpl.indexOf('/*__RECIPE_CORE__*/') < 0) {
   console.error('模板缺少注入占位符 /*__RECIPE_CORE__*/');
   process.exit(1);
 }
+// 内联二维码生成库（vendor/qrcode.js，MIT），用于分享码二维码
+var qrPath = path.join(dir, 'vendor', 'qrcode.js');
+var qrLib = fs.existsSync(qrPath) ? fs.readFileSync(qrPath, 'utf8').replace(/<\/script>/gi, '<\\/script>') : '';
+if (tpl.indexOf('/*__QRCODE__*/') >= 0) {
+  tpl = tpl.replace('/*__QRCODE__*/', function () { return qrLib; });
+}
 // 防止 core 中出现 </script> 破坏内联（本 core 不含，但做防御）
 var safeCore = core.replace(/<\/script>/gi, '<\\/script>');
 var out = tpl.replace('/*__RECIPE_CORE__*/', safeCore);

@@ -7,7 +7,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0b1322">
-<title>每日食谱 v0.0.0.05 · 玻璃拟态</title>
+<title>每日食谱 v0.0.0.06 · 玻璃拟态</title>
 <style>
 /* ============================================================
    玻璃拟态风格（StyleKit glassmorphism 规范）
@@ -1822,6 +1822,147 @@ body.theme-cute .gap-chip.high .gc-vl{color:#f472b6}
 .sheet.share-code-sheet{max-height:92vh}
 .sheet.share-code-sheet .sheet-body{overflow-y:auto}
 .share-code-text{width:100%;margin-top:10px;font-family:ui-monospace,monospace;font-size:11px;line-height:1.5;resize:vertical}
+
+/* ---------- v0.0.0.06 新功能样式 ---------- */
+.shop-cost{margin-top:2px}
+.price-form{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.price-form .pf-name{flex:1.4;min-width:110px}
+.price-form .pf-amount{flex:.8;min-width:74px}
+.price-form .glass-btn{flex:none;padding:8px 12px;font-size:12px}
+.price-row .punit{font-size:10px;color:var(--muted);flex:none}
+.price-row .pamt{color:var(--color-champagne);font-size:12px;font-weight:var(--fw-semibold)}
+.cost-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:2px 0 6px}
+.cost-num{font-size:26px;font-weight:var(--fw-semibold);color:var(--color-champagne)}
+.cost-sub{font-size:11px;color:var(--muted)}
+.cost-list{margin-top:4px}
+.cost-row{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:5px 0;border-bottom:1px dashed rgba(255,255,255,0.10)}
+.cost-row:last-child{border-bottom:none}
+.cost-row .cv{color:var(--color-champagne);font-weight:var(--fw-medium)}
+.trend-picks{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:8px 0 2px}
+.trend-picks .filter-row{margin:0;flex-wrap:nowrap;overflow-x:auto;gap:5px;padding-bottom:2px}
+.trend-picks .filter-row .glass-btn{padding:5px 10px;font-size:11px;flex:none;white-space:nowrap}
+.trend-range{flex:none !important}
+.trend-svg{display:block;width:100%;height:auto;margin-top:6px}
+.trend-sum{margin-top:2px}
+.health-opts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 2px}
+.health-opts .health-day{font-size:11px}
+.health-eff{margin-top:2px}
+.backup-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-color:rgba(240,180,120,0.45)}
+.bb-text{flex:1;min-width:180px;display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--muted);line-height:1.5}
+.bb-text b{color:var(--text);font-size:13px}
+.qr-wrap{display:flex;align-items:center;gap:10px;margin-top:8px}
+.qr-img{flex:none;background:#fff;border-radius:8px;padding:4px;line-height:0}
+.qr-img img{width:96px;height:96px;display:block}
+.qr-hint{font-size:11px;margin:0}
+.share-opts{align-items:center;margin:8px 0 0}
+.share-opts .mini-btn{padding:5px 10px;font-size:11px}
+.recog-text{margin-top:8px;width:100%;resize:vertical;line-height:1.5}
+.recog-photo-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.recog-photo-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;margin:0}
+.recog-photo-btn.glass-btn{padding:7px 12px;font-size:12px}
+.recog-photo-row .hint{font-size:10px;flex:1;min-width:110px;margin:0}
+.recog-photo{max-height:82px;max-width:100%;border-radius:10px;margin-top:8px;display:block;border:1px solid rgba(255,255,255,0.12)}
+.recog-meals{display:flex;align-items:center;gap:8px;margin-top:8px}
+.recog-meals .rl{font-size:11px;color:var(--muted);flex:none}
+.recog-meals .filter-row{margin:0;flex-wrap:nowrap;overflow-x:auto;flex:1;min-width:0}
+.recog-meals .filter-row .glass-btn{padding:5px 9px;font-size:11px;flex:none;white-space:nowrap}
+.recog-result .btn-row{margin-top:8px}
+.recog-list{display:flex;flex-direction:column;gap:5px;margin-top:4px}
+.recog-item{display:flex;align-items:center;gap:6px;padding:6px 9px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.04);font-size:12px}
+.recog-item .re-emoji{flex:none}
+.recog-item .re-nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:var(--fw-medium)}
+.recog-item .re-kcal{font-size:10px;color:var(--muted);flex:none}
+.recog-item .re-sv{color:var(--color-champagne);font-weight:var(--fw-semibold);flex:none}
+.recog-item .mini-btn{padding:3px 8px;font-size:10px;flex:none}
+.recog-unmatched{margin-top:6px;font-size:11px}
+.sheet.recog-sheet .sheet-body{overflow-y:auto}
+.sheet.widget-sheet .sheet-body{overflow-y:auto}
+.sheet.template-sheet .sheet-body{overflow-y:auto}
+.sheet.health-sheet .sheet-body{overflow-y:auto}
+.wg-tabs{margin:8px 0 6px;flex-wrap:nowrap;overflow-x:auto}
+.wg-tabs .glass-btn{padding:6px 11px;font-size:12px;flex:1;white-space:nowrap}
+.wg-stage{display:flex;justify-content:center;padding:10px 0 4px}
+.wg-card{width:100%;max-width:300px;border-radius:22px;padding:14px 16px;background:linear-gradient(150deg,rgba(20,32,56,0.96),rgba(11,19,34,0.98));border:1px solid rgba(255,255,255,0.14);color:#e8eefb;box-shadow:0 8px 22px rgba(0,0,0,0.35);font-family:system-ui,-apple-system,'PingFang SC',sans-serif}
+body.theme-doodle .wg-card{background:#fffef5;color:#4a4137;border:2px solid #4a4137;box-shadow:3px 4px 0 rgba(74,65,55,0.25)}
+body.theme-korean .wg-card{background:#ffffff;color:#3d4a5c;border:1px solid rgba(61,74,92,0.12);box-shadow:0 8px 22px rgba(61,74,92,0.12)}
+body.theme-cute .wg-card{background:#ffffff;color:#57534e;border:1px solid #fbcfe8;box-shadow:0 8px 22px rgba(249,168,212,0.25)}
+.wg-head{display:flex;align-items:center;gap:6px;font-size:12px;opacity:0.9}
+.wg-head .wg-title{font-weight:600;flex:1}
+.wg-badge{font-size:10px;padding:2px 7px;border-radius:999px;background:rgba(228,184,119,0.18);color:#e4b863}
+body.theme-korean .wg-badge{background:rgba(212,165,165,0.18);color:#b98585}
+body.theme-cute .wg-badge{background:rgba(249,168,212,0.20);color:#f47abd}
+body.theme-doodle .wg-badge{background:rgba(74,65,55,0.10);color:#4a4137}
+.wg-big{display:flex;align-items:baseline;gap:6px;margin:8px 0 6px}
+.wg-num{font-size:32px;font-weight:700;color:#e4b863;line-height:1}
+.wg-unit{font-size:12px;opacity:0.7}
+.wg-track{height:7px;border-radius:999px;background:rgba(255,255,255,0.12);overflow:hidden}
+.wg-fill{height:100%;border-radius:999px;background:#e4b863}
+body.theme-doodle .wg-track{background:rgba(74,65,55,0.12)}
+body.theme-doodle .wg-fill{background:#4a4137}
+body.theme-korean .wg-track{background:rgba(61,74,92,0.10)}
+body.theme-korean .wg-fill{background:#d4a5a5}
+body.theme-cute .wg-track{background:rgba(87,83,78,0.10)}
+body.theme-cute .wg-fill{background:#f47abd}
+.wg-row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11px;margin-top:8px;opacity:0.85}
+.wg-row b{font-weight:600}
+.wg-foot{font-size:10px;opacity:0.55;margin-top:9px}
+.wg-list{list-style:none;margin:8px 0 0;padding:0}
+.wg-list li{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:5px 0;border-bottom:1px dashed rgba(255,255,255,0.10)}
+.wg-amt{font-size:11px;opacity:0.7}
+.wg-more{font-size:11px;opacity:0.6;margin-top:5px}
+.wg-empty{font-size:12px;opacity:0.7;padding:10px 0 2px}
+.wg-qrow{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:13px}
+.wg-qrow .wg-nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wg-qrow .mini-btn{font-size:11px;padding:4px 9px}
+.wg-desc{margin-top:2px}
+.tpl-list{display:grid;grid-template-columns:1fr;gap:5px;margin-top:8px}
+.tpl-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:12px;border:1px solid rgba(255,255,255,0.10);background:rgba(255,255,255,0.04);color:var(--text);font-family:inherit;font-size:12px;cursor:pointer;text-align:left}
+.tpl-item.on{border-color:var(--color-champagne);background:rgba(228,184,119,0.10)}
+.tpl-check{flex:none;width:16px;height:16px;border-radius:5px;border:1px solid var(--muted);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--color-champagne);line-height:1}
+.tpl-item.on .tpl-check{border-color:var(--color-champagne)}
+.tpl-nm{flex:1;min-width:0;display:flex;align-items:center;gap:6px;font-weight:var(--fw-medium)}
+.tpl-have{font-size:9px;padding:1px 6px;border-radius:999px;background:rgba(255,255,255,0.10);color:var(--muted);font-weight:400}
+.tpl-amt{flex:none;font-size:10px;color:var(--muted);white-space:nowrap}
+.tpl-actions{align-items:center;margin-top:8px}
+body .sheet.template-sheet .tpl-actions .glass-btn{margin-left:auto;padding:7px 12px;font-size:12px;flex:none}
+body .sheet.template-sheet .btn-row .mini-btn{padding:5px 10px;font-size:11px}
+@media (max-height:700px){
+  body .sheet.recog-sheet .hint{font-size:11px;line-height:1.45}
+  body .sheet.recog-sheet .recog-text{height:56px;min-height:56px;margin-top:6px}
+  body .sheet.recog-sheet .recog-photo-row{margin-top:6px;gap:6px}
+  body .sheet.recog-sheet .recog-photo{max-height:50px;margin-top:5px}
+  body .sheet.recog-sheet .recog-photo-btn.glass-btn,body .sheet.recog-sheet .recog-photo-row .glass-btn{padding:5px 10px;font-size:11px}
+  body .sheet.recog-sheet .recog-meals{margin-top:6px}
+  body .sheet.recog-sheet .recog-meals .glass-btn{padding:4px 8px;font-size:11px}
+  body .sheet.recog-sheet .btn-row{margin-top:7px}
+  body .sheet.recog-sheet .btn-row .glass-btn{padding:7px 10px;font-size:12px}
+  body .sheet.recog-sheet .recog-item{padding:3px 8px;font-size:11.5px}
+  body .sheet.recog-sheet .recog-list{gap:4px}
+  body .sheet.recog-sheet .recog-result .group-label{margin-top:6px}
+  body .sheet.recog-sheet .recog-result .btn-row{margin-top:6px}
+
+  body .sheet.template-sheet .hint{font-size:11px;line-height:1.45}
+  body .sheet.template-sheet .tpl-list{grid-template-columns:1fr 1fr;gap:4px;margin-top:6px}
+  body .sheet.template-sheet .tpl-item{flex-wrap:wrap;padding:5px 7px;gap:2px 5px;font-size:11.5px}
+  body .sheet.template-sheet .tpl-amt{flex:1 0 100%;padding-left:21px;font-size:9px}
+  body .sheet.template-sheet .tpl-have{display:none}
+  body .sheet.template-sheet .tpl-actions{margin-top:6px}
+  body .sheet.template-sheet .btn-row{margin-top:6px}
+  body .sheet.template-sheet .btn-row .glass-btn{padding:7px 10px;font-size:12px}
+
+  body .sheet.widget-sheet .hint{font-size:11px;line-height:1.45}
+  body .sheet.widget-sheet .wg-tabs .glass-btn{padding:5px 9px;font-size:11px}
+  body .sheet.widget-sheet .wg-stage{padding:6px 0 2px}
+  body .sheet.widget-sheet .wg-card{padding:11px 14px}
+  body .sheet.widget-sheet .btn-row{margin-top:7px}
+  body .sheet.widget-sheet .btn-row .glass-btn{padding:7px 10px;font-size:12px}
+
+  body .sheet.health-sheet .hint{font-size:11px;line-height:1.45}
+  body .sheet.health-sheet .form-grid{gap:7px;margin-top:7px}
+  body .sheet.health-sheet .field .glass-input{padding:8px 10px}
+  body .sheet.health-sheet .btn-row{margin-top:9px}
+  body .sheet.health-sheet .btn-row .glass-btn{padding:7px 10px;font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -1831,7 +1972,7 @@ body.theme-cute .gap-chip.high .gc-vl{color:#f472b6}
   <header class="night-nav">
     <div>
       <div class="brand-title">每日食谱</div>
-      <div class="brand-ver">v0.0.0.05</div>
+      <div class="brand-ver">v0.0.0.06</div>
     </div>
     <div style="display:flex;align-items:center;gap:8px">
       <button class="theme-toggle" data-act="toggle-theme" aria-label="切换外观风格" title="切换外观风格">🎨</button>
@@ -1871,14 +2012,14 @@ body.theme-cute .gap-chip.high .gc-vl{color:#f472b6}
     <section class="page" id="page-manage">
       <div class="sec-title">冰箱与菜谱管理</div>
       <div id="manageBody"></div>
-      <div class="footer">每日食谱 · v0.0.0.05</div>
+      <div class="footer">每日食谱 · v0.0.0.06</div>
     </section>
 
     <!-- ===== 设置 ===== -->
     <section class="page" id="page-settings">
       <div class="sec-title">设置</div>
       <div id="settingsBody"></div>
-      <div class="footer">每日食谱 · v0.0.0.05</div>
+      <div class="footer">每日食谱 · v0.0.0.06</div>
     </section>
   </main>
 
@@ -1896,6 +2037,2304 @@ body.theme-cute .gap-chip.high .gc-vl{color:#f472b6}
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script>//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+</script>
 <script>/*
  * 每日食谱 v0.0.0.01 —— 核心数据与业务逻辑
  * 从 Kotlin (Models / RecipeCatalog / MealRepository / AdviceScreen / NutritionScreen) 1:1 移植。
@@ -1910,7 +4349,7 @@ body.theme-cute .gap-chip.high .gc-vl{color:#f472b6}
   'use strict';
 
   /* ==================== 常量 / 枚举 ==================== */
-  var APP_VERSION = 'v0.0.0.05';
+  var APP_VERSION = 'v0.0.0.06';
   var DEFAULT_CALORIE_TARGET = 2000;
   var KEY_CUSTOM_DISHES = '_custom_dishes';
   var KEY_CALORIE_TARGET = '_calorie_target';
@@ -1927,6 +4366,14 @@ body.theme-cute .gap-chip.high .gc-vl{color:#f472b6}
   var KEY_DIET_FILTERS = '_diet_filters';
   var KEY_AUTO_DEDUCT = '_auto_deduct_pantry';
   var KEY_PANTRY_UNDO = '_pantry_undo';
+  var KEY_ING_PRICES = '_ing_prices';
+  var KEY_HEALTH_LOG = '_health_log';
+  var KEY_HEALTH_ENABLED = '_health_enabled';
+  var KEY_BACKUP_META = '_backup_meta';
+  var KEY_BACKUP_REMIND = '_backup_remind';
+  var KEY_FAMILY_SHOPPING = '_family_shopping';
+  var KEY_WIDGET_CONFIG = '_widget_config';
+  var BACKUP_REMIND_DAYS = 7;
   var DIFFICULTIES = [
     { key: 'EASY', label: '简单' },
     { key: 'MEDIUM', label: '中等' },
@@ -4127,6 +6574,237 @@ body.theme-cute .gap-chip.high .gc-vl{color:#f472b6}
     } catch (e) { return null; }
   }
 
+  /* ==================== 食材单价与成本估算 ==================== */
+  function priceUnitLabel(unit) {
+    if (unit === 'g') return '元/500g';
+    if (unit === 'ml') return '元/500ml';
+    return '元/' + (unit || '份');
+  }
+  function priceBasis(unit) { return (unit === 'g' || unit === 'ml') ? 500 : 1; }
+  function normalizePriceList(list) {
+    var out = [], seen = {};
+    (Array.isArray(list) ? list : []).forEach(function (x) {
+      if (!x) return;
+      var name = normPantryName(typeof x === 'string' ? x : x.name);
+      var price = parseFloat(x.price);
+      if (!name || !isFinite(price) || price <= 0) return;
+      price = Math.round(price * 100) / 100;
+      var key = normIngredientName(name);
+      var item = { name: name, price: price };
+      if (seen[key] != null) out[seen[key]] = item;
+      else { seen[key] = out.length; out.push(item); }
+    });
+    return out;
+  }
+  function findIngredientPrice(priceList, name) {
+    var key = normIngredientName(name);
+    var list = Array.isArray(priceList) ? priceList : [];
+    for (var i = 0; i < list.length; i++) if (normIngredientName(list[i].name) === key) return list[i];
+    return null;
+  }
+  /* 单价按「元/500g」「元/500ml」或「元/个」计价，amount 用食材自身单位 */
+  function ingredientCost(priceList, name, amount, unit) {
+    var p = findIngredientPrice(priceList, name);
+    if (!p) return 0;
+    var amt = parseFloat(amount);
+    if (!isFinite(amt) || amt <= 0) return 0;
+    return p.price / priceBasis(unit) * amt;
+  }
+  function dishCost(dish, priceList, servings) {
+    if (!dish || !dish.ingredients) return 0;
+    var sv = typeof servings === 'number' && servings > 0 ? servings : 1;
+    var sum = 0;
+    dish.ingredients.forEach(function (i) { sum += ingredientCost(priceList, i.name, i.amount, i.unit); });
+    return sum * sv;
+  }
+  function entriesCost(entries, catalog, priceList) {
+    var sum = 0;
+    (Array.isArray(entries) ? entries : []).forEach(function (e) {
+      var d = catalog && catalog[e.dishId];
+      if (d) sum += dishCost(d, priceList, e.servings);
+    });
+    return sum;
+  }
+  function ingredientsCost(items, priceList) {
+    var sum = 0;
+    (Array.isArray(items) ? items : []).forEach(function (i) { sum += ingredientCost(priceList, i.name, i.amount, i.unit); });
+    return sum;
+  }
+  function pricedIngredientCount(items, priceList) {
+    var n = 0;
+    (Array.isArray(items) ? items : []).forEach(function (i) { if (findIngredientPrice(priceList, i.name)) n++; });
+    return n;
+  }
+
+  /* ==================== 文字识餐：从菜名 / 小票文本匹配菜谱 ==================== */
+  var RECOG_FILLERS = {
+    '合计': 1, '总计': 1, '小计': 1, '优惠': 1, '配送': 1, '配送费': 1, '包装': 1, '包装费': 1,
+    '备注': 1, '订单': 1, '实付': 1, '应付': 1, '已付': 1, '元': 1, '份': 1, '数量': 1,
+    '商品': 1, '名称': 1, '堂食': 1, '外卖': 1, '打包': 1, '谢谢': 1, '谢谢惠顾': 1, '欢迎光临': 1
+  };
+  function normTextName(s) {
+    return String(s == null ? '' : s).replace(/[\s·•.,，、:：;；!！?？'"“”‘’()（）\[\]【】\-_/\\+]/g, '').toLowerCase();
+  }
+  function parseServingAfter(str) {
+    var m = String(str || '').match(/^\s*(?:[×xX*]\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*(?:份|碗|盘|个|杯|块|只))/);
+    if (!m) return { servings: 1, len: 0 };
+    var v = parseFloat(m[1] || m[2]);
+    if (!isFinite(v) || v <= 0 || v > 20) return { servings: 1, len: 0 };
+    return { servings: v, len: m[0].length };
+  }
+  /* 从一段文本（菜名列表、外卖订单、小票文本）识别出菜谱库里的菜与份数 */
+  function matchDishesFromText(text, catalog, opts) {
+    var src = String(text == null ? '' : text);
+    var dishes = Object.keys(catalog || {}).map(function (k) { return catalog[k]; }).filter(Boolean);
+    var byLen = dishes.slice().sort(function (a, b) { return b.name.length - a.name.length || a.name.localeCompare(b.name, 'zh-CN'); });
+    var spans = [], rawItems = [];
+    byLen.forEach(function (d) {
+      var nm = d.name;
+      if (!nm) return;
+      var from = 0, idx;
+      while ((idx = src.indexOf(nm, from)) >= 0) {
+        var end = idx + nm.length;
+        var overlap = false;
+        for (var i = 0; i < spans.length; i++) {
+          if (idx < spans[i].end && end > spans[i].start) { overlap = true; break; }
+        }
+        if (!overlap) {
+          spans.push({ start: idx, end: end });
+          var after = src.slice(end, end + 12);
+          var ps = parseServingAfter(after);
+          rawItems.push({ dishId: d.id, name: d.name, servings: ps.servings, index: idx });
+        }
+        from = idx + nm.length;
+      }
+    });
+    rawItems.sort(function (a, b) { return a.index - b.index; });
+    var items = [], seen = {};
+    rawItems.forEach(function (it) {
+      if (seen[it.dishId] == null) {
+        seen[it.dishId] = items.length;
+        items.push({ dishId: it.dishId, name: it.name, servings: it.servings, index: it.index });
+      } else {
+        items[seen[it.dishId]].servings += it.servings;
+      }
+    });
+    var unmatched = [];
+    var parts = src.split(/[\n\r,，、;；。|/\\+\t]+/).map(function (x) { return x.trim(); }).filter(Boolean);
+    parts.forEach(function (p) {
+      var cleaned = p
+        .replace(/[¥￥]\s*\d+(?:\.\d+)?/g, ' ')
+        .replace(/\d+(?:\.\d+)?\s*(?:元|块|份|碗|盘|个|只|杯|盒|瓶|听|串|根|g|克|ml|毫升|kg|千克|斤|两)?/g, ' ')
+        .replace(/[×xX*]\s*\d+(?:\.\d+)?/g, ' ')
+        .replace(/[（(].*?[)）]/g, ' ')
+        .replace(/^[\s\d.、:：\-+*#]+/, '')
+        .replace(/[\s\d.、:：\-+*#]+$/, '')
+        .trim();
+      if (!cleaned || RECOG_FILLERS[cleaned]) return;
+      var compact = p.replace(/\s/g, ''), s = normTextName(p);
+      for (var j = 0; j < items.length; j++) {
+        var nm = normTextName(items[j].name);
+        if ((nm && compact.indexOf(items[j].name) >= 0) || (s && nm && s.indexOf(nm) >= 0)) return;
+      }
+      if (unmatched.indexOf(cleaned) < 0) unmatched.push(cleaned);
+    });
+    return { items: items, unmatched: unmatched.slice(0, 8) };
+  }
+
+  /* ==================== 营养趋势（近 N 天） ==================== */
+  function nutritionTrend(dayEntries, catalog, endDate, days) {
+    days = Math.max(1, Math.min(90, parseInt(days, 10) || 7));
+    var map = {};
+    (Array.isArray(dayEntries) ? dayEntries : []).forEach(function (de) {
+      if (de && isDateKey(de.date)) map[de.date] = Array.isArray(de.entries) ? de.entries : [];
+    });
+    var out = [];
+    for (var i = days - 1; i >= 0; i--) {
+      var date = shiftDate(endDate, -i);
+      var es = map[date] || [];
+      var n = totalNutrition(es, catalog || {});
+      out.push({
+        date: date, recorded: es.length > 0,
+        calories: n.calories, protein: n.protein, fat: n.fat, carbs: n.carbs, fiber: n.fiber, sodium: n.sodium
+      });
+    }
+    return out;
+  }
+
+  /* ==================== 常买食材模板（一键补齐冰箱） ==================== */
+  var PANTRY_TEMPLATES = [
+    { name: '鸡蛋', amount: 10, unit: '个', expireDays: 30 },
+    { name: '牛奶', amount: 2, unit: '盒', expireDays: 7 },
+    { name: '鸡胸肉', amount: 500, unit: 'g', expireDays: 3 },
+    { name: '五花肉', amount: 500, unit: 'g', expireDays: 3 },
+    { name: '西红柿', amount: 4, unit: '个', expireDays: 7 },
+    { name: '土豆', amount: 4, unit: '个', expireDays: 14 },
+    { name: '西兰花', amount: 2, unit: '颗', expireDays: 5 },
+    { name: '胡萝卜', amount: 3, unit: '根', expireDays: 14 },
+    { name: '豆腐', amount: 2, unit: '盒', expireDays: 3 },
+    { name: '大米', amount: 2000, unit: 'g', expireDays: 180 },
+    { name: '面条', amount: 500, unit: 'g', expireDays: 90 },
+    { name: '生抽', amount: 1, unit: '瓶', expireDays: 365 }
+  ];
+  function restockPantryTemplates(pantryList, today, names) {
+    var pantry = normalizePantryList(pantryList);
+    var want = Array.isArray(names) && names.length ? names.map(normIngredientName) : null;
+    var added = [], skipped = [];
+    PANTRY_TEMPLATES.forEach(function (t) {
+      if (want && want.indexOf(normIngredientName(t.name)) < 0) return;
+      var key = normIngredientName(t.name), idx = -1;
+      for (var i = 0; i < pantry.length; i++) if (normIngredientName(pantry[i].name) === key) { idx = i; break; }
+      if (idx >= 0 && pantry[idx].amount > 0) { skipped.push(t.name); return; }
+      var expire = isDateKey(today) && t.expireDays > 0 ? shiftDate(today, t.expireDays) : '';
+      var item = { name: t.name, amount: t.amount, unit: t.unit };
+      if (expire) item.expire = expire;
+      if (idx >= 0) pantry[idx] = item; else pantry.push(item);
+      added.push(t.name);
+    });
+    return { pantry: pantry, added: added, skipped: skipped };
+  }
+  function findPantryTemplate(name) {
+    var key = normIngredientName(name);
+    for (var i = 0; i < PANTRY_TEMPLATES.length; i++) if (normIngredientName(PANTRY_TEMPLATES[i].name) === key) return PANTRY_TEMPLATES[i];
+    return null;
+  }
+
+  /* ==================== 备份间隔 / 家人采购清单 / 健康数据 ==================== */
+  function backupDaysSince(meta, today) {
+    if (!meta || !meta.lastExportAt) return -1;
+    var d = new Date(meta.lastExportAt);
+    if (isNaN(d.getTime())) return -1;
+    var t = typeof today === 'string' && isDateKey(today) ? parseDate(today) : new Date();
+    var a = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+    var b = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    return Math.max(0, Math.round((a - b) / 86400000));
+  }
+  function normalizeShoppingItems(list) {
+    var out = [], seen = {};
+    (Array.isArray(list) ? list : []).forEach(function (x) {
+      if (!x) return;
+      var name = normPantryName(typeof x === 'string' ? x : x.name);
+      if (!name) return;
+      var amount = parseFloat(x.amount);
+      if (!isFinite(amount) || amount < 0) amount = 0;
+      var unit = (x.unit && String(x.unit).trim()) || 'g';
+      var type = x.type === 'SEASONING' ? 'SEASONING' : 'MAIN';
+      var key = normIngredientName(name) + '|' + unit + '|' + type;
+      if (seen[key] == null) { seen[key] = out.length; out.push({ name: name, amount: amount, unit: unit, type: type }); }
+      else out[seen[key]].amount += amount;
+    });
+    return out;
+  }
+  function normalizeHealthLog(raw) {
+    var out = {};
+    if (!raw || typeof raw !== 'object') return out;
+    Object.keys(raw).forEach(function (d) {
+      if (!isDateKey(d) || !raw[d] || typeof raw[d] !== 'object') return;
+      var steps = Math.max(0, Math.round(parseFloat(raw[d].steps) || 0));
+      var active = Math.max(0, Math.round(parseFloat(raw[d].activeKcal) || 0));
+      if (steps > 0 || active > 0) out[d] = { steps: steps, activeKcal: active };
+    });
+    return out;
+  }
+
   function normalizeEntries(arr) {
     var entries = [];
     (Array.isArray(arr) ? arr : []).forEach(function (o) {
@@ -4494,13 +7172,17 @@ body.theme-cute .gap-chip.high .gc-vl{color:#f472b6}
       }
       return total;
     },
-    /* ---------- 分享码：导出自定义菜 + 一周菜单 ---------- */
-    sharePayload: function () {
-      return {
+    /* ---------- 分享码：导出自定义菜 + 一周菜单（可选待买清单 / 冰箱库存） ---------- */
+    sharePayload: function (opts) {
+      opts = opts || {};
+      var payload = {
         app: 'daily-recipe', v: 1,
         dishes: this.customDishes().map(dishToJson),
         weekPlan: this.weekPlanAll()
       };
+      if (Array.isArray(opts.shopping) && opts.shopping.length) payload.shopping = normalizeShoppingItems(opts.shopping);
+      if (Array.isArray(opts.pantry) && opts.pantry.length) payload.pantry = normalizePantryList(opts.pantry);
+      return payload;
     },
     importSharePayload: function (payload) {
       if (!payload || typeof payload !== 'object') return { dishes: 0, planDays: 0, planEntries: 0 };
@@ -4537,7 +7219,34 @@ body.theme-cute .gap-chip.high .gc-vl{color:#f472b6}
           if (changed) { self.savePlanDay(date, cur); addedPlanDays++; }
         });
       }
-      return { dishes: addedDishes, planDays: addedPlanDays, planEntries: addedPlanEntries };
+      var addedShopping = 0, mergedPantry = 0;
+      if (Array.isArray(payload.shopping)) {
+        var curFam = self.familyShopping();
+        normalizeShoppingItems(payload.shopping).forEach(function (item) {
+          if (pantryCovers(self.pantry(), item.name, item.amount, item.unit)) return;
+          var found = false;
+          for (var fi = 0; fi < curFam.length; fi++) {
+            if (normIngredientName(curFam[fi].name) === normIngredientName(item.name) && curFam[fi].unit === item.unit) {
+              found = true;
+              if (item.amount > curFam[fi].amount) { curFam[fi].amount = item.amount; addedShopping++; }
+              break;
+            }
+          }
+          if (!found) { curFam.push(item); addedShopping++; }
+        });
+        self.setFamilyShopping(curFam);
+      }
+      if (Array.isArray(payload.pantry)) {
+        var curPm = self.pantry();
+        normalizePantryList(payload.pantry).forEach(function (pp) {
+          var pk = normIngredientName(pp.name), idxP = -1;
+          for (var pi = 0; pi < curPm.length; pi++) if (normIngredientName(curPm[pi].name) === pk) { idxP = pi; break; }
+          if (idxP < 0) { curPm.push(pp); mergedPantry++; }
+          else if (pp.unit === curPm[idxP].unit && pp.amount > curPm[idxP].amount) { curPm[idxP].amount = pp.amount; mergedPantry++; }
+        });
+        self.setPantry(curPm);
+      }
+      return { dishes: addedDishes, planDays: addedPlanDays, planEntries: addedPlanEntries, shopping: addedShopping, pantry: mergedPantry };
     },
     /* ---------- 每日营养目标（蛋白/脂肪/碳水/纤维/钠） ---------- */
     nutrientTargets: function () {
@@ -4699,6 +7408,94 @@ body.theme-cute .gap-chip.high .gc-vl{color:#f472b6}
       return isFinite(v) && v > 0 ? v : DEFAULT_CALORIE_TARGET;
     },
     setCalorieTarget: function (value) { this.storage.setItem(KEY_CALORIE_TARGET, String(value)); },
+    /* ---------- 食材单价与成本 ---------- */
+    ingredientPrices: function () {
+      return normalizePriceList(safeParseArray(this.storage.getItem(KEY_ING_PRICES)));
+    },
+    setIngredientPrices: function (list) {
+      var norm = normalizePriceList(list);
+      if (norm.length) this.storage.setItem(KEY_ING_PRICES, JSON.stringify(norm));
+      else this.storage.removeItem(KEY_ING_PRICES);
+      return norm;
+    },
+    setIngredientPrice: function (name, price) {
+      var nm = normPantryName(name);
+      var p = parseFloat(price);
+      var list = this.ingredientPrices().filter(function (x) { return normIngredientName(x.name) !== normIngredientName(nm); });
+      if (nm && isFinite(p) && p > 0) list.push({ name: nm, price: p });
+      return this.setIngredientPrices(list);
+    },
+    clearIngredientPrices: function () { this.storage.removeItem(KEY_ING_PRICES); },
+    /* ---------- 健康数据（Health Connect 同步记录） ---------- */
+    healthEnabled: function () { return this.storage.getItem(KEY_HEALTH_ENABLED) === '1'; },
+    setHealthEnabled: function (on) {
+      if (on) this.storage.setItem(KEY_HEALTH_ENABLED, '1'); else this.storage.removeItem(KEY_HEALTH_ENABLED);
+      return !!on;
+    },
+    healthLog: function () { return normalizeHealthLog(safeParseObject(this.storage.getItem(KEY_HEALTH_LOG))); },
+    healthDay: function (date) { return this.healthLog()[date] || null; },
+    saveHealthDay: function (date, data) {
+      if (!isDateKey(date)) return null;
+      var steps = parseFloat(data && data.steps), active = parseFloat(data && data.activeKcal);
+      steps = isFinite(steps) && steps > 0 ? Math.round(steps) : 0;
+      active = isFinite(active) && active > 0 ? Math.round(active) : 0;
+      var map = this.healthLog();
+      if (steps <= 0 && active <= 0) delete map[date];
+      else map[date] = { steps: steps, activeKcal: active };
+      if (Object.keys(map).length) this.storage.setItem(KEY_HEALTH_LOG, JSON.stringify(map));
+      else this.storage.removeItem(KEY_HEALTH_LOG);
+      return map[date] || null;
+    },
+    /* 开启健康同步后，当天的活动消耗可计入建议摄入（基础目标 + 活动消耗） */
+    effectiveCalorieTarget: function (date) {
+      var base = this.calorieTarget();
+      if (!this.healthEnabled()) return base;
+      var h = this.healthDay(date);
+      return h && h.activeKcal > 0 ? base + h.activeKcal : base;
+    },
+    /* ---------- 备份元数据 / 备份提醒 ---------- */
+    backupMeta: function () {
+      var raw = safeParseObject(this.storage.getItem(KEY_BACKUP_META));
+      return { lastExportAt: typeof raw.lastExportAt === 'string' ? raw.lastExportAt : '' };
+    },
+    recordBackup: function () {
+      var meta = this.backupMeta();
+      meta.lastExportAt = new Date().toISOString();
+      this.storage.setItem(KEY_BACKUP_META, JSON.stringify(meta));
+      return meta;
+    },
+    backupRemindEnabled: function () { return this.storage.getItem(KEY_BACKUP_REMIND) !== '0'; },
+    setBackupRemindEnabled: function (on) {
+      if (on) this.storage.removeItem(KEY_BACKUP_REMIND); else this.storage.setItem(KEY_BACKUP_REMIND, '0');
+      return !!on;
+    },
+    backupDaysSince: function (today) { return backupDaysSince(this.backupMeta(), today || todayStr()); },
+    /* ---------- 家人分享的采购清单（分享码导入） ---------- */
+    familyShopping: function () { return normalizeShoppingItems(safeParseArray(this.storage.getItem(KEY_FAMILY_SHOPPING))); },
+    setFamilyShopping: function (list) {
+      var norm = normalizeShoppingItems(list);
+      if (norm.length) this.storage.setItem(KEY_FAMILY_SHOPPING, JSON.stringify(norm));
+      else this.storage.removeItem(KEY_FAMILY_SHOPPING);
+      return norm;
+    },
+    clearFamilyShopping: function () { this.storage.removeItem(KEY_FAMILY_SHOPPING); },
+    /* ---------- 桌面小组件配置 ---------- */
+    widgetConfig: function () {
+      var raw = safeParseObject(this.storage.getItem(KEY_WIDGET_CONFIG));
+      return { style: ['nutrition', 'shopping', 'quick'].indexOf(raw.style) >= 0 ? raw.style : 'nutrition' };
+    },
+    setWidgetConfig: function (patch) {
+      var cur = this.widgetConfig();
+      if (patch && ['nutrition', 'shopping', 'quick'].indexOf(patch.style) >= 0) cur.style = patch.style;
+      this.storage.setItem(KEY_WIDGET_CONFIG, JSON.stringify(cur));
+      return cur;
+    },
+    /* ---------- 常买食材模板：一键补齐冰箱 ---------- */
+    restockPantry: function (names, today) {
+      var res = restockPantryTemplates(this.pantry(), today || todayStr(), names);
+      var saved = this.setPantry(res.pantry);
+      return { added: res.added, skipped: res.skipped, pantry: saved };
+    },
     exportData: function () {
       var root = {
         _version: BACKUP_VERSION,
@@ -4721,6 +7518,13 @@ body.theme-cute .gap-chip.high .gc-vl{color:#f472b6}
       root[KEY_WEIGHT_GOAL] = this.weightGoal();
       root[KEY_DIET_FILTERS] = this.dietFilters();
       root[KEY_AUTO_DEDUCT] = this.autoDeductPantry() ? '1' : '0';
+      root[KEY_ING_PRICES] = this.ingredientPrices();
+      root[KEY_HEALTH_LOG] = this.healthLog();
+      root[KEY_HEALTH_ENABLED] = this.healthEnabled() ? '1' : '0';
+      root[KEY_BACKUP_META] = this.backupMeta();
+      root[KEY_BACKUP_REMIND] = this.backupRemindEnabled() ? '1' : '0';
+      root[KEY_FAMILY_SHOPPING] = this.familyShopping();
+      root[KEY_WIDGET_CONFIG] = this.widgetConfig();
       var plans = {};
       var self = this;
       this.recordedDates().forEach(function (date) {
@@ -4809,6 +7613,29 @@ body.theme-cute .gap-chip.high .gc-vl{color:#f472b6}
         }
         if (root[KEY_AUTO_DEDUCT] === '0' || root[KEY_AUTO_DEDUCT] === '1') {
           this.setAutoDeductPantry(root[KEY_AUTO_DEDUCT] === '1');
+        }
+        if (Array.isArray(root[KEY_ING_PRICES])) {
+          this.setIngredientPrices(root[KEY_ING_PRICES]);
+        }
+        if (root[KEY_HEALTH_LOG] && typeof root[KEY_HEALTH_LOG] === 'object' && !Array.isArray(root[KEY_HEALTH_LOG])) {
+          var hlIn = normalizeHealthLog(root[KEY_HEALTH_LOG]);
+          if (Object.keys(hlIn).length) this.storage.setItem(KEY_HEALTH_LOG, JSON.stringify(hlIn));
+          else this.storage.removeItem(KEY_HEALTH_LOG);
+        }
+        if (root[KEY_HEALTH_ENABLED] === '1' || root[KEY_HEALTH_ENABLED] === '0') {
+          this.setHealthEnabled(root[KEY_HEALTH_ENABLED] === '1');
+        }
+        if (Array.isArray(root[KEY_FAMILY_SHOPPING])) {
+          this.setFamilyShopping(root[KEY_FAMILY_SHOPPING]);
+        }
+        if (root[KEY_WIDGET_CONFIG] && typeof root[KEY_WIDGET_CONFIG] === 'object') {
+          this.setWidgetConfig({ style: root[KEY_WIDGET_CONFIG].style });
+        }
+        if (root[KEY_BACKUP_META] && typeof root[KEY_BACKUP_META] === 'object' && typeof root[KEY_BACKUP_META].lastExportAt === 'string') {
+          this.storage.setItem(KEY_BACKUP_META, JSON.stringify({ lastExportAt: root[KEY_BACKUP_META].lastExportAt }));
+        }
+        if (root[KEY_BACKUP_REMIND] === '0' || root[KEY_BACKUP_REMIND] === '1') {
+          this.setBackupRemindEnabled(root[KEY_BACKUP_REMIND] === '1');
         }
         if (root._nutrition_mode === 'ingredient' || root._nutrition_mode === 'dish') {
           this.setNutritionMode(root._nutrition_mode);
@@ -4963,6 +7790,49 @@ body.theme-cute .gap-chip.high .gc-vl{color:#f472b6}
           var target = root[KEY_CALORIE_TARGET] != null ? parseFloat(root[KEY_CALORIE_TARGET]) : NaN;
           if (isFinite(target) && target > 0) this.setCalorieTarget(target);
         }
+        if (Array.isArray(root[KEY_ING_PRICES])) {
+          var curPrices = this.ingredientPrices();
+          normalizePriceList(root[KEY_ING_PRICES]).forEach(function (p) {
+            if (!findIngredientPrice(curPrices, p.name)) { curPrices.push(p); changes++; }
+          });
+          this.setIngredientPrices(curPrices);
+        }
+        if (root[KEY_HEALTH_LOG] && typeof root[KEY_HEALTH_LOG] === 'object' && !Array.isArray(root[KEY_HEALTH_LOG])) {
+          var curHealth = this.healthLog(), healthChanged = false;
+          var inHealth = normalizeHealthLog(root[KEY_HEALTH_LOG]);
+          Object.keys(inHealth).forEach(function (hd) {
+            if (!curHealth[hd]) { curHealth[hd] = inHealth[hd]; healthChanged = true; changes++; }
+          });
+          if (healthChanged) this.storage.setItem(KEY_HEALTH_LOG, JSON.stringify(curHealth));
+        }
+        if (this.storage.getItem(KEY_HEALTH_ENABLED) == null && root[KEY_HEALTH_ENABLED] === '1') {
+          this.setHealthEnabled(true); changes++;
+        }
+        if (Array.isArray(root[KEY_FAMILY_SHOPPING])) {
+          var curFamM = this.familyShopping();
+          normalizeShoppingItems(root[KEY_FAMILY_SHOPPING]).forEach(function (it) {
+            var foundF = false;
+            for (var fiM = 0; fiM < curFamM.length; fiM++) {
+              if (normIngredientName(curFamM[fiM].name) === normIngredientName(it.name) && curFamM[fiM].unit === it.unit) {
+                foundF = true;
+                if (it.amount > curFamM[fiM].amount) { curFamM[fiM].amount = it.amount; changes++; }
+                break;
+              }
+            }
+            if (!foundF) { curFamM.push(it); changes++; }
+          });
+          this.setFamilyShopping(curFamM);
+        }
+        if (this.storage.getItem(KEY_WIDGET_CONFIG) == null && root[KEY_WIDGET_CONFIG] && typeof root[KEY_WIDGET_CONFIG] === 'object') {
+          if (['nutrition', 'shopping', 'quick'].indexOf(root[KEY_WIDGET_CONFIG].style) >= 0) this.setWidgetConfig(root[KEY_WIDGET_CONFIG]);
+        }
+        if (this.storage.getItem(KEY_BACKUP_META) == null && root[KEY_BACKUP_META] && typeof root[KEY_BACKUP_META] === 'object' &&
+            typeof root[KEY_BACKUP_META].lastExportAt === 'string') {
+          this.storage.setItem(KEY_BACKUP_META, JSON.stringify({ lastExportAt: root[KEY_BACKUP_META].lastExportAt }));
+        }
+        if (this.storage.getItem(KEY_BACKUP_REMIND) == null && root[KEY_BACKUP_REMIND] === '0') {
+          this.setBackupRemindEnabled(false);
+        }
         if (this.storage.getItem(KEY_NUTRITION_MODE) == null &&
             (root._nutrition_mode === 'ingredient' || root._nutrition_mode === 'dish')) {
           this.setNutritionMode(root._nutrition_mode);
@@ -4990,6 +7860,13 @@ body.theme-cute .gap-chip.high .gc-vl{color:#f472b6}
       this.storage.removeItem(KEY_WEIGHT_GOAL);
       this.storage.removeItem(KEY_DIET_FILTERS);
       this.storage.removeItem(KEY_AUTO_DEDUCT);
+      this.storage.removeItem(KEY_ING_PRICES);
+      this.storage.removeItem(KEY_HEALTH_LOG);
+      this.storage.removeItem(KEY_HEALTH_ENABLED);
+      this.storage.removeItem(KEY_BACKUP_META);
+      this.storage.removeItem(KEY_BACKUP_REMIND);
+      this.storage.removeItem(KEY_FAMILY_SHOPPING);
+      this.storage.removeItem(KEY_WIDGET_CONFIG);
     }
   };
 
@@ -5193,6 +8070,16 @@ body.theme-cute .gap-chip.high .gc-vl{color:#f472b6}
     shoppingSectionRank: shoppingSectionRank, groupBySupermarket: groupBySupermarket,
     nutritionGaps: nutritionGaps, periodReport: periodReport,
     encodeShareCode: encodeShareCode, decodeShareCode: decodeShareCode,
+    KEY_ING_PRICES: KEY_ING_PRICES, KEY_HEALTH_LOG: KEY_HEALTH_LOG, KEY_HEALTH_ENABLED: KEY_HEALTH_ENABLED,
+    KEY_BACKUP_META: KEY_BACKUP_META, KEY_BACKUP_REMIND: KEY_BACKUP_REMIND, KEY_FAMILY_SHOPPING: KEY_FAMILY_SHOPPING,
+    KEY_WIDGET_CONFIG: KEY_WIDGET_CONFIG, BACKUP_REMIND_DAYS: BACKUP_REMIND_DAYS,
+    priceUnitLabel: priceUnitLabel, priceBasis: priceBasis, normalizePriceList: normalizePriceList,
+    findIngredientPrice: findIngredientPrice, ingredientCost: ingredientCost, dishCost: dishCost,
+    entriesCost: entriesCost, ingredientsCost: ingredientsCost, pricedIngredientCount: pricedIngredientCount,
+    matchDishesFromText: matchDishesFromText, parseServingAfter: parseServingAfter,
+    nutritionTrend: nutritionTrend,
+    PANTRY_TEMPLATES: PANTRY_TEMPLATES, restockPantryTemplates: restockPantryTemplates, findPantryTemplate: findPantryTemplate,
+    backupDaysSince: backupDaysSince, normalizeShoppingItems: normalizeShoppingItems, normalizeHealthLog: normalizeHealthLog,
     normalizeEntries: normalizeEntries,
     createMemoryStorage: createMemoryStorage, createBrowserStorage: createBrowserStorage,
     Repository: Repository, dishToJson: dishToJson, dishFromJson: dishFromJson,
@@ -5215,10 +8102,14 @@ body.theme-cute .gap-chip.high .gc-vl{color:#f472b6}
   var repo = new C.Repository(storage);
 
   var state = { date: C.todayStr(), tab: 'recipe', cat: 'ALL', cuisine: 'ALL', q: '', ingQ: '', addMeal: C.suggestCurrentMeal(), addDate: C.todayStr(), addServings: 1, dishQ: '', dishFilter: 'ALL', dishFrom: 'lib', customReturn: '', heatYM: '' };
+  var shareOpts = { shopping: false, pantry: false };
+  var tplState = { sel: {} };
+  var recogState = { meal: '', result: null };
+  var trendState = { metric: 'protein', range: 7 };
 
   /* ---------- 主题：glass（默认）/ doodle / korean / cute，持久化在本机 ---------- */
   var THEME_KEY = 'recipe_theme_v1';
-  var THEME_TITLE = '每日食谱 v0.0.0.05 · ';
+  var THEME_TITLE = '每日食谱 v0.0.0.06 · ';
   var THEMES = {
     glass:  { cls: '',             title: '玻璃拟态',   name: '玻璃拟态', icon: '🌙', color: '#0b1322', done: '已切换到玻璃拟态 🌙' },
     doodle: { cls: 'theme-doodle', title: '手绘涂鸦风', name: '手绘涂鸦', icon: '✏️', color: '#fffef5', done: '已切换到手绘涂鸦风 ✏️' },
@@ -5919,16 +8810,427 @@ body.theme-cute .gap-chip.high .gc-vl{color:#f472b6}
     openSheet('编辑做法 · ' + d.name, html, null, 'step-sheet');
   }
 
+  /* ==================== v0.0.0.06：成本 / 识餐 / 趋势 / 健康 / 家庭清单 / 备份提醒 / 小组件 / 常买模板 ==================== */
+  function fmtYuan(v) { return '¥' + (Math.round(v * 100) / 100).toFixed(2); }
+  function ingredientUnitOf(name) {
+    var key = C.normIngredientName(name);
+    var cat = catalog(), ids = Object.keys(cat);
+    for (var i = 0; i < ids.length; i++) {
+      var ings = cat[ids[i]].ingredients || [];
+      for (var j = 0; j < ings.length; j++) if (C.normIngredientName(ings[j].name) === key) return ings[j].unit;
+    }
+    var tpl = C.findPantryTemplate(name);
+    return tpl ? tpl.unit : '份';
+  }
+  function pantryExpireForName(name) {
+    var tpl = C.findPantryTemplate(name);
+    return tpl && tpl.expireDays > 0 ? C.shiftDate(C.todayStr(), tpl.expireDays) : '';
+  }
+
+  /* ---------- 食材单价（管理页）与成本估算（统计页） ---------- */
+  function pricePanelHtml() {
+    var prices = repo.ingredientPrices();
+    var html = '<div class="glass-panel panel set-block manage-panel" id="pricePanel">' +
+      '<div class="panel-title">💰 食材单价与成本</div>' +
+      '<div class="hint">填写常用食材单价（g / ml 按「元/500g（ml）」计，其余按「元/个（份）」计），统计页会自动估算每餐成本；未填单价的食材按 0 计。</div>' +
+      '<div class="price-form">' +
+      '<input class="glass-input pf-name" id="priceName" placeholder="食材名，如 五花肉" aria-label="食材名称" value="">' +
+      '<input class="glass-input pf-amount" id="priceValue" type="number" min="0" step="0.1" placeholder="单价" aria-label="单价">' +
+      '<button class="glass-btn" data-act="price-add">保存单价</button></div>';
+    if (!prices.length) {
+      html += '<div class="ws-empty">还没有填写食材单价</div>';
+    } else {
+      html += '<div class="price-list">' + prices.map(function (p) {
+        return '<div class="custom-row price-row"><span class="nm">' + esc(p.name) + '</span>' +
+          '<span class="punit">' + esc(C.priceUnitLabel(ingredientUnitOf(p.name))) + '</span>' +
+          '<span class="pamt">¥' + p.price + '</span>' +
+          '<button class="mini-btn" data-act="price-remove" data-name="' + esc(p.name) + '">移除</button></div>';
+      }).join('') + '</div>';
+    }
+    html += '</div>';
+    return html;
+  }
+  function costPanelHtml(es, cat) {
+    var prices = repo.ingredientPrices();
+    var ing = C.aggregatedIngredients(es, cat);
+    var priced = C.pricedIngredientCount(ing, prices);
+    var total = C.entriesCost(es, cat, prices);
+    var html = '<div class="glass-panel panel" id="costPanel"><div class="panel-title">💰 今日成本估算</div>';
+    if (!prices.length) {
+      html += '<div class="hint">还没有填写食材单价。到「管理 → 食材单价与成本」填几样常用食材的单价，这里就会显示每餐成本。</div>';
+    } else {
+      html += '<div class="cost-top"><span class="cost-num">' + fmtYuan(total) + '</span>' +
+        '<span class="cost-sub">今日食材成本 · ' + priced + ' / ' + ing.length + ' 种食材已填单价</span></div>';
+      var rows = es.map(function (e) {
+        var d = cat[e.dishId];
+        if (!d) return null;
+        var c = C.dishCost(d, prices, e.servings);
+        return c > 0 ? { name: d.name + (e.servings !== 1 ? ' ×' + e.servings : ''), cost: c } : null;
+      }).filter(Boolean).sort(function (a, b) { return b.cost - a.cost; }).slice(0, 3);
+      if (rows.length) {
+        html += '<div class="cost-list">' + rows.map(function (r) {
+          return '<div class="cost-row"><span class="nm">' + esc(r.name) + '</span><span class="cv">' + fmtYuan(r.cost) + '</span></div>';
+        }).join('') + '</div>';
+      }
+      if (priced < ing.length) html += '<div class="hint">还有 ' + (ing.length - priced) + ' 种食材未填单价，成本可能偏低。</div>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  /* ---------- 营养趋势（近 7 / 30 天） ---------- */
+  var TREND_METRICS = [
+    { key: 'protein', label: '蛋白质', unit: 'g', color: 'var(--chart-protein)', short: '蛋白' },
+    { key: 'fiber', label: '膳食纤维', unit: 'g', color: 'var(--color-champagne)', short: '纤维' },
+    { key: 'sodium', label: '钠', unit: 'mg', color: 'var(--chart-fat)', short: '钠', limit: true },
+    { key: 'calories', label: '热量', unit: 'kcal', color: 'var(--chart-carb)', short: '热量' }
+  ];
+  function trendTargetOf(mDef, calTarget, nt) {
+    if (mDef.key === 'calories') return calTarget;
+    return nt[mDef.key] || 0;
+  }
+  function trendChartSvg(series, mDef, targetVal) {
+    var W = 320, H = 132, pl = 34, pr = 12, pt = 12, pb = 24;
+    var vals = series.map(function (x) { return x[mDef.key] || 0; });
+    var maxV = Math.max.apply(null, vals.concat([targetVal || 0, 1])) * 1.12;
+    var n = series.length;
+    function xAt(i) { return pl + (n <= 1 ? (W - pl - pr) / 2 : i * (W - pl - pr) / (n - 1)); }
+    function yAt(v) { return pt + (1 - Math.min(v, maxV) / maxV) * (H - pt - pb); }
+    var recPts = [];
+    series.forEach(function (x, i) { if (x.recorded) recPts.push({ x: xAt(i), y: yAt(x[mDef.key] || 0), v: x[mDef.key] || 0 }); });
+    var html = '<svg class="trend-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + mDef.label + '趋势图">';
+    html += '<line x1="' + pl + '" y1="' + yAt(0).toFixed(1) + '" x2="' + (W - pr) + '" y2="' + yAt(0).toFixed(1) + '" stroke="var(--chart-track)" stroke-width="1"/>';
+    if (targetVal > 0) {
+      var ty = yAt(targetVal).toFixed(1);
+      html += '<line x1="' + pl + '" y1="' + ty + '" x2="' + (W - pr) + '" y2="' + ty + '" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 4"/>' +
+        '<text x="' + (W - pr) + '" y="' + (yAt(targetVal) - 4).toFixed(1) + '" text-anchor="end" font-size="9" fill="var(--muted)">' +
+        (mDef.limit ? '上限 ' : '目标 ') + fmt(targetVal) + '</text>';
+    }
+    html += '<text x="' + (pl - 5) + '" y="' + (pt + 4) + '" text-anchor="end" font-size="9" fill="var(--muted)">' + fmt(maxV) + '</text>' +
+      '<text x="' + (pl - 5) + '" y="' + (yAt(0) - 2).toFixed(1) + '" text-anchor="end" font-size="9" fill="var(--muted)">0</text>';
+    if (recPts.length > 1) {
+      html += '<polyline fill="none" stroke="' + mDef.color + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="' +
+        recPts.map(function (p) { return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ') + '"/>';
+    }
+    recPts.forEach(function (p) {
+      html += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="3" fill="' + mDef.color + '"/>';
+    });
+    if (n > 1) {
+      var idxs = n > 7 ? [0, Math.floor((n - 1) / 2), n - 1] : [0, n - 1];
+      idxs.forEach(function (i, k) {
+        var anchor = k === 0 ? 'start' : (i === n - 1 ? 'end' : 'middle');
+        html += '<text x="' + xAt(i).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + anchor + '" font-size="9" fill="var(--muted)">' + series[i].date.slice(5) + '</text>';
+      });
+    }
+    html += '</svg>';
+    return html;
+  }
+  function trendPanelHtml(cat, calTarget, nt) {
+    var mDef = TREND_METRICS.filter(function (m) { return m.key === trendState.metric; })[0] || TREND_METRICS[0];
+    var days = trendState.range === 30 ? 30 : 7;
+    var dayEntries = [];
+    for (var i = days - 1; i >= 0; i--) {
+      var d = C.shiftDate(state.date, -i);
+      dayEntries.push({ date: d, entries: repo.getDay(d) });
+    }
+    var series = C.nutritionTrend(dayEntries, cat, state.date, days);
+    var targetVal = trendTargetOf(mDef, calTarget, nt);
+    var recorded = series.filter(function (x) { return x.recorded; });
+    var html = '<div class="glass-panel panel" id="trendPanel"><div class="panel-title">📈 营养趋势</div>' +
+      '<div class="hint">近 ' + days + ' 天每日' + mDef.label + '摄入（以当前日期为最后一天）' + (targetVal > 0 ? (mDef.limit ? '，虚线为上限' : '，虚线为目标') : '') + '</div>' +
+      '<div class="trend-picks"><div class="filter-row" id="trendMetrics">' +
+      TREND_METRICS.map(function (m) {
+        return '<button class="glass-btn' + (trendState.metric === m.key ? ' on' : '') + '" data-act="trend-metric" data-metric="' + m.key + '">' + m.label + '</button>';
+      }).join('') + '</div>' +
+      '<div class="filter-row trend-range" id="trendRange">' +
+      [7, 30].map(function (r) {
+        return '<button class="glass-btn' + (days === r ? ' on' : '') + '" data-act="trend-range" data-range="' + r + '">' + r + ' 天</button>';
+      }).join('') + '</div></div>';
+    if (!recorded.length) {
+      html += '<div class="ws-empty">这段时间还没有饮食记录</div>';
+    } else {
+      var sum = recorded.reduce(function (acc, x) { return acc + (x[mDef.key] || 0); }, 0);
+      var avg = sum / recorded.length;
+      var peak = recorded.reduce(function (a, b) { return (b[mDef.key] || 0) > (a[mDef.key] || 0) ? b : a; }, recorded[0]);
+      html += trendChartSvg(series, mDef, targetVal) +
+        '<div class="hint trend-sum">有记录 ' + recorded.length + ' 天 · 平均 ' + fmt(avg) + ' ' + mDef.unit +
+        ' · 最高 ' + fmt(peak[mDef.key] || 0) + ' ' + mDef.unit + '（' + peak.date.slice(5) + '）' +
+        (targetVal > 0 && !mDef.limit ? ' · 目标 ' + fmt(targetVal) + ' ' + mDef.unit : '') +
+        (mDef.limit ? ' · 上限 ' + fmt(targetVal) + ' ' + mDef.unit : '') + '</div>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  /* ---------- 健康数据同步（步数 / 活动消耗 / 体重） ---------- */
+  function healthPanelHtml() {
+    var en = repo.healthEnabled();
+    var day = repo.healthDay(state.date);
+    var base = repo.calorieTarget();
+    var eff = repo.effectiveCalorieTarget(state.date);
+    var html = '<div class="glass-panel panel" id="healthPanel"><div class="panel-title">❤️ 健康数据同步</div>' +
+      '<div class="hint">读取手机健康数据（步数 / 活动消耗 / 体重，安卓端对接 Health Connect）；开启后当天<b>活动消耗</b>会计入建议摄入热量，体重自动进入体重趋势。</div>' +
+      '<div class="health-opts"><button class="mini-btn' + (en ? ' on' : '') + '" data-act="health-toggle" aria-pressed="' + (en ? 'true' : 'false') + '">健康同步：' + (en ? '开' : '关') + '</button>' +
+      '<span class="hint health-day">' + C.formatDate(state.date) + '：' + (day ? ('🚶 ' + day.steps + ' 步 · 🔥 ' + day.activeKcal + ' kcal') : '暂无步数 / 活动数据') + '</span></div>' +
+      '<div class="btn-row"><button class="glass-btn" data-act="health-sync">同步健康数据</button>' +
+      '<button class="glass-btn" data-act="open-cal-reco">按健康数据重算热量</button></div>';
+    if (en && day && day.activeKcal > 0) {
+      html += '<div class="hint health-eff">今日建议摄入：' + fmt(base) + ' + 活动 ' + fmt(day.activeKcal) + ' = <b>' + fmt(eff) + ' kcal</b></div>';
+    } else if (!en) {
+      html += '<div class="hint health-eff">当前未开启健康同步：仅保存步数与活动数据，不加到建议摄入。</div>';
+    }
+    html += '</div>';
+    return html;
+  }
+  function openHealthSheet() {
+    var day = repo.healthDay(state.date) || { steps: '', activeKcal: '' };
+    var html = '<div class="hint">安卓端通过 Health Connect 读取步数、活动消耗与体重；网页版可手动填写模拟同步结果。体重选填，填写后会记入当天体重记录。</div>' +
+      '<div class="form-grid" style="margin-top:10px">' +
+      '<div class="field"><label>日期</label><input class="glass-input" id="hc-date" type="date" value="' + esc(state.date) + '"></div>' +
+      '<div class="field"><label>步数</label><input class="glass-input" id="hc-steps" type="number" min="0" step="100" value="' + (day.steps || '') + '" placeholder="如 8000"></div>' +
+      '<div class="field"><label>活动消耗（kcal）</label><input class="glass-input" id="hc-active" type="number" min="0" step="10" value="' + (day.activeKcal || '') + '" placeholder="如 300"></div>' +
+      '<div class="field"><label>体重（kg，选填）</label><input class="glass-input" id="hc-weight" type="number" min="20" max="400" step="0.1" value="" placeholder="如 60.5"></div>' +
+      '</div><div class="btn-row"><button class="glass-btn" data-act="health-save">保存同步数据</button>' +
+      '<button class="glass-btn" data-act="close-sheet">取消</button></div>';
+    openSheet('同步健康数据', html, null, 'health-sheet');
+  }
+
+  /* ---------- 家人分享的采购清单 ---------- */
+  function familyShoppingText() {
+    var lines = ['每日食谱 · 家人采购清单'];
+    C.groupBySupermarket(repo.familyShopping()).forEach(function (grp) {
+      lines.push('【' + grp.label + '】');
+      grp.items.forEach(function (x) { lines.push('· ' + x.name + ' ' + C.amountText(x)); });
+    });
+    return lines.join('\n');
+  }
+  function familyListPanelHtml() {
+    var list = repo.familyShopping();
+    if (!list.length) return '';
+    var html = '<div class="glass-panel panel set-block manage-panel" id="familyListPanel">' +
+      '<div class="panel-title">👨‍👩‍👧 家人分享的采购清单 (' + list.length + ')</div>' +
+      '<div class="hint">来自分享码的待买食材；买齐后可一键入库到冰箱库存。</div>';
+    C.groupBySupermarket(list).forEach(function (grp) {
+      html += '<div class="group-label shop-sec" data-sec="' + grp.key + '">' + esc(grp.label) + '</div>';
+      grp.items.forEach(function (it) {
+        html += '<div class="custom-row"><span class="nm">' + esc(it.name) + '</span><span class="pamt">' + C.amountText(it) + '</span></div>';
+      });
+    });
+    html += '<div class="btn-row"><button class="glass-btn" data-act="family-copy">📋 复制清单</button>' +
+      '<button class="glass-btn" data-act="family-to-pantry">📥 全部入库</button>' +
+      '<button class="glass-btn btn-danger" data-act="family-clear">清空</button></div></div>';
+    return html;
+  }
+  function addListToPantry(items) {
+    var n = 0;
+    (items || []).forEach(function (x) {
+      if (!x || !x.name) return;
+      repo.addPantryItem({ name: x.name, amount: x.amount, unit: x.unit, expire: pantryExpireForName(x.name) });
+      n++;
+    });
+    return n;
+  }
+
+  /* ---------- 备份提醒 ---------- */
+  function backupBannerHtml() {
+    if (!repo.backupRemindEnabled()) return '';
+    if (!repo.recordedDates().length && !repo.customDishes().length) return '';
+    var since = repo.backupDaysSince(C.todayStr());
+    if (since >= 0 && since < C.BACKUP_REMIND_DAYS) return '';
+    var txt = since < 0 ? '还没有导出过备份' : '距上次导出已 ' + since + ' 天';
+    return '<div class="glass-panel panel backup-banner" id="backupBanner"><div class="bb-text"><b>⏰ 备份提醒</b><span>' + txt + '，建议导出一次备份；换机或重装时可合并恢复。</span></div>' +
+      '<button class="glass-btn" data-act="export">立即备份</button></div>';
+  }
+
+  /* ---------- 桌面小组件与快捷方式（预览） ---------- */
+  var WIDGETS = [
+    { key: 'nutrition', label: '今日营养', desc: '今日已摄入 / 剩余热量与营养评分，和统计页实时同步' },
+    { key: 'shopping', label: '待买清单', desc: '当天待买食材数量与前 3 项，逛超市不用反复打开应用' },
+    { key: 'quick', label: '常吃一键记', desc: '常吃 / 最近菜品，桌面点一下记入今天午餐' }
+  ];
+  function widgetPreviewHtml() {
+    var style = repo.widgetConfig().style;
+    var cat = catalog(), es = entries();
+    if (style === 'shopping') {
+      var ing = C.aggregatedIngredients(es, cat);
+      var pantry = repo.pantry();
+      var checked = repo.shoppingChecked(state.date);
+      var need = ing.filter(function (x) { return !C.pantryCovers(pantry, x.name, x.amount, x.unit) && checked.indexOf(x.type + '|' + x.name) < 0; });
+      return '<div class="wg-card wg-shopping"><div class="wg-head"><span class="wg-ic">🛒</span><span class="wg-title">今日待买</span><span class="wg-badge">' + need.length + ' 项</span></div>' +
+        (need.length ? '<ul class="wg-list">' + need.slice(0, 3).map(function (x) { return '<li><span>' + esc(x.name) + '</span><span class="wg-amt">' + C.amountText(x) + '</span></li>'; }).join('') + '</ul>' +
+          (need.length > 3 ? '<div class="wg-more">还有 ' + (need.length - 3) + ' 项…</div>' : '') : '<div class="wg-empty">今天没有待买食材</div>') +
+        '<div class="wg-foot">点按打开应用查看完整采购清单</div></div>';
+    }
+    if (style === 'quick') {
+      var ids = repo.favorites().slice(0, 3);
+      if (ids.length < 3) {
+        repo.recentDishIds(6).forEach(function (id) { if (ids.length < 3 && ids.indexOf(id) < 0 && cat[id]) ids.push(id); });
+      }
+      if (!ids.length) ids = Object.keys(cat).slice(0, 3);
+      return '<div class="wg-card wg-quick"><div class="wg-head"><span class="wg-ic">⚡</span><span class="wg-title">常吃一键记</span><span class="wg-badge">今天午餐</span></div>' +
+        ids.map(function (id) {
+          var d = cat[id];
+          if (!d) return '';
+          return '<div class="wg-qrow"><span class="wg-emoji">' + C.categoryFrom(d.category).emoji + '</span><span class="wg-nm">' + esc(d.name) + '</span>' +
+            '<button class="mini-btn" data-act="widget-quick-add" data-id="' + esc(d.id) + '">＋ 记午餐</button></div>';
+        }).join('') + '<div class="wg-foot">在桌面点按即可记一餐（预览版在应用内演示）</div></div>';
+    }
+    var total = C.totalNutrition(es, cat).calories;
+    var target = repo.effectiveCalorieTarget(state.date);
+    var left = Math.max(0, target - total);
+    var sc = es.length ? C.nutrientScore(es, cat, target, repo.nutrientTargets()) : null;
+    var pct = target > 0 ? Math.min(100, Math.round(total / target * 100)) : 0;
+    return '<div class="wg-card wg-nutrition"><div class="wg-head"><span class="wg-ic">🥗</span><span class="wg-title">今日营养</span><span class="wg-badge">' + esc(C.formatDate(state.date)) + '</span></div>' +
+      '<div class="wg-big"><span class="wg-num">' + fmt(total) + '</span><span class="wg-unit">/ ' + fmt(target) + ' kcal</span></div>' +
+      '<div class="wg-track"><div class="wg-fill" style="width:' + pct + '%"></div></div>' +
+      '<div class="wg-row"><span>还可摄入 <b>' + fmt(left) + '</b> kcal</span>' + (sc ? '<span>营养评分 <b>' + sc.score + '</b> · ' + esc(sc.level) + '</span>' : '<span>还没有记录</span>') + '</div>' +
+      '<div class="wg-foot">数据与「统计」页实时同步</div></div>';
+  }
+  function openWidgetPreview() {
+    var wc = repo.widgetConfig();
+    var cur = WIDGETS.filter(function (w) { return w.key === wc.style; })[0] || WIDGETS[0];
+    var html = '<div class="hint">安卓桌面小组件预览：切换样式查看展示效果；网页版可在应用内体验「常吃一键记」。</div>' +
+      '<div class="filter-row wg-tabs">' + WIDGETS.map(function (w) {
+        return '<button class="glass-btn' + (wc.style === w.key ? ' on' : '') + '" data-act="widget-style" data-style="' + w.key + '">' + w.label + '</button>';
+      }).join('') + '</div>' +
+      '<div id="widgetPreview" class="wg-stage">' + widgetPreviewHtml() + '</div>' +
+      '<div class="hint wg-desc">' + esc(cur.desc) + '。添加方式：长按桌面 → 小组件 → 每日食谱。</div>' +
+      '<div class="btn-row"><button class="glass-btn" data-act="close-sheet">关闭</button></div>';
+    openSheet('桌面小组件与快捷方式', html, null, 'widget-sheet');
+  }
+
+  /* ---------- 识餐：文字 / 小票文本识别（照片 OCR 联网可选） ---------- */
+  function openRecognize() {
+    recogState.meal = state.addMeal || C.suggestCurrentMeal();
+    recogState.result = null;
+    window.__recogPhotoData = '';
+    var html = '<div class="hint">粘贴菜名、外卖订单或小票文字，按菜谱库匹配菜名与份数，识别后一键记入当天。</div>' +
+      '<textarea class="glass-input recog-text" id="recogText" rows="3" placeholder="例如：红烧肉 x2、宫保鸡丁 1 份、番茄炒蛋&#10;或粘贴整段外卖订单 / 小票文字" aria-label="菜名或小票文字"></textarea>' +
+      '<div class="recog-photo-row">' +
+      '<label class="glass-btn recog-photo-btn">📷 拍照 / 选小票照片<input type="file" id="recogPhoto" accept="image/*" capture="environment" hidden></label>' +
+      '<button class="glass-btn" data-act="recog-ocr" id="recogOcrBtn" disabled>🔍 识别照片文字</button>' +
+      '<span class="hint" id="recogPhotoHint">照片仅在本机预览；识别照片文字首次需联网</span></div>' +
+      '<img id="recogPhotoPrev" class="recog-photo" alt="" hidden>' +
+      '<div class="recog-meals"><span class="rl">记入餐次</span><div class="filter-row" id="recogMeals">' +
+      C.MEALS.map(function (mt) {
+        return '<button class="glass-btn' + (recogState.meal === mt.key ? ' on' : '') + '" data-act="recog-meal" data-meal="' + mt.key + '">' + mt.emoji + ' ' + mt.label + '</button>';
+      }).join('') + '</div></div>' +
+      '<div class="btn-row"><button class="glass-btn" data-act="recog-parse">🔍 识别菜名</button>' +
+      '<button class="glass-btn" data-act="close-sheet">取消</button></div>' +
+      '<div id="recogResult" class="recog-result"></div>';
+    openSheet('识餐 · 文字 / 小票识别', html, null, 'recog-sheet');
+  }
+  function renderRecognizeResult() {
+    var box = $('#recogResult');
+    if (!box) return;
+    var res = recogState.result;
+    if (!res) { box.innerHTML = ''; return; }
+    var cat = catalog(), html = '';
+    if (!res.items.length) {
+      html += '<div class="ws-empty">没有匹配到菜谱库里的菜，试试只写菜名（用逗号或换行分隔）</div>';
+    } else {
+      var totalSv = res.items.reduce(function (a, x) { return a + x.servings; }, 0);
+      html += '<div class="group-label">匹配到 ' + res.items.length + ' 道菜（共 ' + (Math.round(totalSv * 10) / 10) + ' 份）</div><div class="recog-list">';
+      res.items.forEach(function (it) {
+        var d = cat[it.dishId];
+        if (!d) return;
+        html += '<div class="recog-item"><span class="re-emoji">' + C.categoryFrom(d.category).emoji + '</span>' +
+          '<span class="re-nm">' + esc(d.name) + '</span>' +
+          '<span class="re-kcal">' + fmt(d.nutrition.calories * it.servings) + ' kcal</span>' +
+          '<span class="re-sv">×' + (Math.round(it.servings * 10) / 10) + '</span>' +
+          '<button class="mini-btn" data-act="recog-remove" data-id="' + esc(it.dishId) + '">移除</button></div>';
+      });
+      html += '</div>';
+      if (res.unmatched.length) html += '<div class="hint recog-unmatched">未匹配：' + esc(res.unmatched.join('、')) + '</div>';
+      var mt = C.mealFrom(recogState.meal);
+      html += '<div class="btn-row"><button class="glass-btn" data-act="recog-add">＋ 记入' + mt.label + '（' + res.items.length + ' 道）</button></div>';
+    }
+    box.innerHTML = html;
+  }
+  function parseRecognize() {
+    var text = ($('#recogText') || {}).value || '';
+    if (!text.trim()) { toast('请先输入或粘贴菜名 / 小票文字'); return; }
+    recogState.result = C.matchDishesFromText(text, catalog());
+    renderRecognizeResult();
+    if (!recogState.result.items.length) toast('没有匹配到菜谱，请检查菜名');
+  }
+  function loadExternalScript(src) {
+    return new Promise(function (resolve, reject) {
+      var found = document.querySelector('script[data-ocr-lib]');
+      if (found) {
+        if (window.Tesseract) { resolve(); return; }
+        found.addEventListener('load', function () { resolve(); });
+        found.addEventListener('error', function () { reject(new Error('load failed')); });
+        return;
+      }
+      var sc = document.createElement('script');
+      sc.src = src; sc.async = true; sc.setAttribute('data-ocr-lib', '1');
+      sc.onload = function () { resolve(); };
+      sc.onerror = function () { reject(new Error('load failed')); };
+      document.head.appendChild(sc);
+    });
+  }
+  function runPhotoOcr() {
+    var dataUrl = window.__recogPhotoData;
+    if (!dataUrl) { toast('请先拍照或选择一张小票照片'); return; }
+    var hint = $('#recogPhotoHint'), btn = $('#recogOcrBtn');
+    if (btn) btn.disabled = true;
+    if (hint) hint.textContent = '正在加载文字识别组件（首次需联网）…';
+    loadExternalScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js').then(function () {
+      if (!window.Tesseract || !window.Tesseract.recognize) throw new Error('no tesseract');
+      if (hint) hint.textContent = '正在识别照片文字，请稍候…';
+      return window.Tesseract.recognize(dataUrl, 'chi_sim+eng');
+    }).then(function (res) {
+      var text = (res && res.data && res.data.text || '').replace(/\n{2,}/g, '\n').trim();
+      var ta = $('#recogText');
+      if (ta) ta.value = text;
+      if (hint) hint.textContent = text ? '已识别并填入上方文本，可校对后点「识别菜名」' : '没有从照片里识别到文字，请手动输入菜名';
+      if (btn) btn.disabled = false;
+      if (text) toast('照片文字已识别，可校对后点「识别菜名」'); else toast('没有识别到文字，请手动输入菜名');
+    }).catch(function () {
+      if (hint) hint.textContent = '照片文字识别需联网加载识别组件，当前不可用；请手动输入或粘贴菜名';
+      if (btn) btn.disabled = false;
+      toast('照片识别暂不可用，请手动输入菜名');
+    });
+  }
+
+  /* ---------- 常买食材一键补齐（模板弹层） ---------- */
+  function openPantryTemplates() {
+    tplState.sel = {};
+    C.PANTRY_TEMPLATES.forEach(function (t) { tplState.sel[t.name] = true; });
+    renderPantryTemplates();
+  }
+  function renderPantryTemplates() {
+    var pantry = repo.pantry();
+    var html = '<div class="hint">勾选常买食材一键补齐到冰箱（已有且数量大于 0 的不覆盖，只补缺失或数量为 0 的）；保质期按建议天数自动填写。</div>' +
+      '<div class="tpl-list" id="tplList">' +
+      C.PANTRY_TEMPLATES.map(function (t) {
+        var has = pantry.some(function (p) { return C.normIngredientName(p.name) === C.normIngredientName(t.name) && p.amount > 0; });
+        var on = !!tplState.sel[t.name];
+        return '<button class="tpl-item' + (on ? ' on' : '') + (has ? ' have' : '') + '" data-act="tpl-toggle" data-name="' + esc(t.name) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+          '<span class="tpl-check">' + (on ? '✓' : '') + '</span>' +
+          '<span class="tpl-nm">' + esc(t.name) + (has ? '<span class="tpl-have">已有</span>' : '') + '</span>' +
+          '<span class="tpl-amt">' + t.amount + t.unit + ' · 保质 ' + t.expireDays + ' 天</span></button>';
+      }).join('') + '</div>' +
+      '<div class="btn-row tpl-actions"><button class="mini-btn" data-act="tpl-all">全选</button>' +
+      '<button class="mini-btn" data-act="tpl-none">全不选</button>' +
+      '<button class="glass-btn" data-act="tpl-restock">一键补齐所选</button></div>' +
+      '<div class="btn-row"><button class="glass-btn" data-act="close-sheet">取消</button></div>';
+    openSheet('常买食材 · 一键补齐', html, null, 'template-sheet');
+  }
+
   /* ---------- 渲染：食谱 ---------- */
   function dayActionsHtml() {
     return '<div class="day-actions">' +
       '<button class="mini-btn" data-act="open-week-plan">🗓️ 一周菜单</button>' +
       '<button class="mini-btn" data-act="open-copy-day">📄 复制整天</button>' +
       '<button class="mini-btn" data-act="open-report">📊 周报 / 月报</button>' +
+      '<button class="mini-btn" data-act="open-recognize">🍽️ 识餐</button>' +
       '</div>';
   }
   function renderRecipe() {
     var es = entries(), cat = catalog();
+    var prices = repo.ingredientPrices();
     var box = $('#recipeBody');
     var headHtml = dayActionsHtml() + recipeExpiringHtml();
     if (es.length === 0) {
@@ -5949,13 +9251,15 @@ body.theme-cute .gap-chip.high .gc-vl{color:#f472b6}
         var d = cat[e.dishId];
         if (!d) return;
         var sub = d.nutrition.calories * e.servings;
+        var unitCost = C.dishCost(d, prices, 1);
         var tags = (d.tags || []).slice(0, 2).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('');
         html += '<div class="dish glass-panel">' +
           '<div class="emoji">' + C.categoryFrom(d.category).emoji + '</div>' +
           '<div class="info"><div class="name">' + esc(d.name) + '</div>' +
           '<div class="meta"><span>' + C.categoryFrom(d.category).label + ' · 每份 ' + fmt(d.nutrition.calories) + ' kcal' +
           (d.cookMinutes ? ' · ⏱ ' + d.cookMinutes + ' 分钟' : '') +
-          (d.difficulty ? ' · ' + esc(C.difficultyLabel(d.difficulty)) : '') + '</span>' +
+          (d.difficulty ? ' · ' + esc(C.difficultyLabel(d.difficulty)) : '') +
+          (unitCost > 0 ? ' · 约 ' + fmtYuan(unitCost) : '') + '</span>' +
           (tags ? '<span class="tags">' + tags + '</span>' : '') + '</div>' +
           '<div class="serv-row"><span class="lbl">份数</span>' +
           '<button class="stepper" data-act="dec" data-id="' + esc(d.id) + '" data-meal="' + g.meal.key + '" aria-label="减少份数">−</button>' +
@@ -5989,6 +9293,14 @@ body.theme-cute .gap-chip.high .gc-vl{color:#f472b6}
       '<div class="shop-btns"><button class="mini-btn shop-week" data-act="week-shop" aria-label="按周汇总采购清单">📅 按周汇总</button>' +
       '<button class="mini-btn" data-act="copy-list">📋 复制清单</button></div></div>' +
       '<div class="hint">已按份数自动汇总用量' + (ing.length ? ' · 已备 ' + doneCount + ' / ' + ing.length + (haveCount ? ' · 冰箱已有 ' + haveCount + ' 项' : '') : '') + '</div>';
+    if (ing.length) {
+      var shopPrices = repo.ingredientPrices();
+      if (shopPrices.length) {
+        var needItems = ing.filter(function (x) { return !isHave(x) && checked.indexOf(skey(x)) < 0; });
+        html += '<div class="hint shop-cost" id="shopCost">待买估算 ' + fmtYuan(C.ingredientsCost(needItems, shopPrices)) +
+          '（待买 ' + needItems.length + ' 项，已填单价 ' + C.pricedIngredientCount(needItems, shopPrices) + ' 项）</div>';
+      }
+    }
     if (ing.length === 0) {
       html += '<div class="hint" style="margin-top:18px">暂无食材，添加菜品后自动生成；也可以点「按周汇总」一次看整周要买什么</div>';
     } else {
@@ -6006,6 +9318,7 @@ body.theme-cute .gap-chip.high .gc-vl{color:#f472b6}
       html += '<div class="shop-actions">' +
         (leftCount > 0 ? '<button class="mini-btn shop-all" data-act="shop-all">✓ 全部勾选配料</button>' : '') +
         (doneCount > 0 ? '<button class="mini-btn shop-clear" data-act="shop-clear">取消全部勾选</button>' : '') +
+        (doneCount > 0 ? '<button class="mini-btn shop-to-pantry-btn" data-act="shop-to-pantry">📥 已买入库</button>' : '') +
         '</div>';
     }
     html += '<button class="glass-btn btn-danger full-btn" data-act="clear-day">清空当天食谱</button></div>';
@@ -6080,13 +9393,15 @@ body.theme-cute .gap-chip.high .gc-vl{color:#f472b6}
     var es = entries(), cat = catalog(), n = nutrition();
     $('#statsTitle').textContent = '营养统计 · ' + C.formatDate(state.date);
     var body = $('#statsBody');
-    var target = repo.calorieTarget();
+    var target = repo.effectiveCalorieTarget(state.date);
     var nt = repo.nutrientTargets();
     if (es.length === 0) {
       body.innerHTML = '<div class="glass-panel empty"><div class="ic">📊</div><div class="t">这一天还没有记录</div>' +
         '<div class="d">先在「食谱」页添加菜品，再回来查看统计；也可以点下面的热力图跳到有记录的日子</div></div>' +
         '<div class="btn-row" style="margin-bottom:12px"><button class="glass-btn" data-act="open-report">📊 生成周报 / 月报</button></div>' +
+        trendPanelHtml(cat, target, nt) +
         weightPanelHtml() +
+        healthPanelHtml() +
         heatmapHtml(cat, target);
       return;
     }
@@ -6181,6 +9496,8 @@ body.theme-cute .gap-chip.high .gc-vl{color:#f472b6}
     });
     html += '</div></div>';
 
+    html += costPanelHtml(es, cat);
+
     /* 近 7 天趋势 */
     var days = [], maxCal = Math.max(target, 1);
     for (var i = 6; i >= 0; i--) {
@@ -6199,7 +9516,9 @@ body.theme-cute .gap-chip.high .gc-vl{color:#f472b6}
         '<div class="day">' + C.parseDate(d.date).getDate() + '</div></div>';
     });
     html += '</div></div>';
+    html += trendPanelHtml(cat, target, nt);
     html += weightPanelHtml();
+    html += healthPanelHtml();
     html += heatmapHtml(cat, target);
     body.innerHTML = html;
   }
@@ -6571,10 +9890,13 @@ body.theme-cute .gap-chip.high .gc-vl{color:#f472b6}
       '<div class="nt-field"><label for="nt-sodium">钠上限 (mg)</label><input class="glass-input" id="nt-sodium" type="number" min="1" step="100" value="' + nt.sodium + '"></div>' +
       '</div>' +
       '<div class="btn-row"><button class="glass-btn" data-act="reset-targets">恢复默认营养目标</button></div></div>';
-    html += '<div class="glass-panel panel set-block"><div class="panel-title">💾 数据备份与恢复</div>' +
-      '<div class="hint">导出为文本复制到备忘录；换机或重装后粘贴恢复</div>' +
+    var bMeta = repo.backupMeta(), bSince = repo.backupDaysSince(C.todayStr());
+    html += '<div class="glass-panel panel set-block" id="backupSettings"><div class="panel-title">💾 数据备份与恢复</div>' +
+      '<div class="hint">导出为文本复制到备忘录；换机或重装后粘贴恢复' +
+      (bMeta.lastExportAt ? '。上次导出：' + (bSince <= 0 ? '今天' : bSince + ' 天前') : '。还没有导出过备份') + '</div>' +
       '<div class="btn-row"><button class="glass-btn" data-act="export">导出数据</button>' +
-      '<button class="glass-btn" data-act="import">恢复数据</button></div></div>';
+      '<button class="glass-btn" data-act="import">恢复数据</button></div>' +
+      '<div class="btn-row"><button class="mini-btn' + (repo.backupRemindEnabled() ? ' on' : '') + '" data-act="backup-remind-toggle" aria-pressed="' + (repo.backupRemindEnabled() ? 'true' : 'false') + '">⏰ 备份提醒：' + (repo.backupRemindEnabled() ? '开（超过 7 天提醒）' : '关') + '</button></div></div>';
     html += sharePanelHtml();
     html += '<div class="glass-panel panel set-block"><div class="panel-title accent">⚠️ 危险操作</div>' +
       '<div class="hint">清空所有日期的食谱、自定义菜和目标设置，且不可撤销</div>' +
@@ -7221,23 +10543,79 @@ body.theme-cute .gap-chip.high .gc-vl{color:#f472b6}
     return true;
   }
 
-  /* ---------- 分享码（自定义菜 + 一周菜单） ---------- */
+  /* ---------- 分享码（自定义菜 + 一周菜单，可带待买清单 / 冰箱库存 + 二维码） ---------- */
+  function currentSharePayload() {
+    var opts = {};
+    if (shareOpts.shopping) {
+      var es = entries(), cat = catalog(), ing = C.aggregatedIngredients(es, cat), pantry = repo.pantry();
+      opts.shopping = ing.filter(function (x) { return !C.pantryCovers(pantry, x.name, x.amount, x.unit); });
+    }
+    if (shareOpts.pantry) opts.pantry = repo.pantry();
+    return repo.sharePayload(opts);
+  }
   function openShareCodeGen() {
-    var payload = repo.sharePayload();
+    renderShareCodeGen();
+  }
+  function renderShareCodeGen() {
+    var payload = currentSharePayload();
     var code = C.encodeShareCode(payload);
     var days = Object.keys(payload.weekPlan).length;
-    var html = '<div class="hint">包含自定义菜 ' + payload.dishes.length + ' 道、菜单计划 ' + days + ' 天。复制下面整段分享码发给家人，在管理页「导入分享码」粘贴即可导入。</div>' +
-      '<textarea class="glass-input share-code-text" id="shareCodeOut" rows="7" readonly aria-label="分享码">' + esc(code) + '</textarea>' +
-      '<div class="btn-row"><button class="glass-btn" data-act="share-code-copy">📋 复制分享码</button>' +
+    var html = '<div class="hint">包含自定义菜 ' + payload.dishes.length + ' 道、菜单计划 ' + days + ' 天' +
+      (payload.shopping ? '、待买清单 ' + payload.shopping.length + ' 项' : '') + (payload.pantry ? '、冰箱库存 ' + payload.pantry.length + ' 项' : '') +
+      '。复制下面整段分享码发给家人，在管理页「导入分享码」粘贴即可导入。</div>' +
+      '<div class="filter-row share-opts">' +
+      '<button class="mini-btn' + (shareOpts.shopping ? ' on' : '') + '" data-act="share-opt" data-opt="shopping" aria-pressed="' + (shareOpts.shopping ? 'true' : 'false') + '">🛒 带上待买清单</button>' +
+      '<button class="mini-btn' + (shareOpts.pantry ? ' on' : '') + '" data-act="share-opt" data-opt="pantry" aria-pressed="' + (shareOpts.pantry ? 'true' : 'false') + '">🧊 带上冰箱库存</button></div>' +
+      '<textarea class="glass-input share-code-text" id="shareCodeOut" rows="5" readonly aria-label="分享码">' + esc(code) + '</textarea>';
+    if (code.length <= 1400 && typeof window.qrcode === 'function') {
+      try {
+        var qr = window.qrcode(0, 'L');
+        qr.addData(code);
+        qr.make();
+        html += '<div class="qr-wrap"><div class="qr-img">' + qr.createImgTag(3, 4) + '</div>' +
+          '<div class="hint qr-hint">家人用手机扫码（或长按识别）即可导入；内容较多时请直接复制分享码。</div></div>';
+      } catch (e) {}
+    }
+    html += '<div class="btn-row"><button class="glass-btn" data-act="share-code-copy">📋 复制分享码</button>' +
       '<button class="glass-btn" data-act="close-sheet">关闭</button></div>';
     openSheet('我的分享码', html, null, 'share-code-sheet');
   }
   function openShareCodeImport() {
-    var html = '<div class="hint">把家人发来的分享码粘贴到下面。导入会合并到本机：自定义菜按编号更新或新增，菜单计划只补充本机没有的日期或餐次。</div>' +
-      '<textarea class="glass-input share-code-text" id="shareCodeIn" rows="7" placeholder="粘贴分享码（以 SR1- 开头）" aria-label="粘贴分享码"></textarea>' +
+    var html = '<div class="hint">把家人发来的分享码粘贴到下面，或选择二维码图片识别。导入会合并到本机：自定义菜按编号更新或新增，菜单计划只补充本机没有的日期或餐次，采购清单与冰箱库存只补缺不覆盖。</div>' +
+      '<textarea class="glass-input share-code-text" id="shareCodeIn" rows="5" placeholder="粘贴分享码（以 SR1- 开头）" aria-label="粘贴分享码"></textarea>' +
+      '<div class="filter-row share-opts"><label class="glass-btn recog-photo-btn">📷 选择分享二维码图片<input type="file" id="shareQrFile" accept="image/*" hidden></label>' +
+      '<span class="hint qr-hint" id="shareQrHint">支持长按保存的二维码图片（部分浏览器支持识别）</span></div>' +
       '<div class="btn-row"><button class="glass-btn" data-act="share-code-do-import">解析并导入</button>' +
       '<button class="glass-btn" data-act="close-sheet">取消</button></div>';
     openSheet('导入分享码', html, null, 'share-code-sheet');
+  }
+  function scanQrFile(file) {
+    if (!file) return;
+    var hint = $('#shareQrHint');
+    if (typeof window.BarcodeDetector !== 'function') {
+      if (hint) hint.textContent = '当前浏览器不支持图片扫码，请改用复制粘贴分享码';
+      toast('当前浏览器不支持扫码，请粘贴分享码');
+      return;
+    }
+    if (hint) hint.textContent = '正在识别二维码…';
+    createImageBitmap(file).then(function (bmp) {
+      var det = new window.BarcodeDetector({ formats: ['qr_code'] });
+      return det.detect(bmp);
+    }).then(function (codes) {
+      if (!codes || !codes.length) {
+        if (hint) hint.textContent = '没有从图片里识别到二维码，请靠近拍摄或直接粘贴分享码';
+        toast('没有识别到二维码');
+        return;
+      }
+      var val = (codes[0].rawValue || '').trim();
+      var ta = $('#shareCodeIn');
+      if (ta) ta.value = val;
+      if (hint) hint.textContent = '二维码已识别，点「解析并导入」即可';
+      toast('二维码已识别');
+    }).catch(function () {
+      if (hint) hint.textContent = '二维码识别失败，请直接粘贴分享码';
+      toast('二维码识别失败');
+    });
   }
 
   /* ---------- 冰箱库存（家里有什么）：管理页内联展示 ---------- */
@@ -7258,7 +10636,8 @@ body.theme-cute .gap-chip.high .gc-vl{color:#f472b6}
       '<div class="pantry-opts">' +
       '<button class="mini-btn' + (auto ? ' on' : '') + '" data-act="pantry-deduct-toggle" aria-pressed="' + (auto ? 'true' : 'false') + '">' +
       '记餐自动扣库存：' + (auto ? '开' : '关') + '</button>' +
-      '<span class="hint" style="margin:0">记入菜品时按食材用量自动扣减已填数量的库存，可随时撤销上次扣减</span></div>' +
+      '<button class="mini-btn" data-act="pantry-template-open">📦 常买一键补齐</button></div>' +
+      '<div class="hint" style="margin:-2px 0 8px">记入菜品时按食材用量自动扣减已填数量的库存，可随时撤销上次扣减；「常买一键补齐」可批量补回常备食材并设置保质期。</div>' +
       (last ? '<div class="pantry-undo"><span>上次扣减：' + esc(last.label || '菜品') + '（' + (last.changes || []).length + ' 项）</span>' +
         '<button class="mini-btn" data-act="pantry-undo">撤销扣减</button></div>' : '') +
       '<div class="pantry-list" id="pantryList">';
@@ -7286,13 +10665,14 @@ body.theme-cute .gap-chip.high .gc-vl{color:#f472b6}
     var overN = Object.keys(repo.dishOverrides()).length;
     var pantry = repo.pantry();
     var mode = repo.nutritionMode();
-    var html = '<div class="glass-panel panel set-block manage-panel" id="manageSummary">' +
+    var html = backupBannerHtml() + '<div class="glass-panel panel set-block manage-panel" id="manageSummary">' +
       '<div class="panel-title">🧊 冰箱与菜谱管理</div>' +
       '<div class="hint">冰箱库存、菜谱与食材营养库都集中在这一页管理，不再混在设置里。</div>' +
       '<div class="manage-counts"><span class="manage-count">冰箱库存 ' + pantry.length + ' 项</span>' +
       '<span class="manage-count">菜谱 ' + total + ' 道</span>' +
       '<span class="manage-count">自定义 ' + customs.length + ' 道</span></div></div>';
     html += pantryPanelHtml();
+    html += pricePanelHtml();
     html += '<div class="glass-panel panel set-block manage-panel" id="dishManagePanel">' +
       '<div class="panel-title">🍲 菜谱管理</div>' +
       '<div class="hint">共 <b>' + total + '</b> 道菜谱（自定义 ' + customs.length + ' 道' +
@@ -7350,6 +10730,11 @@ body.theme-cute .gap-chip.high .gc-vl{color:#f472b6}
       '<div class="hint">把自己的自定义菜品和一周菜单生成一串分享码，发给家人粘贴导入即可；不依赖网络。</div>' +
       '<div class="btn-row"><button class="glass-btn" data-act="share-code-gen">生成我的分享码</button>' +
       '<button class="glass-btn" data-act="share-code-import">导入分享码</button></div></div>';
+    html += familyListPanelHtml();
+    html += '<div class="glass-panel panel set-block manage-panel" id="widgetPanel">' +
+      '<div class="panel-title">📱 桌面小组件与快捷方式</div>' +
+      '<div class="hint">把今日营养、待买清单或常吃一键记放到桌面；这里可以预览三种安卓桌面小组件样式。</div>' +
+      '<div class="btn-row"><button class="glass-btn" data-act="widget-preview">预览桌面小组件</button></div></div>';
     var box = $('#manageBody');
     if (box) box.innerHTML = html;
   }
@@ -7899,9 +11284,13 @@ body.theme-cute .gap-chip.high .gc-vl{color:#f472b6}
         (function () {
           var t = $('#exportText'); if (!t) return;
           downloadText('每日食谱备份-' + C.todayStr() + '.json', t.value);
+          repo.recordBackup(); renderAll();
           toast('备份文件已生成，检查浏览器下载');
         })(); break;
-      case 'copy-export': copyText($('#exportText').value, '备份文本已复制'); break;
+      case 'copy-export':
+        copyText($('#exportText').value, '备份文本已复制');
+        repo.recordBackup(); renderAll();
+        break;
       case 'import': openImport(); break;
       case 'do-merge':
         (function () {
@@ -8210,12 +11599,172 @@ body.theme-cute .gap-chip.high .gc-vl{color:#f472b6}
           if (!payload) { toast('分享码无效，请检查是否完整复制（以 SR1- 开头）'); return; }
           var dishes = Array.isArray(payload.dishes) ? payload.dishes.length : 0;
           var days = payload.weekPlan && typeof payload.weekPlan === 'object' ? Object.keys(payload.weekPlan).length : 0;
-          if (!dishes && !days) { toast('分享码里没有自定义菜或菜单计划'); return; }
-          openConfirm('导入分享码', '将导入 ' + dishes + ' 道自定义菜和 ' + days + ' 天菜单计划，合并到本机现有数据（不会删除现有内容）。', function () {
+          var shopN = Array.isArray(payload.shopping) ? payload.shopping.length : 0;
+          var panN = Array.isArray(payload.pantry) ? payload.pantry.length : 0;
+          if (!dishes && !days && !shopN && !panN) { toast('分享码里没有自定义菜、菜单计划或清单'); return; }
+          openConfirm('导入分享码', '将导入 ' + dishes + ' 道自定义菜和 ' + days + ' 天菜单计划' +
+            (shopN ? '、' + shopN + ' 项采购清单' : '') + (panN ? '、' + panN + ' 项冰箱库存' : '') +
+            '，合并到本机现有数据（不会删除现有内容）。', function () {
             var res = repo.importSharePayload(payload);
             renderAll();
-            toast('已导入 ' + res.dishes + ' 道自定义菜、' + res.planDays + ' 天菜单（' + res.planEntries + ' 个餐次条目）');
+            toast('已导入 ' + res.dishes + ' 道自定义菜、' + res.planDays + ' 天菜单（' + res.planEntries + ' 个餐次条目）' +
+              (res.shopping ? '、采购清单 ' + res.shopping + ' 项' : '') + (res.pantry ? '、冰箱库存 ' + res.pantry + ' 项' : ''));
           }, '确认导入', '只合并新增内容，不删除现有数据');
+        })();
+        break;
+      /* ---------- v0.0.0.06 新功能 ---------- */
+      case 'price-add':
+        (function () {
+          var nm = (($('#priceName') || {}).value || '').trim();
+          var pv = parseFloat(($('#priceValue') || {}).value);
+          if (!nm) { toast('请输入食材名称'); return; }
+          if (!isFinite(pv) || pv <= 0) { toast('请输入大于 0 的单价'); return; }
+          repo.setIngredientPrice(nm, pv);
+          renderAll();
+          toast('已保存「' + nm + '」单价 ¥' + pv);
+        })();
+        break;
+      case 'price-remove':
+        repo.setIngredientPrice(el.getAttribute('data-name'), 0);
+        renderAll(); toast('已移除单价'); break;
+      case 'open-recognize': openRecognize(); break;
+      case 'recog-parse': parseRecognize(); break;
+      case 'recog-ocr': runPhotoOcr(); break;
+      case 'recog-meal':
+        recogState.meal = C.mealFrom(el.getAttribute('data-meal')).key;
+        $$('#recogMeals .glass-btn').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-meal') === recogState.meal); });
+        renderRecognizeResult();
+        break;
+      case 'recog-remove':
+        if (recogState.result) {
+          recogState.result.items = recogState.result.items.filter(function (x) { return x.dishId !== id; });
+          renderRecognizeResult();
+        }
+        break;
+      case 'recog-add':
+        (function () {
+          if (!recogState.result || !recogState.result.items.length) { toast('请先识别菜名'); return; }
+          var mealKey = C.mealFrom(recogState.meal).key, added = 0, deducted = 0, catNow = catalog();
+          recogState.result.items.forEach(function (it) {
+            if (!catNow[it.dishId]) return;
+            var res = addDishWithAuto(state.date, it.dishId, it.servings || 1, mealKey);
+            if (res.changes && res.changes.length) deducted += res.changes.length;
+            added++;
+          });
+          if (!added) { toast('没有可记入的菜品'); return; }
+          closeSheet(); renderAll();
+          toast('已记入 ' + added + ' 道菜到 ' + C.formatDate(state.date) + ' · ' + C.mealFrom(mealKey).label + (deducted ? ' · 已扣减冰箱 ' + deducted + ' 项' : ''));
+        })();
+        break;
+      case 'trend-metric':
+        trendState.metric = el.getAttribute('data-metric') || 'protein';
+        renderStats(); break;
+      case 'trend-range':
+        trendState.range = parseInt(el.getAttribute('data-range'), 10) === 30 ? 30 : 7;
+        renderStats(); break;
+      case 'health-toggle':
+        (function () {
+          var on = repo.setHealthEnabled(!repo.healthEnabled());
+          renderAll();
+          toast(on ? '已开启健康数据同步：活动消耗计入建议摄入' : '已关闭健康数据同步');
+        })();
+        break;
+      case 'health-sync': openHealthSheet(); break;
+      case 'health-save':
+        (function () {
+          var dt = ($('#hc-date') || {}).value || state.date;
+          var steps = parseFloat(($('#hc-steps') || {}).value);
+          var active = parseFloat(($('#hc-active') || {}).value);
+          var wt = parseFloat(($('#hc-weight') || {}).value);
+          if ((!isFinite(steps) || steps <= 0) && (!isFinite(active) || active <= 0)) { toast('请至少填写步数或活动消耗'); return; }
+          if (!C.isDateKey(dt)) { toast('日期格式不正确'); return; }
+          if (isFinite(wt) && (wt < 20 || wt > 400)) { toast('体重需在 20–400 kg 之间'); return; }
+          repo.saveHealthDay(dt, { steps: steps, activeKcal: active });
+          var wtMsg = '';
+          if (isFinite(wt)) { repo.addWeight(dt, wt); wtMsg = '，并记录体重 ' + wt + ' kg'; }
+          renderAll(); closeSheet();
+          toast('已同步 ' + C.formatDate(dt) + ' 健康数据（' + (isFinite(steps) && steps > 0 ? Math.round(steps) + ' 步' : '0 步') + ' · ' +
+            (isFinite(active) && active > 0 ? Math.round(active) + ' kcal' : '0 kcal') + '）' + wtMsg);
+        })();
+        break;
+      case 'backup-remind-toggle':
+        (function () {
+          var on = repo.setBackupRemindEnabled(!repo.backupRemindEnabled());
+          renderAll(); toast(on ? '已开启备份提醒（超过 7 天未导出时提示）' : '已关闭备份提醒');
+        })();
+        break;
+      case 'family-copy': copyText(familyShoppingText(), '家人采购清单已复制'); break;
+      case 'family-to-pantry':
+        (function () {
+          var list = repo.familyShopping();
+          if (!list.length) { toast('清单为空'); return; }
+          openConfirm('全部入库到冰箱', '将把家人分享的 ' + list.length + ' 项食材按清单用量加入冰箱库存。', function () {
+            var n = addListToPantry(list);
+            repo.clearFamilyShopping(); renderAll(); toast('已入库 ' + n + ' 项到冰箱库存');
+          }, '确认入库', '入库后可随时在管理页调整数量或移除');
+        })();
+        break;
+      case 'family-clear':
+        openConfirm('清空家人清单', '将移除这份从分享码导入的采购清单。', function () {
+          repo.clearFamilyShopping(); renderAll(); toast('已清空家人清单');
+        }, '确认清空'); break;
+      case 'shop-to-pantry':
+        (function () {
+          var es = entries(), cat = catalog(), ing = C.aggregatedIngredients(es, cat);
+          var checked = repo.shoppingChecked(state.date), pantry = repo.pantry();
+          var picking = ing.filter(function (x) { return checked.indexOf(x.type + '|' + x.name) >= 0 && !C.pantryCovers(pantry, x.name, x.amount, x.unit); });
+          if (!picking.length) { toast('没有可入库的已备食材'); return; }
+          openConfirm('已买入库', '将把已勾选的 ' + picking.length + ' 项食材按清单用量加入冰箱库存' +
+            (picking.length <= 6 ? '：' + picking.map(function (x) { return x.name + ' ' + C.amountText(x); }).join('、') : '') + '。', function () {
+            var n = addListToPantry(picking);
+            var keys = picking.map(function (x) { return x.type + '|' + x.name; });
+            repo.setShoppingChecked(state.date, checked.filter(function (k) { return keys.indexOf(k) < 0; }));
+            renderAll(); toast('已将 ' + n + ' 项食材入库到冰箱库存');
+          }, '确认入库', '入库后可随时在管理页调整数量或移除');
+        })();
+        break;
+      case 'pantry-template-open': openPantryTemplates(); break;
+      case 'tpl-toggle':
+        tplState.sel[el.getAttribute('data-name')] = !tplState.sel[el.getAttribute('data-name')];
+        renderPantryTemplates(); break;
+      case 'tpl-all':
+        C.PANTRY_TEMPLATES.forEach(function (t) { tplState.sel[t.name] = true; });
+        renderPantryTemplates(); break;
+      case 'tpl-none':
+        C.PANTRY_TEMPLATES.forEach(function (t) { tplState.sel[t.name] = false; });
+        renderPantryTemplates(); break;
+      case 'tpl-restock':
+        (function () {
+          var names = C.PANTRY_TEMPLATES.filter(function (t) { return tplState.sel[t.name]; }).map(function (t) { return t.name; });
+          if (!names.length) { toast('请先勾选要补齐的食材'); return; }
+          var res = repo.restockPantry(names);
+          closeSheet(); renderAll();
+          if (res.added.length) toast('已补齐 ' + res.added.length + ' 项到冰箱库存' + (res.skipped.length ? '（' + res.skipped.length + ' 项已有，未覆盖）' : ''));
+          else toast('所选食材库存已足够，无需补齐');
+        })();
+        break;
+      case 'widget-preview': openWidgetPreview(); break;
+      case 'widget-style':
+        repo.setWidgetConfig({ style: el.getAttribute('data-style') });
+        openWidgetPreview(); break;
+      case 'widget-quick-add':
+        (function () {
+          var d = catalog()[id];
+          if (!d) { toast('菜品不存在'); return; }
+          var today = C.todayStr();
+          var res = addDishWithAuto(today, id, 1, 'LUNCH');
+          state.date = today; state.heatYM = '';
+          renderAll();
+          var pv = $('#widgetPreview');
+          if (pv) pv.innerHTML = widgetPreviewHtml();
+          toast('已记入今天午餐：' + d.name + deductSuffix(res.changes));
+        })();
+        break;
+      case 'share-opt':
+        (function () {
+          var opt = el.getAttribute('data-opt');
+          if (opt === 'shopping' || opt === 'pantry') shareOpts[opt] = !shareOpts[opt];
+          renderShareCodeGen();
         })();
         break;
       case 'close-sheet': closeSheet(); break;
@@ -8240,6 +11789,21 @@ body.theme-cute .gap-chip.high .gc-vl{color:#f472b6}
   });
   document.addEventListener('change', function (e) {
     if (!e.target || !e.target.id) return;
+    if (e.target.id === 'recogPhoto') {
+      var rp = e.target.files && e.target.files[0];
+      if (!rp) return;
+      var rReader = new FileReader();
+      rReader.onload = function () {
+        window.__recogPhotoData = rReader.result;
+        var img = $('#recogPhotoPrev');
+        if (img) { img.src = rReader.result; img.hidden = false; }
+        var ob = $('#recogOcrBtn'); if (ob) ob.disabled = false;
+        var oh = $('#recogPhotoHint'); if (oh) oh.textContent = '照片已选择，点「识别照片文字」（首次需联网）';
+      };
+      rReader.readAsDataURL(rp);
+      return;
+    }
+    if (e.target.id === 'shareQrFile') { scanQrFile(e.target.files && e.target.files[0]); return; }
     if (e.target.id === 'ingImportFile') {
       var file = e.target.files && e.target.files[0];
       if (!file) return;
@@ -8273,7 +11837,7 @@ body.theme-cute .gap-chip.high .gc-vl{color:#f472b6}
   SHARE.load();
   renderAll();
   SHARE.autoJoin();
-  window.__recipeApp = { state: state, repo: repo, recoState: recoState, copyState: copyState, whatEatState: whatEatState, renderAll: renderAll, renderManage: renderManage, renderSettings: renderSettings, renderWhatEat: renderWhatEat, renderWeekShop: renderWeekShop, closeSheet: closeSheet, SHARE: SHARE, getTheme: getTheme, applyTheme: applyTheme };
+  window.__recipeApp = { state: state, repo: repo, recoState: recoState, copyState: copyState, whatEatState: whatEatState, recogState: recogState, trendState: trendState, shareOpts: shareOpts, tplState: tplState, renderAll: renderAll, renderManage: renderManage, renderSettings: renderSettings, renderWhatEat: renderWhatEat, renderWeekShop: renderWeekShop, closeSheet: closeSheet, SHARE: SHARE, getTheme: getTheme, applyTheme: applyTheme };
 })();
 </script>
 </body>

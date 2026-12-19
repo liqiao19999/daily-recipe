@@ -12,7 +12,7 @@
   'use strict';
 
   /* ==================== 常量 / 枚举 ==================== */
-  var APP_VERSION = 'v0.0.0.05';
+  var APP_VERSION = 'v0.0.0.06';
   var DEFAULT_CALORIE_TARGET = 2000;
   var KEY_CUSTOM_DISHES = '_custom_dishes';
   var KEY_CALORIE_TARGET = '_calorie_target';
@@ -29,6 +29,14 @@
   var KEY_DIET_FILTERS = '_diet_filters';
   var KEY_AUTO_DEDUCT = '_auto_deduct_pantry';
   var KEY_PANTRY_UNDO = '_pantry_undo';
+  var KEY_ING_PRICES = '_ing_prices';
+  var KEY_HEALTH_LOG = '_health_log';
+  var KEY_HEALTH_ENABLED = '_health_enabled';
+  var KEY_BACKUP_META = '_backup_meta';
+  var KEY_BACKUP_REMIND = '_backup_remind';
+  var KEY_FAMILY_SHOPPING = '_family_shopping';
+  var KEY_WIDGET_CONFIG = '_widget_config';
+  var BACKUP_REMIND_DAYS = 7;
   var DIFFICULTIES = [
     { key: 'EASY', label: '简单' },
     { key: 'MEDIUM', label: '中等' },
@@ -2229,6 +2237,237 @@
     } catch (e) { return null; }
   }
 
+  /* ==================== 食材单价与成本估算 ==================== */
+  function priceUnitLabel(unit) {
+    if (unit === 'g') return '元/500g';
+    if (unit === 'ml') return '元/500ml';
+    return '元/' + (unit || '份');
+  }
+  function priceBasis(unit) { return (unit === 'g' || unit === 'ml') ? 500 : 1; }
+  function normalizePriceList(list) {
+    var out = [], seen = {};
+    (Array.isArray(list) ? list : []).forEach(function (x) {
+      if (!x) return;
+      var name = normPantryName(typeof x === 'string' ? x : x.name);
+      var price = parseFloat(x.price);
+      if (!name || !isFinite(price) || price <= 0) return;
+      price = Math.round(price * 100) / 100;
+      var key = normIngredientName(name);
+      var item = { name: name, price: price };
+      if (seen[key] != null) out[seen[key]] = item;
+      else { seen[key] = out.length; out.push(item); }
+    });
+    return out;
+  }
+  function findIngredientPrice(priceList, name) {
+    var key = normIngredientName(name);
+    var list = Array.isArray(priceList) ? priceList : [];
+    for (var i = 0; i < list.length; i++) if (normIngredientName(list[i].name) === key) return list[i];
+    return null;
+  }
+  /* 单价按「元/500g」「元/500ml」或「元/个」计价，amount 用食材自身单位 */
+  function ingredientCost(priceList, name, amount, unit) {
+    var p = findIngredientPrice(priceList, name);
+    if (!p) return 0;
+    var amt = parseFloat(amount);
+    if (!isFinite(amt) || amt <= 0) return 0;
+    return p.price / priceBasis(unit) * amt;
+  }
+  function dishCost(dish, priceList, servings) {
+    if (!dish || !dish.ingredients) return 0;
+    var sv = typeof servings === 'number' && servings > 0 ? servings : 1;
+    var sum = 0;
+    dish.ingredients.forEach(function (i) { sum += ingredientCost(priceList, i.name, i.amount, i.unit); });
+    return sum * sv;
+  }
+  function entriesCost(entries, catalog, priceList) {
+    var sum = 0;
+    (Array.isArray(entries) ? entries : []).forEach(function (e) {
+      var d = catalog && catalog[e.dishId];
+      if (d) sum += dishCost(d, priceList, e.servings);
+    });
+    return sum;
+  }
+  function ingredientsCost(items, priceList) {
+    var sum = 0;
+    (Array.isArray(items) ? items : []).forEach(function (i) { sum += ingredientCost(priceList, i.name, i.amount, i.unit); });
+    return sum;
+  }
+  function pricedIngredientCount(items, priceList) {
+    var n = 0;
+    (Array.isArray(items) ? items : []).forEach(function (i) { if (findIngredientPrice(priceList, i.name)) n++; });
+    return n;
+  }
+
+  /* ==================== 文字识餐：从菜名 / 小票文本匹配菜谱 ==================== */
+  var RECOG_FILLERS = {
+    '合计': 1, '总计': 1, '小计': 1, '优惠': 1, '配送': 1, '配送费': 1, '包装': 1, '包装费': 1,
+    '备注': 1, '订单': 1, '实付': 1, '应付': 1, '已付': 1, '元': 1, '份': 1, '数量': 1,
+    '商品': 1, '名称': 1, '堂食': 1, '外卖': 1, '打包': 1, '谢谢': 1, '谢谢惠顾': 1, '欢迎光临': 1
+  };
+  function normTextName(s) {
+    return String(s == null ? '' : s).replace(/[\s·•.,，、:：;；!！?？'"“”‘’()（）\[\]【】\-_/\\+]/g, '').toLowerCase();
+  }
+  function parseServingAfter(str) {
+    var m = String(str || '').match(/^\s*(?:[×xX*]\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*(?:份|碗|盘|个|杯|块|只))/);
+    if (!m) return { servings: 1, len: 0 };
+    var v = parseFloat(m[1] || m[2]);
+    if (!isFinite(v) || v <= 0 || v > 20) return { servings: 1, len: 0 };
+    return { servings: v, len: m[0].length };
+  }
+  /* 从一段文本（菜名列表、外卖订单、小票文本）识别出菜谱库里的菜与份数 */
+  function matchDishesFromText(text, catalog, opts) {
+    var src = String(text == null ? '' : text);
+    var dishes = Object.keys(catalog || {}).map(function (k) { return catalog[k]; }).filter(Boolean);
+    var byLen = dishes.slice().sort(function (a, b) { return b.name.length - a.name.length || a.name.localeCompare(b.name, 'zh-CN'); });
+    var spans = [], rawItems = [];
+    byLen.forEach(function (d) {
+      var nm = d.name;
+      if (!nm) return;
+      var from = 0, idx;
+      while ((idx = src.indexOf(nm, from)) >= 0) {
+        var end = idx + nm.length;
+        var overlap = false;
+        for (var i = 0; i < spans.length; i++) {
+          if (idx < spans[i].end && end > spans[i].start) { overlap = true; break; }
+        }
+        if (!overlap) {
+          spans.push({ start: idx, end: end });
+          var after = src.slice(end, end + 12);
+          var ps = parseServingAfter(after);
+          rawItems.push({ dishId: d.id, name: d.name, servings: ps.servings, index: idx });
+        }
+        from = idx + nm.length;
+      }
+    });
+    rawItems.sort(function (a, b) { return a.index - b.index; });
+    var items = [], seen = {};
+    rawItems.forEach(function (it) {
+      if (seen[it.dishId] == null) {
+        seen[it.dishId] = items.length;
+        items.push({ dishId: it.dishId, name: it.name, servings: it.servings, index: it.index });
+      } else {
+        items[seen[it.dishId]].servings += it.servings;
+      }
+    });
+    var unmatched = [];
+    var parts = src.split(/[\n\r,，、;；。|/\\+\t]+/).map(function (x) { return x.trim(); }).filter(Boolean);
+    parts.forEach(function (p) {
+      var cleaned = p
+        .replace(/[¥￥]\s*\d+(?:\.\d+)?/g, ' ')
+        .replace(/\d+(?:\.\d+)?\s*(?:元|块|份|碗|盘|个|只|杯|盒|瓶|听|串|根|g|克|ml|毫升|kg|千克|斤|两)?/g, ' ')
+        .replace(/[×xX*]\s*\d+(?:\.\d+)?/g, ' ')
+        .replace(/[（(].*?[)）]/g, ' ')
+        .replace(/^[\s\d.、:：\-+*#]+/, '')
+        .replace(/[\s\d.、:：\-+*#]+$/, '')
+        .trim();
+      if (!cleaned || RECOG_FILLERS[cleaned]) return;
+      var compact = p.replace(/\s/g, ''), s = normTextName(p);
+      for (var j = 0; j < items.length; j++) {
+        var nm = normTextName(items[j].name);
+        if ((nm && compact.indexOf(items[j].name) >= 0) || (s && nm && s.indexOf(nm) >= 0)) return;
+      }
+      if (unmatched.indexOf(cleaned) < 0) unmatched.push(cleaned);
+    });
+    return { items: items, unmatched: unmatched.slice(0, 8) };
+  }
+
+  /* ==================== 营养趋势（近 N 天） ==================== */
+  function nutritionTrend(dayEntries, catalog, endDate, days) {
+    days = Math.max(1, Math.min(90, parseInt(days, 10) || 7));
+    var map = {};
+    (Array.isArray(dayEntries) ? dayEntries : []).forEach(function (de) {
+      if (de && isDateKey(de.date)) map[de.date] = Array.isArray(de.entries) ? de.entries : [];
+    });
+    var out = [];
+    for (var i = days - 1; i >= 0; i--) {
+      var date = shiftDate(endDate, -i);
+      var es = map[date] || [];
+      var n = totalNutrition(es, catalog || {});
+      out.push({
+        date: date, recorded: es.length > 0,
+        calories: n.calories, protein: n.protein, fat: n.fat, carbs: n.carbs, fiber: n.fiber, sodium: n.sodium
+      });
+    }
+    return out;
+  }
+
+  /* ==================== 常买食材模板（一键补齐冰箱） ==================== */
+  var PANTRY_TEMPLATES = [
+    { name: '鸡蛋', amount: 10, unit: '个', expireDays: 30 },
+    { name: '牛奶', amount: 2, unit: '盒', expireDays: 7 },
+    { name: '鸡胸肉', amount: 500, unit: 'g', expireDays: 3 },
+    { name: '五花肉', amount: 500, unit: 'g', expireDays: 3 },
+    { name: '西红柿', amount: 4, unit: '个', expireDays: 7 },
+    { name: '土豆', amount: 4, unit: '个', expireDays: 14 },
+    { name: '西兰花', amount: 2, unit: '颗', expireDays: 5 },
+    { name: '胡萝卜', amount: 3, unit: '根', expireDays: 14 },
+    { name: '豆腐', amount: 2, unit: '盒', expireDays: 3 },
+    { name: '大米', amount: 2000, unit: 'g', expireDays: 180 },
+    { name: '面条', amount: 500, unit: 'g', expireDays: 90 },
+    { name: '生抽', amount: 1, unit: '瓶', expireDays: 365 }
+  ];
+  function restockPantryTemplates(pantryList, today, names) {
+    var pantry = normalizePantryList(pantryList);
+    var want = Array.isArray(names) && names.length ? names.map(normIngredientName) : null;
+    var added = [], skipped = [];
+    PANTRY_TEMPLATES.forEach(function (t) {
+      if (want && want.indexOf(normIngredientName(t.name)) < 0) return;
+      var key = normIngredientName(t.name), idx = -1;
+      for (var i = 0; i < pantry.length; i++) if (normIngredientName(pantry[i].name) === key) { idx = i; break; }
+      if (idx >= 0 && pantry[idx].amount > 0) { skipped.push(t.name); return; }
+      var expire = isDateKey(today) && t.expireDays > 0 ? shiftDate(today, t.expireDays) : '';
+      var item = { name: t.name, amount: t.amount, unit: t.unit };
+      if (expire) item.expire = expire;
+      if (idx >= 0) pantry[idx] = item; else pantry.push(item);
+      added.push(t.name);
+    });
+    return { pantry: pantry, added: added, skipped: skipped };
+  }
+  function findPantryTemplate(name) {
+    var key = normIngredientName(name);
+    for (var i = 0; i < PANTRY_TEMPLATES.length; i++) if (normIngredientName(PANTRY_TEMPLATES[i].name) === key) return PANTRY_TEMPLATES[i];
+    return null;
+  }
+
+  /* ==================== 备份间隔 / 家人采购清单 / 健康数据 ==================== */
+  function backupDaysSince(meta, today) {
+    if (!meta || !meta.lastExportAt) return -1;
+    var d = new Date(meta.lastExportAt);
+    if (isNaN(d.getTime())) return -1;
+    var t = typeof today === 'string' && isDateKey(today) ? parseDate(today) : new Date();
+    var a = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+    var b = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    return Math.max(0, Math.round((a - b) / 86400000));
+  }
+  function normalizeShoppingItems(list) {
+    var out = [], seen = {};
+    (Array.isArray(list) ? list : []).forEach(function (x) {
+      if (!x) return;
+      var name = normPantryName(typeof x === 'string' ? x : x.name);
+      if (!name) return;
+      var amount = parseFloat(x.amount);
+      if (!isFinite(amount) || amount < 0) amount = 0;
+      var unit = (x.unit && String(x.unit).trim()) || 'g';
+      var type = x.type === 'SEASONING' ? 'SEASONING' : 'MAIN';
+      var key = normIngredientName(name) + '|' + unit + '|' + type;
+      if (seen[key] == null) { seen[key] = out.length; out.push({ name: name, amount: amount, unit: unit, type: type }); }
+      else out[seen[key]].amount += amount;
+    });
+    return out;
+  }
+  function normalizeHealthLog(raw) {
+    var out = {};
+    if (!raw || typeof raw !== 'object') return out;
+    Object.keys(raw).forEach(function (d) {
+      if (!isDateKey(d) || !raw[d] || typeof raw[d] !== 'object') return;
+      var steps = Math.max(0, Math.round(parseFloat(raw[d].steps) || 0));
+      var active = Math.max(0, Math.round(parseFloat(raw[d].activeKcal) || 0));
+      if (steps > 0 || active > 0) out[d] = { steps: steps, activeKcal: active };
+    });
+    return out;
+  }
+
   function normalizeEntries(arr) {
     var entries = [];
     (Array.isArray(arr) ? arr : []).forEach(function (o) {
@@ -2596,13 +2835,17 @@
       }
       return total;
     },
-    /* ---------- 分享码：导出自定义菜 + 一周菜单 ---------- */
-    sharePayload: function () {
-      return {
+    /* ---------- 分享码：导出自定义菜 + 一周菜单（可选待买清单 / 冰箱库存） ---------- */
+    sharePayload: function (opts) {
+      opts = opts || {};
+      var payload = {
         app: 'daily-recipe', v: 1,
         dishes: this.customDishes().map(dishToJson),
         weekPlan: this.weekPlanAll()
       };
+      if (Array.isArray(opts.shopping) && opts.shopping.length) payload.shopping = normalizeShoppingItems(opts.shopping);
+      if (Array.isArray(opts.pantry) && opts.pantry.length) payload.pantry = normalizePantryList(opts.pantry);
+      return payload;
     },
     importSharePayload: function (payload) {
       if (!payload || typeof payload !== 'object') return { dishes: 0, planDays: 0, planEntries: 0 };
@@ -2639,7 +2882,34 @@
           if (changed) { self.savePlanDay(date, cur); addedPlanDays++; }
         });
       }
-      return { dishes: addedDishes, planDays: addedPlanDays, planEntries: addedPlanEntries };
+      var addedShopping = 0, mergedPantry = 0;
+      if (Array.isArray(payload.shopping)) {
+        var curFam = self.familyShopping();
+        normalizeShoppingItems(payload.shopping).forEach(function (item) {
+          if (pantryCovers(self.pantry(), item.name, item.amount, item.unit)) return;
+          var found = false;
+          for (var fi = 0; fi < curFam.length; fi++) {
+            if (normIngredientName(curFam[fi].name) === normIngredientName(item.name) && curFam[fi].unit === item.unit) {
+              found = true;
+              if (item.amount > curFam[fi].amount) { curFam[fi].amount = item.amount; addedShopping++; }
+              break;
+            }
+          }
+          if (!found) { curFam.push(item); addedShopping++; }
+        });
+        self.setFamilyShopping(curFam);
+      }
+      if (Array.isArray(payload.pantry)) {
+        var curPm = self.pantry();
+        normalizePantryList(payload.pantry).forEach(function (pp) {
+          var pk = normIngredientName(pp.name), idxP = -1;
+          for (var pi = 0; pi < curPm.length; pi++) if (normIngredientName(curPm[pi].name) === pk) { idxP = pi; break; }
+          if (idxP < 0) { curPm.push(pp); mergedPantry++; }
+          else if (pp.unit === curPm[idxP].unit && pp.amount > curPm[idxP].amount) { curPm[idxP].amount = pp.amount; mergedPantry++; }
+        });
+        self.setPantry(curPm);
+      }
+      return { dishes: addedDishes, planDays: addedPlanDays, planEntries: addedPlanEntries, shopping: addedShopping, pantry: mergedPantry };
     },
     /* ---------- 每日营养目标（蛋白/脂肪/碳水/纤维/钠） ---------- */
     nutrientTargets: function () {
@@ -2801,6 +3071,94 @@
       return isFinite(v) && v > 0 ? v : DEFAULT_CALORIE_TARGET;
     },
     setCalorieTarget: function (value) { this.storage.setItem(KEY_CALORIE_TARGET, String(value)); },
+    /* ---------- 食材单价与成本 ---------- */
+    ingredientPrices: function () {
+      return normalizePriceList(safeParseArray(this.storage.getItem(KEY_ING_PRICES)));
+    },
+    setIngredientPrices: function (list) {
+      var norm = normalizePriceList(list);
+      if (norm.length) this.storage.setItem(KEY_ING_PRICES, JSON.stringify(norm));
+      else this.storage.removeItem(KEY_ING_PRICES);
+      return norm;
+    },
+    setIngredientPrice: function (name, price) {
+      var nm = normPantryName(name);
+      var p = parseFloat(price);
+      var list = this.ingredientPrices().filter(function (x) { return normIngredientName(x.name) !== normIngredientName(nm); });
+      if (nm && isFinite(p) && p > 0) list.push({ name: nm, price: p });
+      return this.setIngredientPrices(list);
+    },
+    clearIngredientPrices: function () { this.storage.removeItem(KEY_ING_PRICES); },
+    /* ---------- 健康数据（Health Connect 同步记录） ---------- */
+    healthEnabled: function () { return this.storage.getItem(KEY_HEALTH_ENABLED) === '1'; },
+    setHealthEnabled: function (on) {
+      if (on) this.storage.setItem(KEY_HEALTH_ENABLED, '1'); else this.storage.removeItem(KEY_HEALTH_ENABLED);
+      return !!on;
+    },
+    healthLog: function () { return normalizeHealthLog(safeParseObject(this.storage.getItem(KEY_HEALTH_LOG))); },
+    healthDay: function (date) { return this.healthLog()[date] || null; },
+    saveHealthDay: function (date, data) {
+      if (!isDateKey(date)) return null;
+      var steps = parseFloat(data && data.steps), active = parseFloat(data && data.activeKcal);
+      steps = isFinite(steps) && steps > 0 ? Math.round(steps) : 0;
+      active = isFinite(active) && active > 0 ? Math.round(active) : 0;
+      var map = this.healthLog();
+      if (steps <= 0 && active <= 0) delete map[date];
+      else map[date] = { steps: steps, activeKcal: active };
+      if (Object.keys(map).length) this.storage.setItem(KEY_HEALTH_LOG, JSON.stringify(map));
+      else this.storage.removeItem(KEY_HEALTH_LOG);
+      return map[date] || null;
+    },
+    /* 开启健康同步后，当天的活动消耗可计入建议摄入（基础目标 + 活动消耗） */
+    effectiveCalorieTarget: function (date) {
+      var base = this.calorieTarget();
+      if (!this.healthEnabled()) return base;
+      var h = this.healthDay(date);
+      return h && h.activeKcal > 0 ? base + h.activeKcal : base;
+    },
+    /* ---------- 备份元数据 / 备份提醒 ---------- */
+    backupMeta: function () {
+      var raw = safeParseObject(this.storage.getItem(KEY_BACKUP_META));
+      return { lastExportAt: typeof raw.lastExportAt === 'string' ? raw.lastExportAt : '' };
+    },
+    recordBackup: function () {
+      var meta = this.backupMeta();
+      meta.lastExportAt = new Date().toISOString();
+      this.storage.setItem(KEY_BACKUP_META, JSON.stringify(meta));
+      return meta;
+    },
+    backupRemindEnabled: function () { return this.storage.getItem(KEY_BACKUP_REMIND) !== '0'; },
+    setBackupRemindEnabled: function (on) {
+      if (on) this.storage.removeItem(KEY_BACKUP_REMIND); else this.storage.setItem(KEY_BACKUP_REMIND, '0');
+      return !!on;
+    },
+    backupDaysSince: function (today) { return backupDaysSince(this.backupMeta(), today || todayStr()); },
+    /* ---------- 家人分享的采购清单（分享码导入） ---------- */
+    familyShopping: function () { return normalizeShoppingItems(safeParseArray(this.storage.getItem(KEY_FAMILY_SHOPPING))); },
+    setFamilyShopping: function (list) {
+      var norm = normalizeShoppingItems(list);
+      if (norm.length) this.storage.setItem(KEY_FAMILY_SHOPPING, JSON.stringify(norm));
+      else this.storage.removeItem(KEY_FAMILY_SHOPPING);
+      return norm;
+    },
+    clearFamilyShopping: function () { this.storage.removeItem(KEY_FAMILY_SHOPPING); },
+    /* ---------- 桌面小组件配置 ---------- */
+    widgetConfig: function () {
+      var raw = safeParseObject(this.storage.getItem(KEY_WIDGET_CONFIG));
+      return { style: ['nutrition', 'shopping', 'quick'].indexOf(raw.style) >= 0 ? raw.style : 'nutrition' };
+    },
+    setWidgetConfig: function (patch) {
+      var cur = this.widgetConfig();
+      if (patch && ['nutrition', 'shopping', 'quick'].indexOf(patch.style) >= 0) cur.style = patch.style;
+      this.storage.setItem(KEY_WIDGET_CONFIG, JSON.stringify(cur));
+      return cur;
+    },
+    /* ---------- 常买食材模板：一键补齐冰箱 ---------- */
+    restockPantry: function (names, today) {
+      var res = restockPantryTemplates(this.pantry(), today || todayStr(), names);
+      var saved = this.setPantry(res.pantry);
+      return { added: res.added, skipped: res.skipped, pantry: saved };
+    },
     exportData: function () {
       var root = {
         _version: BACKUP_VERSION,
@@ -2823,6 +3181,13 @@
       root[KEY_WEIGHT_GOAL] = this.weightGoal();
       root[KEY_DIET_FILTERS] = this.dietFilters();
       root[KEY_AUTO_DEDUCT] = this.autoDeductPantry() ? '1' : '0';
+      root[KEY_ING_PRICES] = this.ingredientPrices();
+      root[KEY_HEALTH_LOG] = this.healthLog();
+      root[KEY_HEALTH_ENABLED] = this.healthEnabled() ? '1' : '0';
+      root[KEY_BACKUP_META] = this.backupMeta();
+      root[KEY_BACKUP_REMIND] = this.backupRemindEnabled() ? '1' : '0';
+      root[KEY_FAMILY_SHOPPING] = this.familyShopping();
+      root[KEY_WIDGET_CONFIG] = this.widgetConfig();
       var plans = {};
       var self = this;
       this.recordedDates().forEach(function (date) {
@@ -2911,6 +3276,29 @@
         }
         if (root[KEY_AUTO_DEDUCT] === '0' || root[KEY_AUTO_DEDUCT] === '1') {
           this.setAutoDeductPantry(root[KEY_AUTO_DEDUCT] === '1');
+        }
+        if (Array.isArray(root[KEY_ING_PRICES])) {
+          this.setIngredientPrices(root[KEY_ING_PRICES]);
+        }
+        if (root[KEY_HEALTH_LOG] && typeof root[KEY_HEALTH_LOG] === 'object' && !Array.isArray(root[KEY_HEALTH_LOG])) {
+          var hlIn = normalizeHealthLog(root[KEY_HEALTH_LOG]);
+          if (Object.keys(hlIn).length) this.storage.setItem(KEY_HEALTH_LOG, JSON.stringify(hlIn));
+          else this.storage.removeItem(KEY_HEALTH_LOG);
+        }
+        if (root[KEY_HEALTH_ENABLED] === '1' || root[KEY_HEALTH_ENABLED] === '0') {
+          this.setHealthEnabled(root[KEY_HEALTH_ENABLED] === '1');
+        }
+        if (Array.isArray(root[KEY_FAMILY_SHOPPING])) {
+          this.setFamilyShopping(root[KEY_FAMILY_SHOPPING]);
+        }
+        if (root[KEY_WIDGET_CONFIG] && typeof root[KEY_WIDGET_CONFIG] === 'object') {
+          this.setWidgetConfig({ style: root[KEY_WIDGET_CONFIG].style });
+        }
+        if (root[KEY_BACKUP_META] && typeof root[KEY_BACKUP_META] === 'object' && typeof root[KEY_BACKUP_META].lastExportAt === 'string') {
+          this.storage.setItem(KEY_BACKUP_META, JSON.stringify({ lastExportAt: root[KEY_BACKUP_META].lastExportAt }));
+        }
+        if (root[KEY_BACKUP_REMIND] === '0' || root[KEY_BACKUP_REMIND] === '1') {
+          this.setBackupRemindEnabled(root[KEY_BACKUP_REMIND] === '1');
         }
         if (root._nutrition_mode === 'ingredient' || root._nutrition_mode === 'dish') {
           this.setNutritionMode(root._nutrition_mode);
@@ -3065,6 +3453,49 @@
           var target = root[KEY_CALORIE_TARGET] != null ? parseFloat(root[KEY_CALORIE_TARGET]) : NaN;
           if (isFinite(target) && target > 0) this.setCalorieTarget(target);
         }
+        if (Array.isArray(root[KEY_ING_PRICES])) {
+          var curPrices = this.ingredientPrices();
+          normalizePriceList(root[KEY_ING_PRICES]).forEach(function (p) {
+            if (!findIngredientPrice(curPrices, p.name)) { curPrices.push(p); changes++; }
+          });
+          this.setIngredientPrices(curPrices);
+        }
+        if (root[KEY_HEALTH_LOG] && typeof root[KEY_HEALTH_LOG] === 'object' && !Array.isArray(root[KEY_HEALTH_LOG])) {
+          var curHealth = this.healthLog(), healthChanged = false;
+          var inHealth = normalizeHealthLog(root[KEY_HEALTH_LOG]);
+          Object.keys(inHealth).forEach(function (hd) {
+            if (!curHealth[hd]) { curHealth[hd] = inHealth[hd]; healthChanged = true; changes++; }
+          });
+          if (healthChanged) this.storage.setItem(KEY_HEALTH_LOG, JSON.stringify(curHealth));
+        }
+        if (this.storage.getItem(KEY_HEALTH_ENABLED) == null && root[KEY_HEALTH_ENABLED] === '1') {
+          this.setHealthEnabled(true); changes++;
+        }
+        if (Array.isArray(root[KEY_FAMILY_SHOPPING])) {
+          var curFamM = this.familyShopping();
+          normalizeShoppingItems(root[KEY_FAMILY_SHOPPING]).forEach(function (it) {
+            var foundF = false;
+            for (var fiM = 0; fiM < curFamM.length; fiM++) {
+              if (normIngredientName(curFamM[fiM].name) === normIngredientName(it.name) && curFamM[fiM].unit === it.unit) {
+                foundF = true;
+                if (it.amount > curFamM[fiM].amount) { curFamM[fiM].amount = it.amount; changes++; }
+                break;
+              }
+            }
+            if (!foundF) { curFamM.push(it); changes++; }
+          });
+          this.setFamilyShopping(curFamM);
+        }
+        if (this.storage.getItem(KEY_WIDGET_CONFIG) == null && root[KEY_WIDGET_CONFIG] && typeof root[KEY_WIDGET_CONFIG] === 'object') {
+          if (['nutrition', 'shopping', 'quick'].indexOf(root[KEY_WIDGET_CONFIG].style) >= 0) this.setWidgetConfig(root[KEY_WIDGET_CONFIG]);
+        }
+        if (this.storage.getItem(KEY_BACKUP_META) == null && root[KEY_BACKUP_META] && typeof root[KEY_BACKUP_META] === 'object' &&
+            typeof root[KEY_BACKUP_META].lastExportAt === 'string') {
+          this.storage.setItem(KEY_BACKUP_META, JSON.stringify({ lastExportAt: root[KEY_BACKUP_META].lastExportAt }));
+        }
+        if (this.storage.getItem(KEY_BACKUP_REMIND) == null && root[KEY_BACKUP_REMIND] === '0') {
+          this.setBackupRemindEnabled(false);
+        }
         if (this.storage.getItem(KEY_NUTRITION_MODE) == null &&
             (root._nutrition_mode === 'ingredient' || root._nutrition_mode === 'dish')) {
           this.setNutritionMode(root._nutrition_mode);
@@ -3092,6 +3523,13 @@
       this.storage.removeItem(KEY_WEIGHT_GOAL);
       this.storage.removeItem(KEY_DIET_FILTERS);
       this.storage.removeItem(KEY_AUTO_DEDUCT);
+      this.storage.removeItem(KEY_ING_PRICES);
+      this.storage.removeItem(KEY_HEALTH_LOG);
+      this.storage.removeItem(KEY_HEALTH_ENABLED);
+      this.storage.removeItem(KEY_BACKUP_META);
+      this.storage.removeItem(KEY_BACKUP_REMIND);
+      this.storage.removeItem(KEY_FAMILY_SHOPPING);
+      this.storage.removeItem(KEY_WIDGET_CONFIG);
     }
   };
 
@@ -3295,6 +3733,16 @@
     shoppingSectionRank: shoppingSectionRank, groupBySupermarket: groupBySupermarket,
     nutritionGaps: nutritionGaps, periodReport: periodReport,
     encodeShareCode: encodeShareCode, decodeShareCode: decodeShareCode,
+    KEY_ING_PRICES: KEY_ING_PRICES, KEY_HEALTH_LOG: KEY_HEALTH_LOG, KEY_HEALTH_ENABLED: KEY_HEALTH_ENABLED,
+    KEY_BACKUP_META: KEY_BACKUP_META, KEY_BACKUP_REMIND: KEY_BACKUP_REMIND, KEY_FAMILY_SHOPPING: KEY_FAMILY_SHOPPING,
+    KEY_WIDGET_CONFIG: KEY_WIDGET_CONFIG, BACKUP_REMIND_DAYS: BACKUP_REMIND_DAYS,
+    priceUnitLabel: priceUnitLabel, priceBasis: priceBasis, normalizePriceList: normalizePriceList,
+    findIngredientPrice: findIngredientPrice, ingredientCost: ingredientCost, dishCost: dishCost,
+    entriesCost: entriesCost, ingredientsCost: ingredientsCost, pricedIngredientCount: pricedIngredientCount,
+    matchDishesFromText: matchDishesFromText, parseServingAfter: parseServingAfter,
+    nutritionTrend: nutritionTrend,
+    PANTRY_TEMPLATES: PANTRY_TEMPLATES, restockPantryTemplates: restockPantryTemplates, findPantryTemplate: findPantryTemplate,
+    backupDaysSince: backupDaysSince, normalizeShoppingItems: normalizeShoppingItems, normalizeHealthLog: normalizeHealthLog,
     normalizeEntries: normalizeEntries,
     createMemoryStorage: createMemoryStorage, createBrowserStorage: createBrowserStorage,
     Repository: Repository, dishToJson: dishToJson, dishFromJson: dishFromJson,

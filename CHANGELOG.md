@@ -127,11 +127,37 @@
 - 回归：`test-recipe-core` 642/642、`test-ui-browser` 118/118、`verify-v002` 149/149、`verify-v003` 30/30、`verify-v003b` 89/89、`verify-v004` 131/131、`verify-v005` 56/56、`verify-v005b` 444/444、`verify-themes` 77/77、`verify-glass` 26/26、`verify-doodle` 31/31、`verify-share-panel` 18/18、`verify-add-date` 46/46、`verify-date-sheet-size` 32/32。
 - 改动文件：`recipe-core.js`、`preview.template.html`、新增 `verify-v005c.js`、构建产物（`preview-v0.0.0.05.html`、`index.html`、`web/index.html`）、`README.md`、`CHANGELOG.md`、`versions/v0.0.0.05/` 快照与 zip。
 
+## v0.0.0.06 · 2026-12-19（已保存 ✅）
+
+继续落地「一档 5 项 + 二档 3 项低成本项」：食材单价与成本、文字 / 小票识餐、健康数据同步、桌面小组件预览、家庭共享与备份提醒、常买食材一键补齐、采购到家入库、营养趋势图。版本号按规则递增到 **v0.0.0.06**。
+
+**新增功能**
+- **食材单价与成本统计**：管理页新增 `#pricePanel`（食材名 + 单价，g/ml 按「元/500g（ml）」计、其余按「元/个（份）」计，可移除）；统计页新增 `#costPanel`（今日食材成本、单价覆盖进度、最贵菜品 Top3）；食谱卡片显示「约 ¥x」、采购清单显示「待买估算」。
+- **文字 / 小票识餐**：食谱页操作条「🍽️ 识餐」→ 粘贴菜名 / 外卖订单 / 小票文本，本地匹配菜谱库（支持长名优先、被包住的菜名、`x2` / `2份` 份数、过滤金额与合计等噪声），可移除匹配项、切换餐次后一键记入（走自动扣库存）；另提供拍照 / 选小票照片预览与联网 Tesseract OCR 识别（识别后回填文本框，失败给出降级提示）。
+- **健康数据同步**：统计页新增 `#healthPanel` + `health-sheet`：可开关健康同步、同步步数 / 活动消耗 / 体重（网页版手动模拟，安卓端对接 Health Connect）；开启后当天活动消耗计入建议摄入热量（`effectiveCalorieTarget`，统计页目标联动），体重同步写入体重记录与趋势图。
+- **桌面小组件预览**：管理页新增 `#widgetPanel` → `widget-sheet`：三种样式「今日营养 / 待买清单 / 常吃一键记」切换并记住偏好；「常吃一键记」可在应用内点一下给今天午餐 +1 份并即时刷新预览。
+- **家庭共享与备份提醒**：分享码生成弹层新增「🛒 带上待买清单」「🧊 带上冰箱库存」选项，内容不长时本机生成二维码（`vendor/qrcode.js`，MIT）；导入弹层支持选择二维码图片识别（支持 `BarcodeDetector` 的浏览器）；导入后在管理页显示 `#familyListPanel`（按超市分区，可复制 / 全部入库 / 清空，跳过本机库存已覆盖的待买项）。备份提醒：管理页顶部 `#backupBanner` 在从未导出或超过 7 天未导出时提示；设置页 `#backupSettings` 显示上次导出时间并可开关提醒，导出（下载 / 复制）后记录时间。
+- **常买食材一键补齐**：冰箱库存面板新增「📦 常买一键补齐」→ `template-sheet`：12 种常买食材模板（鸡蛋、牛奶、鸡胸肉、五花肉、西红柿、土豆、西兰花、胡萝卜、豆腐、大米、面条、生抽），可勾选 / 全选 / 全不选，一键补齐缺失或数量为 0 的项并写入建议保质期，已有且数量 > 0 的不覆盖。
+- **采购清单到家入库**：勾选「已备」后采购清单出现「📥 已买入库」→ 二次确认后把已勾选且未覆盖的食材按清单用量加入冰箱库存（按常买模板写保质期）并清除对应勾选；家人清单同样可「全部入库」。
+- **营养趋势图**：统计页新增 `#trendPanel`：蛋白 / 膳食纤维 / 钠 / 热量 4 指标 × 7 天 / 30 天切换，SVG 折线 + 目标（钠为上限）虚线 + 记录点与平均 / 最高汇总；无记录日期也显示趋势空态。
+
+**数据与兼容**
+- 新增存储键 `_ing_prices`、`_health_log`、`_health_enabled`、`_backup_meta`、`_backup_remind`、`_family_shopping`、`_widget_config`；`exportData / importData / mergeData / clearAll` 全部纳入。
+- `sharePayload(opts)` 可选附带 `shopping`（待买清单）/ `pantry`（冰箱库存），不传参数保持原结构；`importSharePayload` 返回新增 `shopping` / `pantry` 合并数，导入待买清单时跳过本机库存已覆盖的食材。
+- `recipe-core.js` 新增纯函数：`priceUnitLabel / priceBasis / normalizePriceList / findIngredientPrice / ingredientCost / dishCost / entriesCost / ingredientsCost / pricedIngredientCount / matchDishesFromText / parseServingAfter / nutritionTrend / PANTRY_TEMPLATES / restockPantryTemplates / findPantryTemplate / backupDaysSince / normalizeShoppingItems / normalizeHealthLog`；`Repository` 新增价格、健康、备份元数据 / 提醒、家人清单、小组件配置、`restockPantry`、`effectiveCalorieTarget` 等方法。
+- `build-preview.js` 新增 `/*__QRCODE__*/` 注入占位；`serve.js` 与全部旧验收脚本的预览文件名同步为 `preview-v0.0.0.06.html`；旧验收脚本的版本断言更新为 0.0.0.06。
+- 首次以正常规则递增版本号（v0.0.0.05 → v0.0.0.06）；`app/build.gradle` 的 versionName / versionCode 已同步。
+
+**验收（全部实际运行通过）**
+- 新增 `verify-v006.js`：**535 / 535**（版本与静态检查 + 新核心逻辑 + 8 项功能浏览器端到端 + 4 个新弹层 × 3 视口 × 4 主题一屏 / 无需内部滚动检查 + 无 JS 异常）
+- 回归：`test-recipe-core` 642/642、`test-ui-browser` 118/118、`verify-v002` 149/149、`verify-v003` 30/30、`verify-v003b` 89/89、`verify-v004` 131/131、`verify-v005` 56/56、`verify-v005b` 444/444、`verify-v005c` 588/588、`verify-themes` 77/77、`verify-glass` 26/26、`verify-doodle` 31/31、`verify-share-panel` 18/18、`verify-add-date` 46/46、`verify-date-sheet-size` 32/32。
+- 改动文件：`recipe-core.js`、`preview.template.html`、`build-preview.js`、`serve.js`、`vendor/qrcode.js`、新增 `verify-v006.js`、旧验收脚本（版本断言 / 预览文件名）、构建产物（`preview-v0.0.0.06.html`、`index.html`、`web/index.html`）、`VERSION`、`app/build.gradle`、`README.md`、`CHANGELOG.md`、`versions/v0.0.0.06/` 快照与 zip。
+
 <!-- 新版本写在这里 -->
 
 # 版本记录
 
-> 当前已保存版本：**v0.0.0.05**
+> 当前已保存版本：**v0.0.0.06**
 > 规则：v0.0.0.01 之后，**每次修改（功能 / 样式 / 修复）都新增一个版本号**（末位 +1：v0.0.0.02、v0.0.0.03……），先改版本号再改代码。
 
 ## 版本号怎么加

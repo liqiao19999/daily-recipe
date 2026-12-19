@@ -1,4 +1,4 @@
-/* v0.0.0.05 验收：冰箱库存与菜谱管理独立为「管理」页面
+/* v0.0.0.06 验收：冰箱库存与菜谱管理独立为「管理」页面
  *   1) 底部新增「管理」标签（5 标签），独立页面 #page-manage，管理页不显示全局日期条
  *   2) 设置页不再显示「食材营养库」「冰箱与菜谱管理」入口卡片，两张卡片全部移入管理页
  *   3) 冰箱库存在管理页内联管理：加入 / 不限量 / 数量合并 / 刷新保持 / 二次确认移除与清空
@@ -16,7 +16,7 @@ function ok(cond, label, extra) {
 }
 
 console.log('\n▸ 版本与核心');
-ok(C.APP_VERSION === 'v0.0.0.05', '核心版本为 v0.0.0.05', C.APP_VERSION);
+ok(C.APP_VERSION === 'v0.0.0.06', '核心版本为 v0.0.0.06', C.APP_VERSION);
 ok(typeof C.Repository.prototype.addPantryItem === 'function' && typeof C.Repository.prototype.saveDishDetails === 'function', '核心保留冰箱库存与菜谱明细接口');
 
 async function main() {
@@ -49,12 +49,12 @@ async function main() {
   await send('Runtime.enable'); await send('Page.enable');
   await send('Page.bringToFront');
   await send('Emulation.setDeviceMetricsOverride', { width: 430, height: 900, deviceScaleFactor: 2, mobile: true });
-  await send('Page.navigate', { url: 'http://127.0.0.1:8733/preview-v0.0.0.05.html' });
+  await send('Page.navigate', { url: 'http://127.0.0.1:8733/preview-v0.0.0.06.html' });
   await sleep(1400);
   await ev('localStorage.clear();location.reload()');
   await sleep(1500);
   await ready();
-  ok((await ev('document.title')).indexOf('v0.0.0.05') >= 0, '页面标题版本号为 v0.0.0.05', await ev('document.title'));
+  ok((await ev('document.title')).indexOf('v0.0.0.06') >= 0, '页面标题版本号为 v0.0.0.06', await ev('document.title'));
 
   /* ---------- 导航与独立页面 ---------- */
   console.log('\n▸ 底部导航与独立管理页');

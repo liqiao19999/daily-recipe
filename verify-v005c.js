@@ -1,4 +1,4 @@
-/* v0.0.0.05 补充修订三验收：13 项新功能（版本号保持 v0.0.0.05 不变）
+/* v0.0.0.06 补充修订三验收：13 项新功能（版本号保持 v0.0.0.06 不变）
  *   一、最推荐先做：一周菜单规划 / 记餐自动扣减冰箱库存（可开关、可撤销）/ 今日营养缺口与补餐建议 /
  *                  体重与目标（趋势图 + 联动热量推荐）/ 做法步骤（步骤 + 时长 + 难度）
  *   二、值得做：份量快捷调整 / 整日与整周复制 / 忌口与过敏原过滤 / 冰箱临期提醒 /
@@ -27,13 +27,13 @@ function weekDatesNode(base) {
   return out;
 }
 var TODAY = dstr(new Date());
-var URL = 'http://127.0.0.1:8733/preview-v0.0.0.05.html';
+var URL = 'http://127.0.0.1:8733/preview-v0.0.0.06.html';
 
 console.log('\n▸ 版本与静态检查（版本号保持不变）');
-ok(fs.readFileSync('VERSION', 'utf8').trim() === '0.0.0.05', 'VERSION 保持 0.0.0.05');
-ok(C.APP_VERSION === 'v0.0.0.05', '核心 APP_VERSION 保持 v0.0.0.05', C.APP_VERSION);
-var htmlSrc = fs.readFileSync('preview-v0.0.0.05.html', 'utf8');
-ok(htmlSrc.indexOf('每日食谱 v0.0.0.05') >= 0, '构建产物标题版本为 v0.0.0.05');
+ok(fs.readFileSync('VERSION', 'utf8').trim() === '0.0.0.06', 'VERSION 保持 0.0.0.06');
+ok(C.APP_VERSION === 'v0.0.0.06', '核心 APP_VERSION 保持 v0.0.0.06', C.APP_VERSION);
+var htmlSrc = fs.readFileSync('preview-v0.0.0.06.html', 'utf8');
+ok(htmlSrc.indexOf('每日食谱 v0.0.0.06') >= 0, '构建产物标题版本为 v0.0.0.06');
 ['plan-sheet', 'plan-pick-sheet', 'copyday-sheet', 'report-sheet', 'weight-sheet', 'step-sheet', 'share-code-sheet'].forEach(function (cls) {
   ok(htmlSrc.indexOf(cls) >= 0, '新弹层布局类存在：' + cls);
 });
