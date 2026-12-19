@@ -1,0 +1,43 @@
+# 每日食谱 · v0.0.0.07 快照
+
+- 存档日期：2026-12-19
+- 版本号：v0.0.0.07（按正常规则从 v0.0.0.06 递增；新增内联离线扫码库 `vendor/jsqr.js`）
+- 本轮主题：完善清单 9 项一次落地——单价按单位换算、识餐同义词、OCR 多 CDN 兜底、统一有效热量目标、分享二维码上限与放大、离线扫码、入库单位换算合并、备份提醒扩展、趋势图刻度与无障碍
+
+## 怎么打开
+
+- 直接双击 `preview-v0.0.0.07.html`（单文件自包含，离线可用；二维码生成 `vendor/qrcode.js` 与离线扫码 `vendor/jsqr.js` 均已内联）
+- 实时共享（房间码）只在线上域名生效：https://daily-recipe-12229.app.workbuddy.host/?sharecode=ODWETA66EV
+- 线上共享版目前仍为 v0.0.0.05，本版尚未重新发布；需要时在发布流程中同步 `web/`
+
+## 本版完善
+
+1. **单价按单位记录与换算**
+   - `ingredientUnitOf(name)` 按菜谱库中最常见单位确定计价单位（并列优先 g→ml）；`setIngredientPrice(name, price, unit)` 保存 `unit`。
+   - 管理页单价面板输入食材名即提示「将按 元/500g 保存…」；单价 > 10000 拒绝并提示检查单位；保存成功 toast 带计价单位。
+   - `ingredientCost`：旧数据（无 `unit`）保持原公式；单价单位与用量单位不同经 `pricePerGram` + `unitToGrams` 换算（30 元/只大虾 → 200g = 300 元）。
+2. **识餐同义词与空白容错**：`RECOG_CANON`（西红柿→番茄、马铃薯/洋芋→土豆、卷心菜/圆白菜→包菜、菜花→花菜、地瓜/番薯→红薯、柿子椒→青椒、鸡胸肉→鸡胸、五花肉→五花等）+ `normalizeRecogText` 原文下标映射 + `parseServingAfter` 前导标点空白兼容；「西红柿炒鸡蛋 2份」「红烧 肉 x2」「拔丝地瓜」「手撕圆白菜」正确匹配，同义词菜不进未匹配。
+3. **OCR 兜底**：`loadScriptOnce` 20s 超时清理，`loadExternalScript` 三 CDN（jsdelivr / unpkg / bootcdn）依次回退；`runPhotoOcr` 防重入、进度提示、120s 超时，失败提示「识别不可用（超时/加载失败）请重试或手输」，结束恢复按钮状态。
+4. **健康同步统一有效目标**：缺口卡 / 饮食建议 / 今天吃什么 / 周期报告统一 `effectiveCalorieTarget`；建议页显示计算式提示。健康填写：步数 / 消耗 ≥0、体重 20–400；可仅体重保存；步数与消耗都填 0 或均空 → 清除当天记录。
+5. **分享二维码**：内容 > 500 字符不生成二维码并提示复制分享码；模块 4px + 边距 4，显示尺寸放大（`min-width:148px`、像素化渲染），补 `alt`；待买清单排除本机已备 / 冰箱已有项。
+6. **离线扫码**：`vendor/jsqr.js`（jsQR 1.4.0 Apache-2.0）内联；`scanQrFile(file)` 先缩放至最长边 ≤1024 再解码（`inversionAttempts:'attemptBoth'`），失败给出可操作提示；`window.__recipeApp.scanQrFile` 可测。
+7. **入库单位换算合并**：`addListToPantry` 同名不同单位先 `convertAmount` 换算合并（大虾 500g + 6 只 → 620g），不可换算或库存不限量则保留原库存并跳过，toast 汇报换算 / 保留项数。
+8. **备份提醒**：判定扩展为进食记录 / 自定义菜 / 冰箱库存 / 常吃收藏 / 一周计划 / 菜品改动任一有数据即提醒。
+9. **趋势图与无障碍**：纵轴整洁刻度（1/1.5/2/2.5/3/4/5/6/8/10 × 10^k）+ 3 档网格与刻度文字；数据点 `<title>` 日期 + 数值 + 单位；指标 / 范围按钮 `aria-pressed`；选图入口改 `<button>` 触发隐藏 `file`（保留 id，支持重复选同一文件）。
+
+## 核心 API 变化（recipe-core.js）
+
+- 新增：`unitOf / unitToGrams / gramsToUnit / convertAmount / ingredientUnitForName / pricePerGram / normalizeRecogText / recogCanonName / RECOG_CANON / RECOG_SKIP`。
+- 兼容升级：`priceUnitLabel / setIngredientPrice / ingredientCost / matchDishesFromText / parseServingAfter`；`normalizePriceList` 保留可选 `unit`。
+
+## 验收结果
+
+- 新增 `verify-v007.js`：**112 / 112**
+- 回归：`test-recipe-core` 642、`test-ui-browser` 118、`verify-v002` 149、`verify-v003` 30、`verify-v003b` 89、`verify-v004` 131、`verify-v005` 56、`verify-v005b` 444、`verify-v005c` 588、`verify-v006` 535、`verify-themes` 77、`verify-glass` 26、`verify-doodle` 31、`verify-share-panel` 18、`verify-add-date` 46、`verify-date-sheet-size` 32，全部通过（0 失败）。
+
+## 快照包含
+
+- `preview-v0.0.0.07.html`：自包含单文件
+- `source/`：`VERSION`、`preview.template.html`、`recipe-core.js`、`build-preview.js`、`bump-version.js`、`serve.js`、`sync-kotlin-catalog.js`、`vendor/qrcode.js`、`vendor/jsqr.js`、`verify-v007.js`
+- `app-icon/`：`icon-main.svg`、`icon-doodle.svg`
+- `README.md`、`CHANGELOG.md`、`SNAPSHOT.md`

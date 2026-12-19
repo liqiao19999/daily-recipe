@@ -1,4 +1,4 @@
-/* v0.0.0.06 菜谱库扩充验收：441 道菜 / 303 食材 / 19 菜系，覆盖日常三餐。
+/* v0.0.0.07 菜谱库扩充验收：441 道菜 / 303 食材 / 19 菜系，覆盖日常三餐。
  * 前置：node build-preview.js + node serve.js（8733）+ 调试浏览器 9223
  */
 var C = require('./recipe-core.js');
@@ -106,13 +106,13 @@ async function main() {
   }
   await send('Runtime.enable'); await send('Page.enable');
   await send('Emulation.setDeviceMetricsOverride', { width: 430, height: 844, deviceScaleFactor: 2, mobile: true });
-  await send('Page.navigate', { url: 'http://127.0.0.1:8733/preview-v0.0.0.06.html' });
+  await send('Page.navigate', { url: 'http://127.0.0.1:8733/preview-v0.0.0.07.html' });
   await sleep(1400);
   await ev('localStorage.clear();location.reload()');
   await sleep(1500);
   await ready();
   console.log('\n▸ 浏览器：菜系筛选与搜索');
-  ok((await ev('document.title')).indexOf('v0.0.0.06') >= 0, '页面标题为 v0.0.0.06', await ev('document.title'));
+  ok((await ev('document.title')).indexOf('v0.0.0.07') >= 0, '页面标题为 v0.0.0.07', await ev('document.title'));
   ok((await ev('window.RecipeCore.CUISINES.length')) === 19, '页面内菜系标签 19 类');
   await ev("document.querySelector('[data-act=add]').click()"); await sleep(350);
   var opts = await ev("(function(){var s=document.querySelector('#cuisinePick');return {n:s.options.length,list:Array.prototype.map.call(s.options,function(o){return o.textContent;})};})()");

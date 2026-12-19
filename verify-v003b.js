@@ -1,4 +1,4 @@
-/* v0.0.0.06 补充修订验收（版本号保持 v0.0.0.06 不变）：
+/* v0.0.0.07 补充修订验收（版本号保持 v0.0.0.07 不变）：
  *   1) 记一餐页上下间距统一（四主题共用）
  *   2) 采购清单「全部勾选配料」/「取消全部勾选」
  *   3) 食材营养库 →「菜谱明细管理」：修改已添加菜谱的明细（内置菜本地覆盖可恢复、自定义菜直接改）
@@ -18,7 +18,7 @@ function fresh() {
 
 /* ---------- 一、核心数据：菜谱明细管理 ---------- */
 console.log('\n▸ 版本与接口');
-ok(C.APP_VERSION === 'v0.0.0.06', '核心版本保持 v0.0.0.06', C.APP_VERSION);
+ok(C.APP_VERSION === 'v0.0.0.07', '核心版本保持 v0.0.0.07', C.APP_VERSION);
 var p0 = fresh().repo;
 ['dishOverrides', 'saveDishDetails', 'resetDishDetail', 'resetAllDishOverrides'].forEach(function (fn) {
   ok(typeof p0[fn] === 'function', 'Repository 提供 ' + fn + '()');
@@ -130,12 +130,12 @@ async function main() {
   }
   await send('Runtime.enable'); await send('Page.enable');
   await send('Emulation.setDeviceMetricsOverride', { width: 430, height: 900, deviceScaleFactor: 2, mobile: true });
-  await send('Page.navigate', { url: 'http://127.0.0.1:8733/preview-v0.0.0.06.html' });
+  await send('Page.navigate', { url: 'http://127.0.0.1:8733/preview-v0.0.0.07.html' });
   await sleep(1400);
   await ev('localStorage.clear();location.reload()');
   await sleep(1500);
   await ready();
-  ok((await ev('document.title')).indexOf('v0.0.0.06') >= 0, '页面版本号保持 v0.0.0.06', await ev('document.title'));
+  ok((await ev('document.title')).indexOf('v0.0.0.07') >= 0, '页面版本号保持 v0.0.0.07', await ev('document.title'));
 
   /* ---------- 记一餐页上下间距 ---------- */
   console.log('\n▸ 记一餐页上下间距（玻璃）');
@@ -181,7 +181,7 @@ async function main() {
   ok(shopState.hint.indexOf('已备 ' + shopState.n + ' / ' + shopState.n) >= 0, '进度显示已备 N / N', shopState.hint);
   ok(shopState.all === 0 && shopState.clear === 1, '全部勾选后隐藏全选按钮、显示「取消全部勾选」');
   ok(shopState.ls === 1, '勾选状态写入 localStorage（_shopping_checked）', shopState.ls);
-  await send('Page.navigate', { url: 'http://127.0.0.1:8733/preview-v0.0.0.06.html' });
+  await send('Page.navigate', { url: 'http://127.0.0.1:8733/preview-v0.0.0.07.html' });
   await sleep(1300); await ready();
   await ev("document.querySelector('[data-tab=recipe]').click()"); await sleep(250);
   var shopReload = await ev("(function(){var rows=document.querySelectorAll('.summary-panel .ing-row');var done=document.querySelectorAll('.summary-panel .ing-row.done');return {n:rows.length,done:done.length,hint:document.querySelector('.summary-panel .hint').textContent,clear:document.querySelectorAll('.summary-panel .shop-clear').length};})()");

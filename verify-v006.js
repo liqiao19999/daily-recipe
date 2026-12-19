@@ -1,4 +1,4 @@
-/* v0.0.0.06 验收：一档 5 项 + 二档 3 项
+/* v0.0.0.07 验收：一档 5 项 + 二档 3 项
  *   1. 食材单价与成本统计（管理页填写单价、统计页今日成本、食谱卡片成本、采购清单估算）
  *   2. 文字 / 小票识餐（粘贴菜名文本匹配菜谱、份数、移除、选餐次、一键记入；照片 OCR 入口）
  *   3. 健康数据同步（开关、步数 / 活动消耗 / 体重同步、活动消耗计入建议摄入、联动体重）
@@ -21,13 +21,13 @@ function ok(cond, label, extra) {
 function dstr(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 function shiftNode(base, n) { var a = base.split('-'); var d = new Date(+a[0], +a[1] - 1, +a[2] + n); return dstr(d); }
 var TODAY = dstr(new Date());
-var URL = 'http://127.0.0.1:8733/preview-v0.0.0.06.html';
+var URL = 'http://127.0.0.1:8733/preview-v0.0.0.07.html';
 
 console.log('\n▸ 版本、静态与核心逻辑检查');
-ok(fs.readFileSync('VERSION', 'utf8').trim() === '0.0.0.06', 'VERSION 为 0.0.0.06');
-ok(C.APP_VERSION === 'v0.0.0.06', '核心 APP_VERSION 为 v0.0.0.06', C.APP_VERSION);
-var htmlSrc = fs.readFileSync('preview-v0.0.0.06.html', 'utf8');
-ok(htmlSrc.indexOf('每日食谱 v0.0.0.06') >= 0, '构建产物标题版本为 v0.0.0.06');
+ok(fs.readFileSync('VERSION', 'utf8').trim() === '0.0.0.07', 'VERSION 为 0.0.0.07');
+ok(C.APP_VERSION === 'v0.0.0.07', '核心 APP_VERSION 为 v0.0.0.07', C.APP_VERSION);
+var htmlSrc = fs.readFileSync('preview-v0.0.0.07.html', 'utf8');
+ok(htmlSrc.indexOf('每日食谱 v0.0.0.07') >= 0, '构建产物标题版本为 v0.0.0.07');
 ['pricePanel', 'costPanel', 'trendPanel', 'healthPanel', 'familyListPanel', 'widgetPanel', 'backupSettings', 'backupBanner'].forEach(function (id) {
   ok(htmlSrc.indexOf(id) >= 0, '新界面区块存在：' + id);
 });

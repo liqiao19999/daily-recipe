@@ -12,7 +12,7 @@
   'use strict';
 
   /* ==================== 常量 / 枚举 ==================== */
-  var APP_VERSION = 'v0.0.0.06';
+  var APP_VERSION = 'v0.0.0.07';
   var DEFAULT_CALORIE_TARGET = 2000;
   var KEY_CUSTOM_DISHES = '_custom_dishes';
   var KEY_CALORIE_TARGET = '_calorie_target';
@@ -2237,13 +2237,91 @@
     } catch (e) { return null; }
   }
 
+  /* ==================== 单位换算（成本估算 / 库存合并共用） ==================== */
+  var MASS_UNITS = { g: 1, '克': 1, kg: 1000, '千克': 1000, '公斤': 1000, '斤': 500, '两': 50 };
+  var VOLUME_UNITS = { ml: 1, '毫升': 1, l: 1000, '升': 1000 };
+  var COUNT_UNITS = {
+    '个': 1, '只': 1, '颗': 1, '粒': 1, '枚': 1, '根': 1, '条': 1, '块': 1, '片': 1, '瓣': 1, '头': 1, '棵': 1, '朵': 1,
+    '把': 1, '束': 1, '串': 1, '张': 1, '支': 1, '盒': 1, '瓶': 1, '袋': 1, '包': 1, '罐': 1, '听': 1, '杯': 1, '碗': 1, '份': 1
+  };
+  var _defaultIngDb = null;
+  function defaultIngDb() { return _defaultIngDb || (_defaultIngDb = makeIngredientDb()); }
+  function unitOf(u) { var s = String(u == null ? '' : u).trim(); return s === 'L' ? 'l' : s; }
+  /* 把数量 + 单位换算成克：质量/体积按密度，count 单位按食材库 gramPerUnit（defaultCount 可给默认个重）；未知返回 null */
+  function unitToGrams(amount, unit, rec, defaultCount) {
+    var u = unitOf(unit), a = parseFloat(amount);
+    if (!isFinite(a)) return null;
+    if (MASS_UNITS[u] != null) return a * MASS_UNITS[u];
+    if (VOLUME_UNITS[u] != null) return a * VOLUME_UNITS[u] * (rec && rec.density > 0 ? rec.density : 1);
+    if (COUNT_UNITS[u] != null) {
+      var g = rec && rec.gramPerUnit > 0 ? rec.gramPerUnit : (defaultCount || 0);
+      return g > 0 ? a * g : null;
+    }
+    return null;
+  }
+  function gramsToUnit(grams, unit, rec) {
+    var u = unitOf(unit), g = parseFloat(grams);
+    if (!isFinite(g)) return null;
+    if (MASS_UNITS[u] != null) return g / MASS_UNITS[u];
+    if (VOLUME_UNITS[u] != null) return g / (VOLUME_UNITS[u] * (rec && rec.density > 0 ? rec.density : 1));
+    if (COUNT_UNITS[u] != null) {
+      var per = rec && rec.gramPerUnit > 0 ? rec.gramPerUnit : 0;
+      return per > 0 ? g / per : null;
+    }
+    return null;
+  }
+  /* 把 fromUnit 的数量换算成 toUnit；同单位直接返回，不可换算返回 null */
+  function convertAmount(name, amount, fromUnit, toUnit) {
+    var a = parseFloat(amount);
+    if (!isFinite(a) || a < 0) return null;
+    var f = unitOf(fromUnit), t = unitOf(toUnit);
+    if (f === t) return a;
+    if (!f || !t) return null;
+    var rec = findIngredient(name, defaultIngDb());
+    var g = unitToGrams(a, f, rec, 0);
+    if (g == null) return null;
+    var out = gramsToUnit(g, t, rec);
+    if (out == null || !isFinite(out)) return null;
+    return Math.round(out * 100) / 100;
+  }
+  function unitPriority(u) { return u === 'g' ? 0 : u === 'ml' ? 1 : 2; }
+  /* 推断某种食材在菜谱库里的常用单位（出现次数最多；并列优先 g / ml；自定义菜与模板兜底） */
+  function ingredientUnitForName(name, catalog) {
+    var key = normIngredientName(name);
+    if (!key) return '份';
+    var counts = {}, order = [], list = [];
+    if (catalog) {
+      Object.keys(catalog).forEach(function (k) { if (catalog[k]) list.push(catalog[k]); });
+    } else {
+      list = BUILTIN_DISHES;
+    }
+    list.forEach(function (d) {
+      ((d && d.ingredients) || []).forEach(function (i) {
+        if (normIngredientName(i.name) !== key) return;
+        var u = (i.unit && String(i.unit).trim()) || 'g';
+        if (counts[u] == null) { counts[u] = 0; order.push(u); }
+        counts[u]++;
+      });
+    });
+    if (order.length) {
+      var best = order[0];
+      order.forEach(function (u) {
+        if (counts[u] > counts[best] || (counts[u] === counts[best] && unitPriority(u) < unitPriority(best))) best = u;
+      });
+      return best;
+    }
+    var tpl = findPantryTemplate(name);
+    return tpl ? tpl.unit : '份';
+  }
+
   /* ==================== 食材单价与成本估算 ==================== */
   function priceUnitLabel(unit) {
-    if (unit === 'g') return '元/500g';
-    if (unit === 'ml') return '元/500ml';
-    return '元/' + (unit || '份');
+    var u = unitOf(unit) || '份';
+    if (u === 'g') return '元/500g';
+    if (u === 'ml') return '元/500ml';
+    return '元/' + u;
   }
-  function priceBasis(unit) { return (unit === 'g' || unit === 'ml') ? 500 : 1; }
+  function priceBasis(unit) { var u = unitOf(unit); return (u === 'g' || u === 'ml') ? 500 : 1; }
   function normalizePriceList(list) {
     var out = [], seen = {};
     (Array.isArray(list) ? list : []).forEach(function (x) {
@@ -2254,6 +2332,8 @@
       price = Math.round(price * 100) / 100;
       var key = normIngredientName(name);
       var item = { name: name, price: price };
+      var u = x.unit != null ? String(x.unit).trim() : '';
+      if (u) item.unit = u;
       if (seen[key] != null) out[seen[key]] = item;
       else { seen[key] = out.length; out.push(item); }
     });
@@ -2265,12 +2345,25 @@
     for (var i = 0; i < list.length; i++) if (normIngredientName(list[i].name) === key) return list[i];
     return null;
   }
-  /* 单价按「元/500g」「元/500ml」或「元/个」计价，amount 用食材自身单位 */
+  function pricePerGram(price, unit, name) {
+    var rec = findIngredient(name, defaultIngDb());
+    var g = unitToGrams(priceBasis(unit), unit, rec, 50);
+    if (g == null || g <= 0) return null;
+    return price / g;
+  }
+  /* 单价带保存时的单位：同单位直接按 500(g/ml) 或 1 计价；不同单位（如大虾按只定价、菜谱按 g）换算成克估算；
+     旧数据没有 unit 字段时沿用「按食材自身单位」的旧口径 */
   function ingredientCost(priceList, name, amount, unit) {
     var p = findIngredientPrice(priceList, name);
     if (!p) return 0;
     var amt = parseFloat(amount);
     if (!isFinite(amt) || amt <= 0) return 0;
+    var pUnit = p.unit || '';
+    if (!pUnit || pUnit === unitOf(unit)) return p.price / priceBasis(unit) * amt;
+    var rec = findIngredient(name, defaultIngDb());
+    var ppg = pricePerGram(p.price, pUnit, name);
+    var ag = unitToGrams(amt, unit, rec, 50);
+    if (ppg != null && ag != null) return ppg * ag;
     return p.price / priceBasis(unit) * amt;
   }
   function dishCost(dish, priceList, servings) {
@@ -2305,39 +2398,74 @@
     '备注': 1, '订单': 1, '实付': 1, '应付': 1, '已付': 1, '元': 1, '份': 1, '数量': 1,
     '商品': 1, '名称': 1, '堂食': 1, '外卖': 1, '打包': 1, '谢谢': 1, '谢谢惠顾': 1, '欢迎光临': 1
   };
+  /* 常见同义写法统一到菜谱库用词（对菜名与输入文本同时生效）：西红柿炒鸡蛋 → 番茄炒蛋、拔丝地瓜 → 拔丝红薯 等 */
+  var RECOG_CANON = [
+    ['西红柿', '番茄'], ['马铃薯', '土豆'], ['洋芋', '土豆'], ['卷心菜', '包菜'], ['圆白菜', '包菜'],
+    ['菜花', '花菜'], ['芫荽', '香菜'], ['地瓜', '红薯'], ['番薯', '红薯'], ['柿子椒', '青椒'],
+    ['青菜', '油菜'], ['鸡胸肉', '鸡胸'], ['猪里脊', '里脊'], ['五花肉', '五花'],
+    ['鸡蛋', '蛋']
+  ];
+  var RECOG_SKIP = /[\s·•.,，、:：;；!！?？'"“”‘’()（）\[\]【】\-_/\\+~～]/;
   function normTextName(s) {
     return String(s == null ? '' : s).replace(/[\s·•.,，、:：;；!！?？'"“”‘’()（）\[\]【】\-_/\\+]/g, '').toLowerCase();
   }
+  /* 归一化并保留「归一化字符 → 原文下标」映射，便于匹配后回原文解析份数 */
+  function normalizeRecogText(src) {
+    var chars = [], map = [];
+    for (var i = 0; i < src.length; i++) {
+      var ch = src.charAt(i);
+      if (RECOG_SKIP.test(ch)) continue;
+      chars.push(ch.toLowerCase()); map.push(i);
+    }
+    var text = chars.join('');
+    RECOG_CANON.forEach(function (pair) {
+      var from = pair[0], to = pair[1], idx = 0, at;
+      while ((at = text.indexOf(from, idx)) >= 0) {
+        var rm = [];
+        for (var k = 0; k < to.length; k++) rm.push(k === to.length - 1 ? map[at + from.length - 1] : map[at]);
+        text = text.slice(0, at) + to + text.slice(at + from.length);
+        map = map.slice(0, at).concat(rm, map.slice(at + from.length));
+        idx = at + to.length;
+      }
+    });
+    return { text: text, map: map };
+  }
+  function recogCanonName(s) { return normalizeRecogText(String(s == null ? '' : s)).text; }
   function parseServingAfter(str) {
-    var m = String(str || '').match(/^\s*(?:[×xX*]\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*(?:份|碗|盘|个|杯|块|只))/);
+    var m = String(str || '').match(/^\s*[,，、:：;；\-]*\s*(?:[×xX*]\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*(?:份|碗|盘|个|杯|块|只))/);
     if (!m) return { servings: 1, len: 0 };
     var v = parseFloat(m[1] || m[2]);
     if (!isFinite(v) || v <= 0 || v > 20) return { servings: 1, len: 0 };
     return { servings: v, len: m[0].length };
   }
-  /* 从一段文本（菜名列表、外卖订单、小票文本）识别出菜谱库里的菜与份数 */
+  /* 从一段文本（菜名列表、外卖订单、小票文本）识别出菜谱库里的菜与份数（支持空格 / 标点 / 常见同义词） */
   function matchDishesFromText(text, catalog, opts) {
     var src = String(text == null ? '' : text);
+    var norm = normalizeRecogText(src);
     var dishes = Object.keys(catalog || {}).map(function (k) { return catalog[k]; }).filter(Boolean);
-    var byLen = dishes.slice().sort(function (a, b) { return b.name.length - a.name.length || a.name.localeCompare(b.name, 'zh-CN'); });
+    var byLen = dishes.map(function (d) {
+      return { d: d, cn: recogCanonName(d.name) };
+    }).filter(function (x) { return !!x.cn; }).sort(function (a, b) {
+      return b.cn.length - a.cn.length || a.cn.localeCompare(b.cn, 'zh-CN');
+    });
     var spans = [], rawItems = [];
-    byLen.forEach(function (d) {
-      var nm = d.name;
-      if (!nm) return;
-      var from = 0, idx;
-      while ((idx = src.indexOf(nm, from)) >= 0) {
-        var end = idx + nm.length;
+    byLen.forEach(function (x) {
+      var cn = x.cn, from = 0, at;
+      while ((at = norm.text.indexOf(cn, from)) >= 0) {
+        var endN = at + cn.length;
         var overlap = false;
         for (var i = 0; i < spans.length; i++) {
-          if (idx < spans[i].end && end > spans[i].start) { overlap = true; break; }
+          if (at < spans[i].end && endN > spans[i].start) { overlap = true; break; }
         }
         if (!overlap) {
-          spans.push({ start: idx, end: end });
-          var after = src.slice(end, end + 12);
+          spans.push({ start: at, end: endN });
+          var endOrig = norm.map[endN - 1] + 1;
+          var startOrig = norm.map[at];
+          var after = src.slice(endOrig, endOrig + 14);
           var ps = parseServingAfter(after);
-          rawItems.push({ dishId: d.id, name: d.name, servings: ps.servings, index: idx });
+          rawItems.push({ dishId: x.d.id, name: x.d.name, servings: ps.servings, index: startOrig });
         }
-        from = idx + nm.length;
+        from = at + cn.length;
       }
     });
     rawItems.sort(function (a, b) { return a.index - b.index; });
@@ -2351,6 +2479,7 @@
       }
     });
     var unmatched = [];
+    var matchedCanon = items.map(function (it) { return recogCanonName(it.name); }).filter(Boolean);
     var parts = src.split(/[\n\r,，、;；。|/\\+\t]+/).map(function (x) { return x.trim(); }).filter(Boolean);
     parts.forEach(function (p) {
       var cleaned = p
@@ -2362,10 +2491,9 @@
         .replace(/[\s\d.、:：\-+*#]+$/, '')
         .trim();
       if (!cleaned || RECOG_FILLERS[cleaned]) return;
-      var compact = p.replace(/\s/g, ''), s = normTextName(p);
-      for (var j = 0; j < items.length; j++) {
-        var nm = normTextName(items[j].name);
-        if ((nm && compact.indexOf(items[j].name) >= 0) || (s && nm && s.indexOf(nm) >= 0)) return;
+      var partCanon = recogCanonName(p);
+      for (var j = 0; j < matchedCanon.length; j++) {
+        if (partCanon && partCanon.indexOf(matchedCanon[j]) >= 0) return;
       }
       if (unmatched.indexOf(cleaned) < 0) unmatched.push(cleaned);
     });
@@ -3081,11 +3209,14 @@
       else this.storage.removeItem(KEY_ING_PRICES);
       return norm;
     },
-    setIngredientPrice: function (name, price) {
+    setIngredientPrice: function (name, price, unit) {
       var nm = normPantryName(name);
       var p = parseFloat(price);
       var list = this.ingredientPrices().filter(function (x) { return normIngredientName(x.name) !== normIngredientName(nm); });
-      if (nm && isFinite(p) && p > 0) list.push({ name: nm, price: p });
+      if (nm && isFinite(p) && p > 0) {
+        var u = String(unit == null ? '' : unit).trim() || ingredientUnitForName(nm, this.dishCatalog());
+        list.push({ name: nm, price: Math.round(p * 100) / 100, unit: u });
+      }
       return this.setIngredientPrices(list);
     },
     clearIngredientPrices: function () { this.storage.removeItem(KEY_ING_PRICES); },
@@ -3739,6 +3870,8 @@
     priceUnitLabel: priceUnitLabel, priceBasis: priceBasis, normalizePriceList: normalizePriceList,
     findIngredientPrice: findIngredientPrice, ingredientCost: ingredientCost, dishCost: dishCost,
     entriesCost: entriesCost, ingredientsCost: ingredientsCost, pricedIngredientCount: pricedIngredientCount,
+    unitToGrams: unitToGrams, gramsToUnit: gramsToUnit, convertAmount: convertAmount,
+    ingredientUnitForName: ingredientUnitForName, unitOf: unitOf,
     matchDishesFromText: matchDishesFromText, parseServingAfter: parseServingAfter,
     nutritionTrend: nutritionTrend,
     PANTRY_TEMPLATES: PANTRY_TEMPLATES, restockPantryTemplates: restockPantryTemplates, findPantryTemplate: findPantryTemplate,

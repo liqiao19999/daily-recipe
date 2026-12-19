@@ -1826,6 +1826,7 @@ body.theme-cute .gap-chip.high .gc-vl{color:#f472b6}
 .price-form .pf-name{flex:1.4;min-width:110px}
 .price-form .pf-amount{flex:.8;min-width:74px}
 .price-form .glass-btn{flex:none;padding:8px 12px;font-size:12px}
+.price-hint{margin:-2px 0 8px;font-size:11px}
 .price-row .punit{font-size:10px;color:var(--muted);flex:none}
 .price-row .pamt{color:var(--color-champagne);font-size:12px;font-weight:var(--fw-semibold)}
 .cost-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:2px 0 6px}
@@ -1844,13 +1845,15 @@ body.theme-cute .gap-chip.high .gc-vl{color:#f472b6}
 .health-opts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 2px}
 .health-opts .health-day{font-size:11px}
 .health-eff{margin-top:2px}
+.health-advice-note{margin:0 0 10px;font-size:12px}
 .backup-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-color:rgba(240,180,120,0.45)}
 .bb-text{flex:1;min-width:180px;display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--muted);line-height:1.5}
 .bb-text b{color:var(--text);font-size:13px}
 .qr-wrap{display:flex;align-items:center;gap:10px;margin-top:8px}
-.qr-img{flex:none;background:#fff;border-radius:8px;padding:4px;line-height:0}
-.qr-img img{width:96px;height:96px;display:block}
+.qr-img{flex:none;max-width:58%;background:#fff;border-radius:8px;padding:4px;line-height:0}
+.qr-img img{width:auto;height:auto;max-width:100%;min-width:148px;display:block;image-rendering:pixelated}
 .qr-hint{font-size:11px;margin:0}
+.qr-too-long{margin-top:8px;font-size:11px;color:var(--muted)}
 .share-opts{align-items:center;margin:8px 0 0}
 .share-opts .mini-btn{padding:5px 10px;font-size:11px}
 .recog-text{margin-top:8px;width:100%;resize:vertical;line-height:1.5}
@@ -2035,6 +2038,7 @@ body .sheet.template-sheet .btn-row .mini-btn{padding:5px 10px;font-size:11px}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>/*__QRCODE__*/</script>
+<script>/*__JSQR__*/</script>
 <script>/*__RECIPE_CORE__*/</script>
 <script>
 (function () {
@@ -2131,7 +2135,7 @@ body .sheet.template-sheet .btn-row .mini-btn{padding:5px 10px;font-size:11px}
     }).join('、');
   }
   function recipeGapCardHtml(es, cat) {
-    var g = C.nutritionGaps(es, cat, repo.calorieTarget(), repo.nutrientTargets());
+    var g = C.nutritionGaps(es, cat, repo.effectiveCalorieTarget(state.date), repo.nutrientTargets());
     var defs = [
       { key: 'calories', label: '热量', unit: ' kcal' },
       { key: 'protein', label: '蛋白质', unit: ' g' },
@@ -2762,14 +2766,7 @@ body .sheet.template-sheet .btn-row .mini-btn{padding:5px 10px;font-size:11px}
   /* ==================== v0.0.0.06：成本 / 识餐 / 趋势 / 健康 / 家庭清单 / 备份提醒 / 小组件 / 常买模板 ==================== */
   function fmtYuan(v) { return '¥' + (Math.round(v * 100) / 100).toFixed(2); }
   function ingredientUnitOf(name) {
-    var key = C.normIngredientName(name);
-    var cat = catalog(), ids = Object.keys(cat);
-    for (var i = 0; i < ids.length; i++) {
-      var ings = cat[ids[i]].ingredients || [];
-      for (var j = 0; j < ings.length; j++) if (C.normIngredientName(ings[j].name) === key) return ings[j].unit;
-    }
-    var tpl = C.findPantryTemplate(name);
-    return tpl ? tpl.unit : '份';
+    return C.ingredientUnitForName(name, catalog());
   }
   function pantryExpireForName(name) {
     var tpl = C.findPantryTemplate(name);
@@ -2781,17 +2778,18 @@ body .sheet.template-sheet .btn-row .mini-btn{padding:5px 10px;font-size:11px}
     var prices = repo.ingredientPrices();
     var html = '<div class="glass-panel panel set-block manage-panel" id="pricePanel">' +
       '<div class="panel-title">💰 食材单价与成本</div>' +
-      '<div class="hint">填写常用食材单价（g / ml 按「元/500g（ml）」计，其余按「元/个（份）」计），统计页会自动估算每餐成本；未填单价的食材按 0 计。</div>' +
+      '<div class="hint">填写常用食材单价（g / ml 按「元/500g（ml）」计，其余按「元/个（份）」计），统计页会自动估算每餐成本；未填单价的食材按 0 计。保存时会记下计价单位，菜谱里用不同单位（如按只买、按 g 用）会按食材库的个重自动换算。</div>' +
       '<div class="price-form">' +
       '<input class="glass-input pf-name" id="priceName" placeholder="食材名，如 五花肉" aria-label="食材名称" value="">' +
       '<input class="glass-input pf-amount" id="priceValue" type="number" min="0" step="0.1" placeholder="单价" aria-label="单价">' +
-      '<button class="glass-btn" data-act="price-add">保存单价</button></div>';
+      '<button class="glass-btn" data-act="price-add">保存单价</button></div>' +
+      '<div class="hint price-hint" id="priceHint">输入食材名后显示计价单位</div>';
     if (!prices.length) {
       html += '<div class="ws-empty">还没有填写食材单价</div>';
     } else {
       html += '<div class="price-list">' + prices.map(function (p) {
         return '<div class="custom-row price-row"><span class="nm">' + esc(p.name) + '</span>' +
-          '<span class="punit">' + esc(C.priceUnitLabel(ingredientUnitOf(p.name))) + '</span>' +
+          '<span class="punit">' + esc(C.priceUnitLabel(p.unit || ingredientUnitOf(p.name))) + '</span>' +
           '<span class="pamt">¥' + p.price + '</span>' +
           '<button class="mini-btn" data-act="price-remove" data-name="' + esc(p.name) + '">移除</button></div>';
       }).join('') + '</div>';
@@ -2838,31 +2836,44 @@ body .sheet.template-sheet .btn-row .mini-btn{padding:5px 10px;font-size:11px}
     if (mDef.key === 'calories') return calTarget;
     return nt[mDef.key] || 0;
   }
+  function niceAxisMax(v) {
+    if (!isFinite(v) || v <= 0) return 1;
+    var mag = Math.pow(10, Math.floor(Math.log(v) / Math.LN10));
+    var n = v / mag;
+    var m = n <= 1 ? 1 : n <= 1.5 ? 1.5 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 3 ? 3 : n <= 4 ? 4 : n <= 5 ? 5 : n <= 6 ? 6 : n <= 8 ? 8 : 10;
+    return m * mag;
+  }
+  function fmtAxis(v) { return v >= 10 ? String(Math.round(v)) : String(Math.round(v * 10) / 10); }
   function trendChartSvg(series, mDef, targetVal) {
-    var W = 320, H = 132, pl = 34, pr = 12, pt = 12, pb = 24;
+    var W = 320, H = 136, pl = 36, pr = 12, pt = 12, pb = 24;
     var vals = series.map(function (x) { return x[mDef.key] || 0; });
-    var maxV = Math.max.apply(null, vals.concat([targetVal || 0, 1])) * 1.12;
+    var rawMax = Math.max.apply(null, vals.concat([targetVal || 0, 0.0001])) * 1.08;
+    var maxV = niceAxisMax(rawMax);
     var n = series.length;
     function xAt(i) { return pl + (n <= 1 ? (W - pl - pr) / 2 : i * (W - pl - pr) / (n - 1)); }
-    function yAt(v) { return pt + (1 - Math.min(v, maxV) / maxV) * (H - pt - pb); }
+    function yAt(v) { return pt + (1 - Math.max(0, Math.min(v, maxV)) / maxV) * (H - pt - pb); }
     var recPts = [];
-    series.forEach(function (x, i) { if (x.recorded) recPts.push({ x: xAt(i), y: yAt(x[mDef.key] || 0), v: x[mDef.key] || 0 }); });
-    var html = '<svg class="trend-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + mDef.label + '趋势图">';
-    html += '<line x1="' + pl + '" y1="' + yAt(0).toFixed(1) + '" x2="' + (W - pr) + '" y2="' + yAt(0).toFixed(1) + '" stroke="var(--chart-track)" stroke-width="1"/>';
+    series.forEach(function (x, i) { if (x.recorded) recPts.push({ x: xAt(i), y: yAt(x[mDef.key] || 0), v: x[mDef.key] || 0, date: x.date }); });
+    var html = '<svg class="trend-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + mDef.label + '趋势图（近 ' + n + ' 天）">';
+    /* 横向网格：0 / 50% / 100% 三档，便于读数 */
+    [0, 0.5, 1].forEach(function (r) {
+      var gy = yAt(maxV * r).toFixed(1);
+      html += '<line x1="' + pl + '" y1="' + gy + '" x2="' + (W - pr) + '" y2="' + gy + '" stroke="var(--chart-track)" stroke-width="1"' + (r === 0.5 ? ' stroke-dasharray="2 3"' : '') + '/>' +
+        '<text x="' + (pl - 5) + '" y="' + (Number(gy) + (r === 0 ? -2 : 3)).toFixed(1) + '" text-anchor="end" font-size="9" fill="var(--muted)">' + fmtAxis(maxV * r) + '</text>';
+    });
     if (targetVal > 0) {
       var ty = yAt(targetVal).toFixed(1);
       html += '<line x1="' + pl + '" y1="' + ty + '" x2="' + (W - pr) + '" y2="' + ty + '" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 4"/>' +
         '<text x="' + (W - pr) + '" y="' + (yAt(targetVal) - 4).toFixed(1) + '" text-anchor="end" font-size="9" fill="var(--muted)">' +
         (mDef.limit ? '上限 ' : '目标 ') + fmt(targetVal) + '</text>';
     }
-    html += '<text x="' + (pl - 5) + '" y="' + (pt + 4) + '" text-anchor="end" font-size="9" fill="var(--muted)">' + fmt(maxV) + '</text>' +
-      '<text x="' + (pl - 5) + '" y="' + (yAt(0) - 2).toFixed(1) + '" text-anchor="end" font-size="9" fill="var(--muted)">0</text>';
     if (recPts.length > 1) {
       html += '<polyline fill="none" stroke="' + mDef.color + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="' +
         recPts.map(function (p) { return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ') + '"/>';
     }
     recPts.forEach(function (p) {
-      html += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="3" fill="' + mDef.color + '"/>';
+      html += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="3" fill="' + mDef.color + '">' +
+        '<title>' + p.date.slice(5) + ' ' + mDef.label + ' ' + fmtAxis(p.v) + ' ' + mDef.unit + '</title></circle>';
     });
     if (n > 1) {
       var idxs = n > 7 ? [0, Math.floor((n - 1) / 2), n - 1] : [0, n - 1];
@@ -2889,11 +2900,11 @@ body .sheet.template-sheet .btn-row .mini-btn{padding:5px 10px;font-size:11px}
       '<div class="hint">近 ' + days + ' 天每日' + mDef.label + '摄入（以当前日期为最后一天）' + (targetVal > 0 ? (mDef.limit ? '，虚线为上限' : '，虚线为目标') : '') + '</div>' +
       '<div class="trend-picks"><div class="filter-row" id="trendMetrics">' +
       TREND_METRICS.map(function (m) {
-        return '<button class="glass-btn' + (trendState.metric === m.key ? ' on' : '') + '" data-act="trend-metric" data-metric="' + m.key + '">' + m.label + '</button>';
+        return '<button class="glass-btn' + (trendState.metric === m.key ? ' on' : '') + '" data-act="trend-metric" data-metric="' + m.key + '" aria-pressed="' + (trendState.metric === m.key ? 'true' : 'false') + '">' + m.label + '</button>';
       }).join('') + '</div>' +
       '<div class="filter-row trend-range" id="trendRange">' +
       [7, 30].map(function (r) {
-        return '<button class="glass-btn' + (days === r ? ' on' : '') + '" data-act="trend-range" data-range="' + r + '">' + r + ' 天</button>';
+        return '<button class="glass-btn' + (days === r ? ' on' : '') + '" data-act="trend-range" data-range="' + r + '" aria-pressed="' + (days === r ? 'true' : 'false') + '">' + r + ' 天</button>';
       }).join('') + '</div></div>';
     if (!recorded.length) {
       html += '<div class="ws-empty">这段时间还没有饮食记录</div>';
@@ -2933,7 +2944,7 @@ body .sheet.template-sheet .btn-row .mini-btn{padding:5px 10px;font-size:11px}
   }
   function openHealthSheet() {
     var day = repo.healthDay(state.date) || { steps: '', activeKcal: '' };
-    var html = '<div class="hint">安卓端通过 Health Connect 读取步数、活动消耗与体重；网页版可手动填写模拟同步结果。体重选填，填写后会记入当天体重记录。</div>' +
+    var html = '<div class="hint">安卓端通过 Health Connect 读取步数、活动消耗与体重；网页版可手动填写模拟同步结果。体重选填，填写后会记入当天体重记录；步数与活动消耗都填 0 可清除当天记录。</div>' +
       '<div class="form-grid" style="margin-top:10px">' +
       '<div class="field"><label>日期</label><input class="glass-input" id="hc-date" type="date" value="' + esc(state.date) + '"></div>' +
       '<div class="field"><label>步数</label><input class="glass-input" id="hc-steps" type="number" min="0" step="100" value="' + (day.steps || '') + '" placeholder="如 8000"></div>' +
@@ -2971,19 +2982,35 @@ body .sheet.template-sheet .btn-row .mini-btn{padding:5px 10px;font-size:11px}
     return html;
   }
   function addListToPantry(items) {
-    var n = 0;
+    var added = 0, skipped = 0, converted = 0, pantry = repo.pantry();
     (items || []).forEach(function (x) {
       if (!x || !x.name) return;
-      repo.addPantryItem({ name: x.name, amount: x.amount, unit: x.unit, expire: pantryExpireForName(x.name) });
-      n++;
+      var key = C.normIngredientName(x.name);
+      var ex = pantry.filter(function (p) { return C.normIngredientName(p.name) === key; })[0];
+      var expire = pantryExpireForName(x.name);
+      var item = null;
+      if (ex && ex.unit !== x.unit) {
+        if (!(ex.amount > 0)) { skipped++; return; }   // 原库存不限量，无需累加
+        var conv = C.convertAmount(x.name, x.amount, x.unit, ex.unit);
+        if (conv == null) { skipped++; return; }         // 无法换算（如 2 盒牛奶与 g 不同单位），保留原库存不误加
+        item = { name: x.name, amount: conv, unit: ex.unit, expire: expire };
+        converted++;
+      } else {
+        item = { name: x.name, amount: x.amount, unit: x.unit, expire: expire };
+      }
+      repo.addPantryItem(item);
+      pantry = repo.pantry();
+      added++;
     });
-    return n;
+    return { added: added, skipped: skipped, converted: converted };
   }
 
   /* ---------- 备份提醒 ---------- */
   function backupBannerHtml() {
     if (!repo.backupRemindEnabled()) return '';
-    if (!repo.recordedDates().length && !repo.customDishes().length) return '';
+    var hasData = repo.recordedDates().length || repo.customDishes().length || repo.pantry().length ||
+      repo.favorites().length || Object.keys(repo.weekPlanAll()).length || Object.keys(repo.dishOverrides()).length;
+    if (!hasData) return '';
     var since = repo.backupDaysSince(C.todayStr());
     if (since >= 0 && since < C.BACKUP_REMIND_DAYS) return '';
     var txt = since < 0 ? '还没有导出过备份' : '距上次导出已 ' + since + ' 天';
@@ -3056,7 +3083,8 @@ body .sheet.template-sheet .btn-row .mini-btn{padding:5px 10px;font-size:11px}
     var html = '<div class="hint">粘贴菜名、外卖订单或小票文字，按菜谱库匹配菜名与份数，识别后一键记入当天。</div>' +
       '<textarea class="glass-input recog-text" id="recogText" rows="3" placeholder="例如：红烧肉 x2、宫保鸡丁 1 份、番茄炒蛋&#10;或粘贴整段外卖订单 / 小票文字" aria-label="菜名或小票文字"></textarea>' +
       '<div class="recog-photo-row">' +
-      '<label class="glass-btn recog-photo-btn">📷 拍照 / 选小票照片<input type="file" id="recogPhoto" accept="image/*" capture="environment" hidden></label>' +
+      '<button type="button" class="glass-btn recog-photo-btn" data-act="recog-photo-pick">📷 拍照 / 选小票照片</button>' +
+      '<input type="file" id="recogPhoto" accept="image/*" capture="environment" hidden>' +
       '<button class="glass-btn" data-act="recog-ocr" id="recogOcrBtn" disabled>🔍 识别照片文字</button>' +
       '<span class="hint" id="recogPhotoHint">照片仅在本机预览；识别照片文字首次需联网</span></div>' +
       '<img id="recogPhotoPrev" class="recog-photo" alt="" hidden>' +
@@ -3103,43 +3131,96 @@ body .sheet.template-sheet .btn-row .mini-btn{padding:5px 10px;font-size:11px}
     renderRecognizeResult();
     if (!recogState.result.items.length) toast('没有匹配到菜谱，请检查菜名');
   }
-  function loadExternalScript(src) {
+  var OCR_CDNS = [
+    'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js',
+    'https://unpkg.com/tesseract.js@5.1.1/dist/tesseract.min.js',
+    'https://cdn.bootcdn.net/ajax/libs/tesseract.js/5.1.1/tesseract.min.js'
+  ];
+  var ocrLibPromise = null;
+  function loadScriptOnce(src) {
     return new Promise(function (resolve, reject) {
-      var found = document.querySelector('script[data-ocr-lib]');
-      if (found) {
-        if (window.Tesseract) { resolve(); return; }
-        found.addEventListener('load', function () { resolve(); });
-        found.addEventListener('error', function () { reject(new Error('load failed')); });
-        return;
-      }
       var sc = document.createElement('script');
       sc.src = src; sc.async = true; sc.setAttribute('data-ocr-lib', '1');
-      sc.onload = function () { resolve(); };
-      sc.onerror = function () { reject(new Error('load failed')); };
+      var done = false;
+      var timer = setTimeout(function () { fail('load timeout'); }, 20000);
+      function cleanup() { clearTimeout(timer); sc.onload = null; sc.onerror = null; }
+      function fail(reason) {
+        if (done) return; done = true; cleanup();
+        if (sc.parentNode) sc.parentNode.removeChild(sc);
+        reject(new Error(reason || 'load failed'));
+      }
+      sc.onload = function () {
+        if (done) return;
+        if (window.Tesseract && window.Tesseract.recognize) { done = true; cleanup(); resolve(); }
+        else fail('empty lib');
+      };
+      sc.onerror = function () { fail('load failed'); };
       document.head.appendChild(sc);
     });
   }
+  /* 依次尝试多个 CDN；全部失败会清掉失败标签并重置缓存，便于再次点击重试 */
+  function loadExternalScript() {
+    if (window.Tesseract && window.Tesseract.recognize) return Promise.resolve();
+    if (ocrLibPromise) return ocrLibPromise;
+    ocrLibPromise = (function () {
+      var i = 0;
+      function next(lastErr) {
+        if (i >= OCR_CDNS.length) return Promise.reject(lastErr || new Error('ocr lib unavailable'));
+        var url = OCR_CDNS[i++];
+        return loadScriptOnce(url).catch(function (e) { return next(e); });
+      }
+      return next(null);
+    })().catch(function (e) {
+      ocrLibPromise = null;
+      if (document.querySelector('script[data-ocr-lib]')) {
+        Array.prototype.forEach.call(document.querySelectorAll('script[data-ocr-lib]'), function (s) { if (s.parentNode) s.parentNode.removeChild(s); });
+      }
+      throw e;
+    });
+    return ocrLibPromise;
+  }
   function runPhotoOcr() {
     var dataUrl = window.__recogPhotoData;
-    if (!dataUrl) { toast('请先拍照或选择一张小票照片'); return; }
+    if (!dataUrl) { toast('请先拍照或选择一张小票照片'); return Promise.resolve(false); }
+    if (window.__ocrBusy) return Promise.resolve(false);
+    window.__ocrBusy = true;
     var hint = $('#recogPhotoHint'), btn = $('#recogOcrBtn');
     if (btn) btn.disabled = true;
-    if (hint) hint.textContent = '正在加载文字识别组件（首次需联网）…';
-    loadExternalScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js').then(function () {
-      if (!window.Tesseract || !window.Tesseract.recognize) throw new Error('no tesseract');
-      if (hint) hint.textContent = '正在识别照片文字，请稍候…';
-      return window.Tesseract.recognize(dataUrl, 'chi_sim+eng');
+    if (hint) hint.textContent = '正在加载文字识别组件（首次需联网，约 10–30 秒）…';
+    var ocrTimer = null;
+    return loadExternalScript().then(function () {
+      if (hint) hint.textContent = '正在准备识别引擎（首次会下载中文语言包）…';
+      var recognize = window.Tesseract.recognize(dataUrl, 'chi_sim+eng', {
+        logger: function (m) {
+          if (!m || !hint || !m.status) return;
+          var p = typeof m.progress === 'number' ? ' ' + Math.round(m.progress * 100) + '%' : '';
+          if (m.status === 'recognizing text') hint.textContent = '正在识别照片文字' + p + '…';
+          else if (m.status === 'loading language traineddata') hint.textContent = '正在下载中文语言包' + p + '（首次较慢）…';
+          else if (m.status === 'initializing api' || m.status === 'initializing tesseract') hint.textContent = '正在初始化识别引擎…';
+        }
+      });
+      return Promise.race([
+        recognize,
+        new Promise(function (_, rej) { ocrTimer = setTimeout(function () { rej(new Error('ocr timeout')); }, 120000); })
+      ]);
     }).then(function (res) {
       var text = (res && res.data && res.data.text || '').replace(/\n{2,}/g, '\n').trim();
       var ta = $('#recogText');
       if (ta) ta.value = text;
       if (hint) hint.textContent = text ? '已识别并填入上方文本，可校对后点「识别菜名」' : '没有从照片里识别到文字，请手动输入菜名';
-      if (btn) btn.disabled = false;
       if (text) toast('照片文字已识别，可校对后点「识别菜名」'); else toast('没有识别到文字，请手动输入菜名');
-    }).catch(function () {
-      if (hint) hint.textContent = '照片文字识别需联网加载识别组件，当前不可用；请手动输入或粘贴菜名';
-      if (btn) btn.disabled = false;
-      toast('照片识别暂不可用，请手动输入菜名');
+      return !!text;
+    }).catch(function (err) {
+      var msg = err && /timeout/i.test(String(err.message || err)) ? '识别超时' : '识别组件加载失败';
+      if (hint) hint.textContent = '照片文字识别不可用（' + msg + '，需联网）：请检查网络后重试，或手动输入菜名';
+      toast('照片识别暂不可用，请重试或手动输入菜名');
+      return false;
+    }).then(function (ok) {
+      clearTimeout(ocrTimer);
+      window.__ocrBusy = false;
+      var b = $('#recogOcrBtn');
+      if (b) b.disabled = !window.__recogPhotoData;
+      return ok;
     });
   }
 
@@ -3482,8 +3563,12 @@ body .sheet.template-sheet .btn-row .mini-btn{padding:5px 10px;font-size:11px}
         '<div class="d">添加菜品后，这里会给出针对性的饮食建议</div></div>';
       return;
     }
-    var list = C.buildAdvice(es, cat, repo.calorieTarget(), repo.nutrientTargets());
+    var effTarget = repo.effectiveCalorieTarget(state.date);
+    var list = C.buildAdvice(es, cat, effTarget, repo.nutrientTargets());
     var html = '<div class="intro">以下建议依据《中国居民膳食指南》通用原则及你设定的热量目标生成，仅供参考。</div>';
+    if (repo.healthEnabled() && effTarget > repo.calorieTarget()) {
+      html += '<div class="hint health-advice-note">已开启健康同步：热量目标 = 基础 ' + fmt(repo.calorieTarget()) + ' + 活动消耗 ' + fmt(effTarget - repo.calorieTarget()) + ' = ' + fmt(effTarget) + ' kcal</div>';
+    }
     list.forEach(function (a) {
       var cls = a.level === 'WARN' ? 'warn' : (a.level === 'TIP' ? 'tip' : 'good');
       var ic = a.level === 'WARN' ? '⚠️' : (a.level === 'TIP' ? '💡' : '✅');
@@ -4430,10 +4515,16 @@ body .sheet.template-sheet .btn-row .mini-btn{padding:5px 10px;font-size:11px}
     }
     return html;
   }
+  function reportEffectiveTarget(dates) {
+    if (!dates || !dates.length) return repo.calorieTarget();
+    var sum = 0;
+    dates.forEach(function (dt) { sum += repo.effectiveCalorieTarget(dt); });
+    return sum / dates.length;
+  }
   function renderReport() {
     var range = reportRange();
     var dayEntries = range.dates.map(function (dt) { return { date: dt, entries: repo.getDay(dt) }; });
-    var rep = C.periodReport(dayEntries, catalog(), repo.calorieTarget(), repo.nutrientTargets());
+    var rep = C.periodReport(dayEntries, catalog(), Math.round(reportEffectiveTarget(range.dates)), repo.nutrientTargets());
     var html = '<div class="rp-tabs">' +
       '<button class="glass-btn' + (reportState.mode === 'week' ? ' on' : '') + '" data-act="report-mode" data-mode="week">周报</button>' +
       '<button class="glass-btn' + (reportState.mode === 'month' ? ' on' : '') + '" data-act="report-mode" data-mode="month">月报</button></div>' +
@@ -4497,7 +4588,10 @@ body .sheet.template-sheet .btn-row .mini-btn{padding:5px 10px;font-size:11px}
     var opts = {};
     if (shareOpts.shopping) {
       var es = entries(), cat = catalog(), ing = C.aggregatedIngredients(es, cat), pantry = repo.pantry();
-      opts.shopping = ing.filter(function (x) { return !C.pantryCovers(pantry, x.name, x.amount, x.unit); });
+      var checked = repo.shoppingChecked(state.date);
+      opts.shopping = ing.filter(function (x) {
+        return !C.pantryCovers(pantry, x.name, x.amount, x.unit) && checked.indexOf(x.type + '|' + x.name) < 0;
+      });
     }
     if (shareOpts.pantry) opts.pantry = repo.pantry();
     return repo.sharePayload(opts);
@@ -4505,6 +4599,7 @@ body .sheet.template-sheet .btn-row .mini-btn{padding:5px 10px;font-size:11px}
   function openShareCodeGen() {
     renderShareCodeGen();
   }
+  var QR_MAX_CODE = 500;   // 超过约 500 字符二维码模块过密，手机难扫，改为只提示复制分享码
   function renderShareCodeGen() {
     var payload = currentSharePayload();
     var code = C.encodeShareCode(payload);
@@ -4516,14 +4611,16 @@ body .sheet.template-sheet .btn-row .mini-btn{padding:5px 10px;font-size:11px}
       '<button class="mini-btn' + (shareOpts.shopping ? ' on' : '') + '" data-act="share-opt" data-opt="shopping" aria-pressed="' + (shareOpts.shopping ? 'true' : 'false') + '">🛒 带上待买清单</button>' +
       '<button class="mini-btn' + (shareOpts.pantry ? ' on' : '') + '" data-act="share-opt" data-opt="pantry" aria-pressed="' + (shareOpts.pantry ? 'true' : 'false') + '">🧊 带上冰箱库存</button></div>' +
       '<textarea class="glass-input share-code-text" id="shareCodeOut" rows="5" readonly aria-label="分享码">' + esc(code) + '</textarea>';
-    if (code.length <= 1400 && typeof window.qrcode === 'function') {
+    if (code.length <= QR_MAX_CODE && typeof window.qrcode === 'function') {
       try {
         var qr = window.qrcode(0, 'L');
         qr.addData(code);
         qr.make();
-        html += '<div class="qr-wrap"><div class="qr-img">' + qr.createImgTag(3, 4) + '</div>' +
-          '<div class="hint qr-hint">家人用手机扫码（或长按识别）即可导入；内容较多时请直接复制分享码。</div></div>';
+        html += '<div class="qr-wrap"><div class="qr-img">' + qr.createImgTag(4, 4).replace('<img ', '<img alt="分享二维码" ') + '</div>' +
+          '<div class="hint qr-hint">家人用手机扫码（或长按识别）即可导入；二维码按屏幕尺寸放大显示，扫不出时请直接复制分享码。</div></div>';
       } catch (e) {}
+    } else if (code.length > QR_MAX_CODE) {
+      html += '<div class="hint qr-hint qr-too-long">分享内容较长（' + code.length + ' 字符），二维码会过于密集难以扫描，已省略二维码；请直接复制上方分享码发给家人。</div>';
     }
     html += '<div class="btn-row"><button class="glass-btn" data-act="share-code-copy">📋 复制分享码</button>' +
       '<button class="glass-btn" data-act="close-sheet">关闭</button></div>';
@@ -4532,38 +4629,68 @@ body .sheet.template-sheet .btn-row .mini-btn{padding:5px 10px;font-size:11px}
   function openShareCodeImport() {
     var html = '<div class="hint">把家人发来的分享码粘贴到下面，或选择二维码图片识别。导入会合并到本机：自定义菜按编号更新或新增，菜单计划只补充本机没有的日期或餐次，采购清单与冰箱库存只补缺不覆盖。</div>' +
       '<textarea class="glass-input share-code-text" id="shareCodeIn" rows="5" placeholder="粘贴分享码（以 SR1- 开头）" aria-label="粘贴分享码"></textarea>' +
-      '<div class="filter-row share-opts"><label class="glass-btn recog-photo-btn">📷 选择分享二维码图片<input type="file" id="shareQrFile" accept="image/*" hidden></label>' +
-      '<span class="hint qr-hint" id="shareQrHint">支持长按保存的二维码图片（部分浏览器支持识别）</span></div>' +
+      '<div class="filter-row share-opts"><button type="button" class="glass-btn recog-photo-btn" data-act="share-qr-pick">📷 选择分享二维码图片</button>' +
+      '<input type="file" id="shareQrFile" accept="image/*" hidden>' +
+      '<span class="hint qr-hint" id="shareQrHint">支持二维码图片识别（离线解码），也可直接粘贴分享码</span></div>' +
       '<div class="btn-row"><button class="glass-btn" data-act="share-code-do-import">解析并导入</button>' +
       '<button class="glass-btn" data-act="close-sheet">取消</button></div>';
     openSheet('导入分享码', html, null, 'share-code-sheet');
   }
-  function scanQrFile(file) {
-    if (!file) return;
-    var hint = $('#shareQrHint');
-    if (typeof window.BarcodeDetector !== 'function') {
-      if (hint) hint.textContent = '当前浏览器不支持图片扫码，请改用复制粘贴分享码';
-      toast('当前浏览器不支持扫码，请粘贴分享码');
-      return;
-    }
-    if (hint) hint.textContent = '正在识别二维码…';
-    createImageBitmap(file).then(function (bmp) {
-      var det = new window.BarcodeDetector({ formats: ['qr_code'] });
-      return det.detect(bmp);
-    }).then(function (codes) {
-      if (!codes || !codes.length) {
-        if (hint) hint.textContent = '没有从图片里识别到二维码，请靠近拍摄或直接粘贴分享码';
-        toast('没有识别到二维码');
-        return;
+  /* 离线二维码解码：先尝试浏览器原生 BarcodeDetector，不可用或失败时用内联 jsQR 解码图片像素 */
+  function decodeQrByJsQR(blob) {
+    return new Promise(function (resolve, reject) {
+      if (typeof window.jsQR !== 'function') { reject(new Error('no-jsqr')); return; }
+      function decodeSource(source) {
+        try {
+          var w = source.width || source.naturalWidth, h = source.height || source.naturalHeight;
+          if (!w || !h) { reject(new Error('bad image')); return; }
+          var MAX = 1024, scale = Math.min(1, MAX / Math.max(w, h));
+          var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+          var cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
+          var ctx = cv.getContext('2d', { willReadFrequently: true });
+          ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cw, ch);
+          ctx.drawImage(source, 0, 0, cw, ch);
+          var img = ctx.getImageData(0, 0, cw, ch);
+          var hit = window.jsQR(img.data, cw, ch, { inversionAttempts: 'attemptBoth' });
+          if (hit && hit.data) resolve(String(hit.data)); else reject(new Error('not found'));
+        } catch (e) { reject(e); }
+        finally { if (source && typeof source.close === 'function') { try { source.close(); } catch (e2) {} } }
       }
-      var val = (codes[0].rawValue || '').trim();
+      function viaImg() {
+        var url = URL.createObjectURL(blob), im = new Image();
+        im.onload = function () { decodeSource(im); URL.revokeObjectURL(url); };
+        im.onerror = function () { URL.revokeObjectURL(url); reject(new Error('image load failed')); };
+        im.src = url;
+      }
+      if (typeof createImageBitmap === 'function') createImageBitmap(blob).then(decodeSource).catch(viaImg);
+      else viaImg();
+    });
+  }
+  function scanQrFile(file) {
+    if (!file) return Promise.resolve(false);
+    var hint = $('#shareQrHint');
+    if (hint) hint.textContent = '正在识别二维码…';
+    var nativeTry = (typeof window.BarcodeDetector === 'function' && typeof createImageBitmap === 'function')
+      ? createImageBitmap(file).then(function (bmp) {
+        return new window.BarcodeDetector({ formats: ['qr_code'] }).detect(bmp).then(function (codes) {
+          try { bmp.close(); } catch (e) {}
+          if (codes && codes.length && codes[0].rawValue) return String(codes[0].rawValue);
+          throw new Error('not found');
+        });
+      })
+      : Promise.reject(new Error('no native'));
+    return nativeTry.catch(function () { return decodeQrByJsQR(file); }).then(function (val) {
+      val = String(val || '').trim();
+      if (!val) throw new Error('empty');
       var ta = $('#shareCodeIn');
       if (ta) ta.value = val;
-      if (hint) hint.textContent = '二维码已识别，点「解析并导入」即可';
+      if (hint) hint.textContent = '二维码已识别（' + val.length + ' 字符），点「解析并导入」即可';
       toast('二维码已识别');
+      return true;
     }).catch(function () {
-      if (hint) hint.textContent = '二维码识别失败，请直接粘贴分享码';
-      toast('二维码识别失败');
+      if (hint) hint.textContent = '没有从图片里识别到二维码：请换一张清晰、完整的二维码图片，或直接粘贴分享码';
+      toast('没有识别到二维码，请粘贴分享码');
+      return false;
     });
   }
 
@@ -4694,7 +4821,7 @@ body .sheet.template-sheet .btn-row .mini-btn{padding:5px 10px;font-size:11px}
     var targetDate = whatEatTargetDate();
     var cat = catalog();
     var used = C.totalNutrition(repo.getDay(targetDate), cat).calories;
-    var remaining = Math.round(repo.calorieTarget() - used);
+    var remaining = Math.round(repo.effectiveCalorieTarget(targetDate) - used);
     var items = C.recommendDishes(cat, whatEatState.meal, {
       remaining: remaining > 0 ? remaining : null,
       exclude: whatEatState.exclude,
@@ -4712,7 +4839,7 @@ body .sheet.template-sheet .btn-row .mini-btn{padding:5px 10px;font-size:11px}
     var mt = C.mealFrom(whatEatState.meal);
     var cat = catalog();
     var html = '<div class="we-head">' + esc(C.formatDate(targetDate)) + ' · ' + mt.emoji + ' ' + mt.label +
-      ' · 当天还剩 <b>' + fmt(Math.max(0, whatEatState.remaining)) + ' kcal</b>（目标 ' + fmt(repo.calorieTarget()) +
+      ' · 当天还剩 <b>' + fmt(Math.max(0, whatEatState.remaining)) + ' kcal</b>（目标 ' + fmt(repo.effectiveCalorieTarget(targetDate)) +
       ' kcal）<br>按剩余热量、餐次和冰箱库存挑选，点「＋ 记一份」直接记入；不满意可换一批。</div>' +
       '<div class="we-meals">';
     C.MEALS.forEach(function (m) {
@@ -5568,15 +5695,23 @@ body .sheet.template-sheet .btn-row .mini-btn{padding:5px 10px;font-size:11px}
           var pv = parseFloat(($('#priceValue') || {}).value);
           if (!nm) { toast('请输入食材名称'); return; }
           if (!isFinite(pv) || pv <= 0) { toast('请输入大于 0 的单价'); return; }
-          repo.setIngredientPrice(nm, pv);
+          if (pv > 10000) { toast('单价过高，请检查单位（需不超过 10000）'); return; }
+          var unit = ingredientUnitOf(nm);
+          repo.setIngredientPrice(nm, pv, unit);
           renderAll();
-          toast('已保存「' + nm + '」单价 ¥' + pv);
+          toast('已保存「' + nm + '」单价 ¥' + (Math.round(pv * 100) / 100) + '（' + C.priceUnitLabel(unit) + '）');
         })();
         break;
       case 'price-remove':
         repo.setIngredientPrice(el.getAttribute('data-name'), 0);
         renderAll(); toast('已移除单价'); break;
       case 'open-recognize': openRecognize(); break;
+      case 'recog-photo-pick':
+        (function () { var f = $('#recogPhoto'); if (f) { f.value = ''; f.click(); } })();
+        break;
+      case 'share-qr-pick':
+        (function () { var f = $('#shareQrFile'); if (f) { f.value = ''; f.click(); } })();
+        break;
       case 'recog-parse': parseRecognize(); break;
       case 'recog-ocr': runPhotoOcr(); break;
       case 'recog-meal':
@@ -5622,18 +5757,33 @@ body .sheet.template-sheet .btn-row .mini-btn{padding:5px 10px;font-size:11px}
       case 'health-save':
         (function () {
           var dt = ($('#hc-date') || {}).value || state.date;
-          var steps = parseFloat(($('#hc-steps') || {}).value);
-          var active = parseFloat(($('#hc-active') || {}).value);
-          var wt = parseFloat(($('#hc-weight') || {}).value);
-          if ((!isFinite(steps) || steps <= 0) && (!isFinite(active) || active <= 0)) { toast('请至少填写步数或活动消耗'); return; }
+          var stepsRaw = String((($('#hc-steps') || {}).value) == null ? '' : $('#hc-steps').value).trim();
+          var activeRaw = String((($('#hc-active') || {}).value) == null ? '' : $('#hc-active').value).trim();
+          var wtRaw = String((($('#hc-weight') || {}).value) == null ? '' : $('#hc-weight').value).trim();
+          var steps = stepsRaw === '' ? 0 : parseFloat(stepsRaw);
+          var active = activeRaw === '' ? 0 : parseFloat(activeRaw);
+          var wt = wtRaw === '' ? NaN : parseFloat(wtRaw);
+          if (stepsRaw !== '' && (!isFinite(steps) || steps < 0)) { toast('步数需为不小于 0 的数字'); return; }
+          if (activeRaw !== '' && (!isFinite(active) || active < 0)) { toast('活动消耗需为不小于 0 的数字'); return; }
+          if (wtRaw !== '' && (!isFinite(wt) || wt < 20 || wt > 400)) { toast('体重需在 20–400 kg 之间'); return; }
+          var hasHealth = steps > 0 || active > 0;
+          var hasWt = wtRaw !== '' && isFinite(wt);
+          if (!hasHealth && !hasWt) {
+            if (stepsRaw !== '' || activeRaw !== '') {
+              if (!C.isDateKey(dt)) { toast('日期格式不正确'); return; }
+              repo.saveHealthDay(dt, { steps: 0, activeKcal: 0 });
+              renderAll(); closeSheet();
+              toast('已清除 ' + C.formatDate(dt) + ' 的健康数据');
+              return;
+            }
+            toast('请至少填写步数或活动消耗'); return;
+          }
           if (!C.isDateKey(dt)) { toast('日期格式不正确'); return; }
-          if (isFinite(wt) && (wt < 20 || wt > 400)) { toast('体重需在 20–400 kg 之间'); return; }
           repo.saveHealthDay(dt, { steps: steps, activeKcal: active });
           var wtMsg = '';
-          if (isFinite(wt)) { repo.addWeight(dt, wt); wtMsg = '，并记录体重 ' + wt + ' kg'; }
+          if (hasWt) { repo.addWeight(dt, wt); wtMsg = '，并记录体重 ' + wt + ' kg'; }
           renderAll(); closeSheet();
-          toast('已同步 ' + C.formatDate(dt) + ' 健康数据（' + (isFinite(steps) && steps > 0 ? Math.round(steps) + ' 步' : '0 步') + ' · ' +
-            (isFinite(active) && active > 0 ? Math.round(active) + ' kcal' : '0 kcal') + '）' + wtMsg);
+          toast('已同步 ' + C.formatDate(dt) + ' 健康数据（' + (hasHealth ? (steps > 0 ? Math.round(steps) + ' 步' : '0 步') + ' · ' + (active > 0 ? Math.round(active) + ' kcal' : '0 kcal') : '已清除步数/消耗') + '）' + wtMsg);
         })();
         break;
       case 'backup-remind-toggle':
@@ -5648,8 +5798,9 @@ body .sheet.template-sheet .btn-row .mini-btn{padding:5px 10px;font-size:11px}
           var list = repo.familyShopping();
           if (!list.length) { toast('清单为空'); return; }
           openConfirm('全部入库到冰箱', '将把家人分享的 ' + list.length + ' 项食材按清单用量加入冰箱库存。', function () {
-            var n = addListToPantry(list);
-            repo.clearFamilyShopping(); renderAll(); toast('已入库 ' + n + ' 项到冰箱库存');
+            var r = addListToPantry(list);
+            repo.clearFamilyShopping(); renderAll();
+            toast('已入库 ' + r.added + ' 项到冰箱库存' + (r.converted ? '（' + r.converted + ' 项按食材单位换算合并）' : '') + (r.skipped ? '（' + r.skipped + ' 项单位不同，已保留原库存）' : ''));
           }, '确认入库', '入库后可随时在管理页调整数量或移除');
         })();
         break;
@@ -5665,10 +5816,11 @@ body .sheet.template-sheet .btn-row .mini-btn{padding:5px 10px;font-size:11px}
           if (!picking.length) { toast('没有可入库的已备食材'); return; }
           openConfirm('已买入库', '将把已勾选的 ' + picking.length + ' 项食材按清单用量加入冰箱库存' +
             (picking.length <= 6 ? '：' + picking.map(function (x) { return x.name + ' ' + C.amountText(x); }).join('、') : '') + '。', function () {
-            var n = addListToPantry(picking);
+            var r = addListToPantry(picking);
             var keys = picking.map(function (x) { return x.type + '|' + x.name; });
             repo.setShoppingChecked(state.date, checked.filter(function (k) { return keys.indexOf(k) < 0; }));
-            renderAll(); toast('已将 ' + n + ' 项食材入库到冰箱库存');
+            renderAll();
+            toast('已将 ' + r.added + ' 项食材入库到冰箱库存' + (r.converted ? '（' + r.converted + ' 项按食材单位换算合并）' : '') + (r.skipped ? '（' + r.skipped + ' 项单位不同，已保留原库存）' : ''));
           }, '确认入库', '入库后可随时在管理页调整数量或移除');
         })();
         break;
@@ -5732,6 +5884,12 @@ body .sheet.template-sheet .btn-row .mini-btn{padding:5px 10px;font-size:11px}
     if (e.target.id === 'ingSearch') { state.ingQ = e.target.value; fillIngredientList(); return; }
     if (e.target.id === 'dishLibSearch') { state.dishQ = e.target.value; fillDishManager(); return; }
     if (e.target.id === 'planDishSearch') { planState.q = e.target.value; fillPlanPickList(); return; }
+    if (e.target.id === 'priceName') {
+      var pnm = String(e.target.value || '').trim();
+      var ph = $('#priceHint');
+      if (ph) ph.textContent = pnm ? ('将按 ' + C.priceUnitLabel(ingredientUnitOf(pnm)) + ' 保存「' + pnm + '」') : '输入食材名后显示计价单位';
+      return;
+    }
     if (['reco-age', 'reco-height', 'reco-weight'].indexOf(e.target.id) < 0) return;
     clearTimeout(window.__recoTimer);
     window.__recoTimer = setTimeout(calcReco, 300);
@@ -5786,7 +5944,7 @@ body .sheet.template-sheet .btn-row .mini-btn{padding:5px 10px;font-size:11px}
   SHARE.load();
   renderAll();
   SHARE.autoJoin();
-  window.__recipeApp = { state: state, repo: repo, recoState: recoState, copyState: copyState, whatEatState: whatEatState, recogState: recogState, trendState: trendState, shareOpts: shareOpts, tplState: tplState, renderAll: renderAll, renderManage: renderManage, renderSettings: renderSettings, renderWhatEat: renderWhatEat, renderWeekShop: renderWeekShop, closeSheet: closeSheet, SHARE: SHARE, getTheme: getTheme, applyTheme: applyTheme };
+  window.__recipeApp = { state: state, repo: repo, recoState: recoState, copyState: copyState, whatEatState: whatEatState, recogState: recogState, trendState: trendState, shareOpts: shareOpts, tplState: tplState, renderAll: renderAll, renderManage: renderManage, renderSettings: renderSettings, renderWhatEat: renderWhatEat, renderWeekShop: renderWeekShop, closeSheet: closeSheet, SHARE: SHARE, getTheme: getTheme, applyTheme: applyTheme, scanQrFile: scanQrFile };
 })();
 </script>
 </body>

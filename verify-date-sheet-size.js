@@ -63,7 +63,7 @@ async function main() {
 
   // 手机视口：430 × 844
   await send('Emulation.setDeviceMetricsOverride', { width: 430, height: 844, deviceScaleFactor: 2, mobile: true });
-  await send('Page.navigate', { url: 'http://127.0.0.1:8733/preview-v0.0.0.06.html' });
+  await send('Page.navigate', { url: 'http://127.0.0.1:8733/preview-v0.0.0.07.html' });
   await sleep(900);
   await evalJs('localStorage.clear()');
   await send('Page.reload');

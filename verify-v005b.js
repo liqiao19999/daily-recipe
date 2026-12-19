@@ -1,5 +1,5 @@
-/* v0.0.0.06 补充修订验收：所有弹层一屏显示（版本号保持 v0.0.0.06 不变）
- *   1) 版本未变：VERSION / 页面标题 / 核心 APP_VERSION 仍为 v0.0.0.06
+/* v0.0.0.07 补充修订验收：所有弹层一屏显示（版本号保持 v0.0.0.07 不变）
+ *   1) 版本未变：VERSION / 页面标题 / 核心 APP_VERSION 仍为 v0.0.0.07
  *   2) 弹层骨架：openSheet 统一产出 .sheet-head + .sheet-body，外框固定不滚动
  *   3) 多视口（430×900 / 430×740 / 430×667）逐个打开全部 20 个弹层：
  *      外框完整落在视口内、无越界、无整层滚动、标题与关闭按钮可见、无横向溢出
@@ -17,10 +17,10 @@ function ok(cond, label, extra) {
 }
 
 console.log('\n▸ 版本与静态检查（版本号保持不变）');
-ok(fs.readFileSync('VERSION', 'utf8').trim() === '0.0.0.06', 'VERSION 保持 0.0.0.06');
-ok(C.APP_VERSION === 'v0.0.0.06', '核心 APP_VERSION 保持 v0.0.0.06', C.APP_VERSION);
-var htmlSrc = fs.readFileSync('preview-v0.0.0.06.html', 'utf8');
-ok(htmlSrc.indexOf('每日食谱 v0.0.0.06') >= 0, '构建产物标题版本为 v0.0.0.06');
+ok(fs.readFileSync('VERSION', 'utf8').trim() === '0.0.0.07', 'VERSION 保持 0.0.0.07');
+ok(C.APP_VERSION === 'v0.0.0.07', '核心 APP_VERSION 保持 v0.0.0.07', C.APP_VERSION);
+var htmlSrc = fs.readFileSync('preview-v0.0.0.07.html', 'utf8');
+ok(htmlSrc.indexOf('每日食谱 v0.0.0.07') >= 0, '构建产物标题版本为 v0.0.0.07');
 ok(htmlSrc.indexOf('class="sheet-body"') >= 0 && htmlSrc.indexOf('.sheet-body{') >= 0, '弹层采用统一的 .sheet-body 滚动区结构');
 ok(/\.sheet\{[^}]*max-height:92vh/.test(htmlSrc) && /\.sheet\{[^}]*overflow:hidden/.test(htmlSrc), '弹层外框最大 92vh 且不整层滚动');
 ['add-sheet', 'week-sheet', 'we-sheet', 'ing-sheet', 'dish-sheet', 'detail-sheet', 'editor-sheet', 'reco-sheet'].forEach(function (cls) {
@@ -90,7 +90,7 @@ ok(/\.sheet\{[^}]*max-height:92vh/.test(htmlSrc) && /\.sheet\{[^}]*overflow:hidd
 
   async function resetViewport(w, h) {
     await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 2, mobile: true });
-    await send('Page.navigate', { url: 'http://127.0.0.1:8733/preview-v0.0.0.06.html' });
+    await send('Page.navigate', { url: 'http://127.0.0.1:8733/preview-v0.0.0.07.html' });
     await sleep(1200);
     await ev('localStorage.clear();location.reload()');
     await sleep(1300);

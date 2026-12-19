@@ -1,4 +1,4 @@
-/* v0.0.0.06 新功能验收：
+/* v0.0.0.07 新功能验收：
  *   1) 「今天吃什么」随机推荐（餐次适配 + 剩余热量 + 库存优先 + 换一批）
  *   2) 按周汇总采购清单（多日食材合并、已备/库存排除、复制）
  *   3) 冰箱库存（家里有什么：管理 + 采购清单标已有 + 推荐优先）
@@ -20,7 +20,7 @@ function fresh() {
 
 /* ================= 一、核心纯逻辑 ================= */
 console.log('\n▸ 版本与接口');
-ok(C.APP_VERSION === 'v0.0.0.06', '核心版本为 v0.0.0.06', C.APP_VERSION);
+ok(C.APP_VERSION === 'v0.0.0.07', '核心版本为 v0.0.0.07', C.APP_VERSION);
 ['normalizeNutrientTargets', 'nutrientScore', 'heatLevel', 'normalizePantryList', 'pantryCovers', 'pantryHas',
   'aggregateIngredientsRange', 'recommendDishes', 'DEFAULT_NUTRIENT_TARGETS'].forEach(function (fn) {
   ok(typeof C[fn] !== 'undefined', '核心导出 ' + fn);
@@ -200,12 +200,12 @@ async function main() {
   await send('Runtime.enable'); await send('Page.enable');
   await send('Page.bringToFront');
   await send('Emulation.setDeviceMetricsOverride', { width: 430, height: 900, deviceScaleFactor: 2, mobile: true });
-  await send('Page.navigate', { url: 'http://127.0.0.1:8733/preview-v0.0.0.06.html' });
+  await send('Page.navigate', { url: 'http://127.0.0.1:8733/preview-v0.0.0.07.html' });
   await sleep(1400);
   await ev('localStorage.clear();location.reload()');
   await sleep(1500);
   await ready();
-  ok((await ev('document.title')).indexOf('v0.0.0.06') >= 0, '页面标题版本号为 v0.0.0.06', await ev('document.title'));
+  ok((await ev('document.title')).indexOf('v0.0.0.07') >= 0, '页面标题版本号为 v0.0.0.07', await ev('document.title'));
 
   /* ---------- 统计页：时间线 / 评分 / 热力图 ---------- */
   console.log('\n▸ 统计页：进食时间线 + 营养评分 + 热力图');

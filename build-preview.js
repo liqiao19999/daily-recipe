@@ -37,6 +37,12 @@ var qrLib = fs.existsSync(qrPath) ? fs.readFileSync(qrPath, 'utf8').replace(/<\/
 if (tpl.indexOf('/*__QRCODE__*/') >= 0) {
   tpl = tpl.replace('/*__QRCODE__*/', function () { return qrLib; });
 }
+// 内联二维码解码库（vendor/jsqr.js，jsQR 1.4.0，Apache-2.0），用于图片扫码兜底（桌面端无 BarcodeDetector 时）
+var jsqrPath = path.join(dir, 'vendor', 'jsqr.js');
+var jsqrLib = fs.existsSync(jsqrPath) ? fs.readFileSync(jsqrPath, 'utf8').replace(/<\/script>/gi, '<\\/script>') : '';
+if (tpl.indexOf('/*__JSQR__*/') >= 0) {
+  tpl = tpl.replace('/*__JSQR__*/', function () { return jsqrLib; });
+}
 // 防止 core 中出现 </script> 破坏内联（本 core 不含，但做防御）
 var safeCore = core.replace(/<\/script>/gi, '<\\/script>');
 var out = tpl.replace('/*__RECIPE_CORE__*/', safeCore);

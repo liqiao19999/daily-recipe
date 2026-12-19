@@ -153,11 +153,38 @@
 - 回归：`test-recipe-core` 642/642、`test-ui-browser` 118/118、`verify-v002` 149/149、`verify-v003` 30/30、`verify-v003b` 89/89、`verify-v004` 131/131、`verify-v005` 56/56、`verify-v005b` 444/444、`verify-v005c` 588/588、`verify-themes` 77/77、`verify-glass` 26/26、`verify-doodle` 31/31、`verify-share-panel` 18/18、`verify-add-date` 46/46、`verify-date-sheet-size` 32/32。
 - 改动文件：`recipe-core.js`、`preview.template.html`、`build-preview.js`、`serve.js`、`vendor/qrcode.js`、新增 `verify-v006.js`、旧验收脚本（版本断言 / 预览文件名）、构建产物（`preview-v0.0.0.06.html`、`index.html`、`web/index.html`）、`VERSION`、`app/build.gradle`、`README.md`、`CHANGELOG.md`、`versions/v0.0.0.06/` 快照与 zip。
 
+## v0.0.0.07 · 2026-12-19（已保存 ✅）
+
+完善清单 9 项一次落地：单价按单位记录与换算、识餐同义词与空白容错、OCR 多 CDN 兜底与超时重试、健康同步统一有效热量目标 / 填 0 清除 / 仅体重、分享二维码 500 字符上限与放大显示、待买清单排除已备、jsQR 离线扫码、家人清单入库按单位换算合并、备份提醒扩展数据判定、趋势图 3 档刻度与数据点提示、选图入口无障碍按钮化。版本号按规则递增到 **v0.0.0.07**。
+
+**完善与修复**
+- **单价按单位记录与换算**：`ingredientUnitOf(name)` 按菜谱库中最常见单位确定计价单位（并列优先 g→ml）；单价保存时同时记录 `unit`；`pricePanelHtml` 输入食材名后即时提示「将按 元/500g 保存…」；单价 > 10000 拒绝并提示检查单位；`ingredientCost` 对旧数据（无 `unit`）保持原公式，单价单位与用量单位不同时经 `pricePerGram` + `unitToGrams` 换算（大虾 30 元/只 → 200g = 300 元；蛋清 1 元/个 → 100g ≈ 3.03 元）。
+- **识餐同义词与空白容错**：新增 `RECOG_CANON` 同义词归一（西红柿→番茄、马铃薯/洋芋→土豆、卷心菜/圆白菜→包菜、菜花→花菜、地瓜/番薯→红薯、柿子椒→青椒、鸡胸肉→鸡胸、五花肉→五花、鸡蛋→蛋等）、`normalizeRecogText`（去空白/标点并保留原文下标映射）、`parseServingAfter` 兼容前导标点空白；「西红柿炒鸡蛋 2份」「番茄炒鸡蛋x2」「红烧 肉 x2」「拔丝地瓜」「手撕圆白菜」均能正确匹配，同义词菜名不再进「未匹配」。
+- **OCR 兜底**：`loadExternalScript()` 多 CDN 依次回退（jsdelivr / unpkg / bootcdn），单源 20s 超时并清理失败标签；`runPhotoOcr()` 防重入、显示初始化 / 下载语言包 / 识别进度百分比、120s 超时，失败提示「识别不可用（超时/加载失败）请重试或手输」，结束后按是否有照片恢复按钮。
+- **有效热量目标统一**：缺口卡、饮食建议、今天吃什么、周期报告统一使用 `repo.effectiveCalorieTarget(date)`（开启健康同步时 = 基础目标 + 活动消耗）；建议页开启同步时显示「已开启健康同步：热量目标 = 基础 X + 活动消耗 Y = Z kcal」；周期报告按各天有效目标平均值计算。
+- **健康数据填写**：步数 / 活动消耗须为 ≥0 数字，体重 20–400；允许只填体重单独保存；步数与活动消耗都填 0（或均清空后保存）→ 校验通过后删除当天记录并提示「已清除 X 的健康数据」；三项都空提示至少填写一项。
+- **分享二维码修正**：`renderShareCodeGen()` 内容超过 500 字符不生成二维码，改为提示「分享内容较长（N 字符）…请直接复制上方分享码发给家人」；二维码模块 4px + 边距 4，`.qr-img img` 不再写死 96px（`min-width:148px` + `image-rendering:pixelated`），加 `alt="分享二维码"`；生成带待买清单时排除本机当天已勾选「已备」或冰箱已有的项。
+- **离线扫码**：新增 `vendor/jsqr.js`（jsQR 1.4.0，Apache-2.0，构建时内联）作 `BarcodeDetector` 不可用时的兜底；`scanQrFile(file)` 先将图片缩放到最长边 ≤1024 再 `jsQR(..., {inversionAttempts:'attemptBoth'})`，识别成功回填分享码并提示，失败给出可操作的失败提示；`window.__recipeApp.scanQrFile` 可测。
+- **家人清单 / 采购入库单位换算**：`addListToPantry` 冰箱已有同名食材且单位不同时，用 `convertAmount` 换算到已有单位合并（不会误加）；无法换算（如“牛奶”盒 ↔ ml 异名单位混用）或原库存不限量则保留原库存并跳过，toast 分别提示入库 / 换算合并 / 保留原库存项数。
+- **备份提醒数据判定扩展**：除进食记录外，自定义菜品、冰箱库存、常吃收藏、一周计划、菜品改动任一有数据也会出现备份提醒。
+- **趋势图刻度与提示**：纵轴改为 1/1.5/2/2.5/3/4/5/6/8/10 × 10^k 整洁刻度 + 3 档横向网格与刻度文字；数据点带 `<title>MM-DD 指标值 单位</title>` 提示；指标 / 范围按钮加 `aria-pressed`；X 轴 7 天显示首尾、30 天显示首中尾日期。
+- **无障碍与选图入口**：识餐照片与分享二维码图片选择改为 `<button type="button">` 触发隐藏 `<input type="file">`（保留原 input id，支持重复选择同一文件）；分享二维码补充 `alt`。
+
+**数据与兼容**
+- 新增 `vendor/jsqr.js`；`build-preview.js` 新增 `/*__JSQR__*/` 注入占位（紧随 `/*__QRCODE__*/`）。
+- `recipe-core.js` 新增 / 改写：`MASS_UNITS / VOLUME_UNITS / COUNT_UNITS`、`unitOf`、`unitToGrams`、`gramsToUnit`、`convertAmount`、`ingredientUnitForName`、`pricePerGram`、`RECOG_CANON`、`RECOG_SKIP`、`normalizeRecogText`、`recogCanonName`；`priceUnitLabel / setIngredientPrice / ingredientCost / matchDishesFromText / parseServingAfter` 兼容升级；旧单价数据（无 `unit`）仍按原逻辑计费。
+- 旧验收脚本（v002 / v003 / v003b / v004 / v005 / v005b / v005c / v006 及 themes 等）版本断言与预览文件名同步为 `0.0.0.07`；`serve.js`、`test-ui-browser.js` 预览文件名同步。
+
+**验收（全部实际运行通过）**
+- 新增 `verify-v007.js`：**112 / 112**（版本与静态检查 + 单位换算 / 成本 / 识餐同义词核心 + 单价提示 / OCR mock / 健康目标 / 二维码 / jsQR 离线扫码 / 入库换算 / 趋势图浏览器端到端 + 小屏 360×640 / 320×568 五标签页与 6 个新弹层检查 + 无 JS 异常）
+- 回归：`test-recipe-core` 642/642、`test-ui-browser` 118/118、`verify-v002` 149/149、`verify-v003` 30/30、`verify-v003b` 89/89、`verify-v004` 131/131、`verify-v005` 56/56、`verify-v005b` 444/444、`verify-v005c` 588/588、`verify-v006` 535/535、`verify-themes` 77/77、`verify-glass` 26/26、`verify-doodle` 31/31、`verify-share-panel` 18/18、`verify-add-date` 46/46、`verify-date-sheet-size` 32/32。
+- 改动文件：`recipe-core.js`、`preview.template.html`、`build-preview.js`、`serve.js`、`vendor/jsqr.js`、新增 `verify-v007.js`、旧验收脚本（版本断言 / 预览文件名）、构建产物（`preview-v0.0.0.07.html`、`index.html`、`web/index.html`）、`VERSION`、`app/build.gradle`、`README.md`、`CHANGELOG.md`、`versions/v0.0.0.07/` 快照与 zip。线上共享版仍为 v0.0.0.05，需另行发布 `web/`。
+
 <!-- 新版本写在这里 -->
 
 # 版本记录
 
-> 当前已保存版本：**v0.0.0.06**
+> 当前已保存版本：**v0.0.0.07**
 > 规则：v0.0.0.01 之后，**每次修改（功能 / 样式 / 修复）都新增一个版本号**（末位 +1：v0.0.0.02、v0.0.0.03……），先改版本号再改代码。
 
 ## 版本号怎么加
