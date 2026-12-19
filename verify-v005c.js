@@ -536,7 +536,7 @@ var MEASURE = "(function(){var s=document.querySelector('#sheet');if(!s||!s.offs
    * 13. 新弹层 × 3 视口 × 4 主题 一屏检查
    * ============================================================ */
   var VIEWS = [[430, 900], [430, 740], [430, 667]];
-  var THEMES = ['glass', 'doodle', 'korean', 'cute'];
+  var THEMES = ['glass', 'memphis', 'korean', 'cute'];
   for (var vi = 0; vi < VIEWS.length; vi++) {
     for (var ti = 0; ti < THEMES.length; ti++) {
       var w = VIEWS[vi][0], h = VIEWS[vi][1], th = THEMES[ti];

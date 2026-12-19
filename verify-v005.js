@@ -189,7 +189,7 @@ async function main() {
   console.log('\n▸ 四主题管理页适配');
   await ev("window.__recipeApp.repo.addPantryItem({name:'鸡蛋',amount:3,unit:'个'});window.__recipeApp.renderAll();");
   var themes = [
-    { key: 'glass', cls: '' }, { key: 'doodle', cls: 'theme-doodle' },
+    { key: 'glass', cls: '' }, { key: 'memphis', cls: 'theme-memphis' },
     { key: 'korean', cls: 'theme-korean' }, { key: 'cute', cls: 'theme-cute' }
   ];
   for (var i = 0; i < themes.length; i++) {

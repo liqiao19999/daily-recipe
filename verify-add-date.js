@@ -165,7 +165,7 @@ async function main() {
   await click('[data-act=add]');
   await sleep(300);
   var styles = {};
-  var themes = ['glass', 'doodle', 'korean', 'cute'];
+  var themes = ['glass', 'soft', 'memphis', 'korean', 'cute'];
   for (var i = 0; i < themes.length; i++) {
     await ev('window.__recipeApp.applyTheme("' + themes[i] + '", false)');
     await sleep(600);
@@ -174,11 +174,13 @@ async function main() {
       bg: await css('.add-date-btn', 'background-color'),
       borderStyle: await css('.add-date-btn', 'border-top-style'),
       borderColor: await css('.add-date-btn', 'border-top-color'),
+      borderWidth: await css('.add-date-btn', 'border-top-width'),
       mainColor: await css('.add-date-btn .adb-main', 'color')
     };
   }
   console.log('    样式:', JSON.stringify(styles));
-  ok(styles.doodle.borderStyle === 'dashed' && styles.doodle.radius === '2px', '涂鸦主题：虚线边框 + 2px 直角');
+  ok(styles.soft.radius === '16px' && styles.soft.bg === 'rgb(255, 255, 255)' && styles.soft.borderStyle === 'none' && styles.soft.mainColor === 'rgb(31, 41, 55)', '柔和主题：白底 + 16px 圆角 + 无边框 + 深灰文字');
+  ok(styles.memphis.borderStyle === 'solid' && parseFloat(styles.memphis.borderWidth) >= 3 && styles.memphis.radius === '0px' && styles.memphis.borderColor === 'rgb(0, 0, 0)' && styles.memphis.bg === 'rgb(255, 253, 246)', '孟菲斯主题：3px 实线黑边 + 0 圆角 + 暖白底');
   ok(styles.korean.radius === '16px' && styles.korean.bg === 'rgb(255, 255, 255)', '韩式主题：白底 + 16px 圆角');
   ok(styles.cute.radius === '18px' && styles.cute.bg === 'rgb(255, 255, 255)' && styles.cute.borderColor === 'rgb(251, 207, 232)', '可爱主题：白底 + 18px 圆角 + 粉边');
   ok(styles.glass.radius === '16px' && styles.glass.bg !== styles.korean.bg, '玻璃主题：半透明底 + 16px 圆角');

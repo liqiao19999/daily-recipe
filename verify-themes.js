@@ -64,25 +64,35 @@ async function main() {
   await sleep(1400);
   await ready();
 
-  console.log('\n▸ 顶栏按钮四主题循环');
+  console.log('\n▸ 顶栏按钮五主题循环（玻璃 → 柔和 → 孟菲斯 → 韩式 → 可爱 → 玻璃）');
   ok(await ev('window.__recipeApp.getTheme()') === 'glass', '默认 glass');
   await ev("document.querySelector('[data-act=toggle-theme]').click()"); await sleep(300);
-  ok(await ev('window.__recipeApp.getTheme()') === 'doodle', '第 1 次 → doodle');
+  ok(await ev('window.__recipeApp.getTheme()') === 'soft', '第 1 次 → soft');
+  ok(await ev("document.body.classList.contains('theme-soft')") === true, 'body 加上 theme-soft');
+  ok(/柔和界面风/.test(await ev('document.title')), '标题切为柔和界面风');
+  ok(await ev("document.querySelector('meta[name=theme-color]').content") === '#f1f5f9', '主题色 meta #f1f5f9');
   await ev("document.querySelector('[data-act=toggle-theme]').click()"); await sleep(300);
-  ok(await ev('window.__recipeApp.getTheme()') === 'korean', '第 2 次 → korean');
+  ok(await ev('window.__recipeApp.getTheme()') === 'memphis', '第 2 次 → memphis');
+  ok(await ev("document.body.classList.contains('theme-memphis')") === true, 'body 加上 theme-memphis');
+  ok(/孟菲斯风/.test(await ev('document.title')), '标题切为孟菲斯风');
+  ok(await ev("document.querySelector('meta[name=theme-color]').content") === '#fdf6e3', '主题色 meta #fdf6e3');
+  await ev("document.querySelector('[data-act=toggle-theme]').click()"); await sleep(300);
+  ok(await ev('window.__recipeApp.getTheme()') === 'korean', '第 3 次 → korean');
   ok(await ev("document.body.classList.contains('theme-korean')") === true, 'body 加上 theme-korean');
   ok(/韩式极简/.test(await ev('document.title')), '标题切为韩式极简');
   ok(await ev("document.querySelector('meta[name=theme-color]').content") === '#faf9f7', '主题色 meta #faf9f7');
   await ev("document.querySelector('[data-act=toggle-theme]').click()"); await sleep(300);
-  ok(await ev('window.__recipeApp.getTheme()') === 'cute', '第 3 次 → cute');
+  ok(await ev('window.__recipeApp.getTheme()') === 'cute', '第 4 次 → cute');
   await ev("document.querySelector('[data-act=toggle-theme]').click()"); await sleep(300);
-  ok(await ev('window.__recipeApp.getTheme()') === 'glass', '第 4 次回到 glass');
+  ok(await ev('window.__recipeApp.getTheme()') === 'glass', '第 5 次回到 glass');
 
-  console.log('\n▸ 设置页四选项');
+  console.log('\n▸ 设置页五选项');
   await ev("document.querySelector('[data-tab=settings]').click()"); await sleep(300);
-  for (var nm of ['glass', 'doodle', 'korean', 'cute']) {
+  for (var nm of ['glass', 'soft', 'memphis', 'korean', 'cute']) {
     ok(await ev("!!document.querySelector('[data-act=set-theme][data-theme=" + nm + "]')") === true, '有 ' + nm + ' 选项');
   }
+  ok(await ev("document.querySelectorAll('#page-settings .theme-pick .glass-btn').length") === 5, '设置页外观风格共 5 个按钮');
+  ok(await ev("!document.querySelector('[data-act=set-theme][data-theme=doodle]')") === true, '旧的涂鸦选项已替换为孟菲斯');
 
   /* ===================== 韩式极简 ===================== */
   console.log('\n▸ 韩式极简视觉规范');
@@ -198,11 +208,16 @@ async function main() {
   ok(await ev("document.body.classList.contains('theme-cute')") === true, '刷新后类保持');
   ok(await ev("!document.body.classList.contains('theme-korean')") === true, '不会残留 korean 类');
 
-  console.log('\n▸ 四主题互不屈辱');
+  console.log('\n▸ 五主题互不残留');
   await setTheme('korean'); await sleep(200);
   ok(await ev("!document.body.classList.contains('theme-cute')") === true, '切到 korean 时清掉 cute 类');
+  await setTheme('memphis'); await sleep(200);
+  ok(await ev("!document.body.classList.contains('theme-korean') && document.body.classList.contains('theme-memphis')") === true, '切到 memphis 时清掉 korean 类');
+  ok(await ev("!document.body.classList.contains('theme-soft')") === true, 'memphis 下无 soft 类');
+  await setTheme('soft'); await sleep(200);
+  ok(await ev("document.body.classList.contains('theme-soft') && !document.body.classList.contains('theme-memphis')") === true, '切到 soft 时清掉 memphis 类');
   await setTheme('glass'); await sleep(200);
-  ok(await ev("!document.body.classList.contains('theme-korean') && !document.body.classList.contains('theme-cute')") === true, '切回 glass 时清掉所有主题类');
+  ok(await ev("!document.body.classList.contains('theme-korean') && !document.body.classList.contains('theme-cute') && !document.body.classList.contains('theme-soft') && !document.body.classList.contains('theme-memphis')") === true, '切回 glass 时清掉所有主题类');
   ok(await css('.datebar', 'border-radius') === '24px', '玻璃拟态回归正常');
 
   console.log('\n▸ 异常检查');

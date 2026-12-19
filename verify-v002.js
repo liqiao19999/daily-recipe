@@ -372,7 +372,7 @@ async function uiTests() {
   console.log('\n▸ 浏览器：四主题下的新组件样式与无溢出');
   await click('[data-tab=recipe]'); await sleep(200);
   for (var i = 0; i < 4; i++) {
-    var th = ['glass', 'doodle', 'korean', 'cute'][i];
+    var th = ['glass', 'memphis', 'korean', 'cute'][i];
     await ev("window.__recipeApp.applyTheme('" + th + "', false)"); await sleep(200);
     await click('[data-act=add]'); await sleep(400);
     var st = await ev("(function(){var c=document.querySelector('#quickRow .quick-chip');var s=document.querySelector('#sheet');var btn=document.querySelector('.pick .fav-btn');if(!c||!s)return null;var cs=getComputedStyle(c);return {bg:cs.backgroundColor,border:cs.borderTopWidth,bodyCls:document.body.className,favColor:btn?getComputedStyle(btn).color:null,overflow:s.scrollWidth>s.clientWidth+1};})()");

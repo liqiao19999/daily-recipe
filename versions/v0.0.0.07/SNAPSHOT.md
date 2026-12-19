@@ -38,6 +38,14 @@
 ## 快照包含
 
 - `preview-v0.0.0.07.html`：自包含单文件
-- `source/`：`VERSION`、`preview.template.html`、`recipe-core.js`、`build-preview.js`、`bump-version.js`、`serve.js`、`sync-kotlin-catalog.js`、`vendor/qrcode.js`、`vendor/jsqr.js`、`verify-v007.js`
+- `source/`：`VERSION`、`preview.template.html`、`recipe-core.js`、`build-preview.js`、`bump-version.js`、`serve.js`、`sync-kotlin-catalog.js`、`vendor/qrcode.js`、`vendor/jsqr.js`、`verify-v007.js`、`verify-memphis.js`、`verify-soft.js`
 - `app-icon/`：`icon-main.svg`、`icon-doodle.svg`
 - `README.md`、`CHANGELOG.md`、`SNAPSHOT.md`
+
+## 补充修订（同日，版本号保持 v0.0.0.07）
+
+- **新增第 5 套主题「柔和界面风」**（`soft` / `body.theme-soft`）：雾灰画布 `#f1f5f9`、云白卡片 24px 圆角无描边 + 彩色柔光阴影、靛蓝 `#6366f1` 主按钮（16px 圆角，hover 上浮 4px / 按下内凹 scale 0.96，300ms）、雾灰输入框聚焦转白 + 4px 外环 + 柔光、圆形图标芯片、500ms 卡片过渡。
+- **手绘涂鸦风（`doodle`）调整为孟菲斯风（`memphis` / `body.theme-memphis`）**：纸白 `#fdf6e3`、4px 纯黑描边、零圆角、6px 硬偏移阴影、珊瑚/蜜黄/电蓝/泡泡糖/薄荷/葡萄紫撞色、卡片几何装饰 hover 反向位移旋转 + 标题硬切、主按钮 hover 硬切蜜黄、按下位移 6px 阴影归零、150ms 过渡。
+- 主题顺序 `glass → soft → memphis → korean → cute`；设置页 5 个按钮（2 列网格末位占满）；旧存储值 `doodle` 自动迁移为 `memphis`；`applyTheme` 清理 `theme-doodle`。
+- 新增验收：`verify-soft.js` **79/79**、`verify-memphis.js` **85/85**（替代 `verify-doodle.js`）；`verify-themes.js` **90/90**；`verify-add-date.js` **47/47**；全部旧回归通过。
+- 说明：`recipe-core.js` 无改动，`VERSION` / `app/build.gradle` 未变（仍为 0.0.0.07）。

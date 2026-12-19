@@ -153,7 +153,7 @@ async function main() {
 
   var gapOther = {};
   for (var ti = 0; ti < 3; ti++) {
-    var th = ['doodle', 'korean', 'cute'][ti];
+    var th = ['memphis', 'korean', 'cute'][ti];
     await ev("window.__recipeApp.closeSheet()"); await sleep(150);
     await ev('window.__recipeApp.applyTheme(' + JSON.stringify(th) + ', true)'); await sleep(450);
     await ev("document.querySelector('[data-tab=recipe]').click()"); await sleep(200);
@@ -275,7 +275,7 @@ async function main() {
 
   console.log('\n▸ 四主题下的菜谱管理入口与列表');
   for (var tj = 0; tj < 4; tj++) {
-    var th2 = ['glass', 'doodle', 'korean', 'cute'][tj];
+    var th2 = ['glass', 'memphis', 'korean', 'cute'][tj];
     await ev("window.__recipeApp.closeSheet()"); await sleep(120);
     await ev('window.__recipeApp.applyTheme(' + JSON.stringify(th2) + ', true)'); await sleep(400);
     await ev("document.querySelector('[data-tab=manage]').click()"); await sleep(200);

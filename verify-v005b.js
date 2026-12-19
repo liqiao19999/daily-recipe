@@ -209,7 +209,7 @@ ok(/\.sheet\{[^}]*max-height:92vh/.test(htmlSrc) && /\.sheet\{[^}]*overflow:hidd
   await resetViewport(430, 900);
   await ev("window.__recipeApp.repo.addPantryItem({name:'五花肉',amount:0});window.__recipeApp.repo.addPantryItem({name:'鸡蛋',amount:3,unit:'个'});window.__recipeApp.renderAll();");
   await sleep(250);
-  var themes = ['glass', 'doodle', 'korean', 'cute'];
+  var themes = ['glass', 'memphis', 'korean', 'cute'];
   for (var ti = 0; ti < themes.length; ti++) {
     var th = themes[ti];
     await ev('window.__recipeApp.applyTheme(' + JSON.stringify(th) + ', true)'); await sleep(420);

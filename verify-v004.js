@@ -358,7 +358,7 @@ async function main() {
   /* ---------- 四主题下新弹层无溢出 ---------- */
   console.log('\n▸ 四主题新组件适配');
   for (var ti = 0; ti < 4; ti++) {
-    var th = ['glass', 'doodle', 'korean', 'cute'][ti];
+    var th = ['glass', 'memphis', 'korean', 'cute'][ti];
     await ev("window.__recipeApp.closeSheet()"); await sleep(120);
     await ev('window.__recipeApp.applyTheme(' + JSON.stringify(th) + ', true)'); await sleep(400);
     await ev("document.querySelector('[data-tab=stats]').click()"); await sleep(300);
