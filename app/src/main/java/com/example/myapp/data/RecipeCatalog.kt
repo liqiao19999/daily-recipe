@@ -36,7 +36,7 @@ object RecipeCatalog {
     private fun season(name: String, amount: Double, unit: String = "g") =
         Ingredient(name, amount, unit, IngredientType.SEASONING)
 
-    val dishes: List<Dish> = listOf(
+    private fun group1(): List<Dish> = listOf(
         // ===== 荤菜 =====
         dish("hongshaorou", "红烧肉", MEAT, 680.0, 18.0, 62.0, 10.0, fiber = 0.0, sodium = 900.0,
             tags = listOf(),
@@ -403,7 +403,10 @@ object RecipeCatalog {
                 season("姜", 10.0, "g"),
                 season("生抽", 15.0, "ml"),
                 season("八角", 2.0, "g")
-            )),
+            ))
+    )
+
+    private fun group2(): List<Dish> = listOf(
         dish("tudou niurou", "土豆烧牛肉", MEAT, 560.0, 32.0, 32.0, 36.0, fiber = 4.0, sodium = 900.0,
             tags = listOf("家常", "下饭"),
             ingredients = listOf(
@@ -809,7 +812,10 @@ object RecipeCatalog {
                 main("花椒", 5.0, "g"),
                 season("豆瓣酱", 15.0, "g"),
                 season("食用油", 20.0, "ml")
-            )),
+            ))
+    )
+
+    private fun group3(): List<Dish> = listOf(
         dish("ganguo_xia", "干锅虾", MEAT, 550.0, 43.0, 22.0, 47.0, fiber = 7.6, sodium = 1325.0,
             tags = listOf("川菜", "下饭"),
             ingredients = listOf(
@@ -1224,7 +1230,10 @@ object RecipeCatalog {
                 main("蕨菜", 150.0, "g"),
                 main("干辣椒", 5.0, "g"),
                 season("食用油", 8.0, "ml")
-            )),
+            ))
+    )
+
+    private fun group4(): List<Dish> = listOf(
         dish("daobanxiang", "刀板香", MEAT, 630.0, 16.0, 58.0, 9.0, fiber = 1.5, sodium = 920.0,
             tags = listOf("徽菜"),
             ingredients = listOf(
@@ -1560,7 +1569,6 @@ object RecipeCatalog {
                 season("盐", 2.0, "g"),
                 season("食用油", 8.0, "ml")
             )),
-
         // ===== 素菜 =====
         dish("xihualan", "蒜蓉西兰花", VEGETABLE, 120.0, 6.0, 7.0, 9.0, fiber = 4.0, sodium = 280.0,
             tags = listOf("低脂", "高纤维"),
@@ -1616,7 +1624,10 @@ object RecipeCatalog {
                 season("生抽", 8.0, "ml"),
                 season("香油", 5.0, "ml"),
                 season("盐", 2.0, "g")
-            )),
+            ))
+    )
+
+    private fun group5(): List<Dish> = listOf(
         dish("xianggu qingcai", "香菇青菜", VEGETABLE, 110.0, 4.0, 6.0, 10.0, fiber = 4.0, sodium = 300.0,
             tags = listOf("低脂"),
             ingredients = listOf(
@@ -1983,7 +1994,10 @@ object RecipeCatalog {
                 season("蚝油", 10.0, "g"),
                 season("食用油", 8.0, "ml"),
                 season("盐", 2.0, "g")
-            )),
+            ))
+    )
+
+    private fun group6(): List<Dish> = listOf(
         dish("xiehuang_doufu", "蟹黄豆腐", VEGETABLE, 345.0, 33.0, 16.0, 18.0, fiber = 1.1, sodium = 1060.0,
             tags = listOf("苏菜"),
             ingredients = listOf(
@@ -2212,7 +2226,6 @@ object RecipeCatalog {
                 season("生抽", 10.0, "ml"),
                 season("香油", 5.0, "ml")
             )),
-
         // ===== 主食 / 早餐 / 面食 / 小吃 =====
         dish("mifan", "米饭", STAPLE, 230.0, 5.0, 1.0, 51.0, fiber = 0.0, sodium = 0.0,
             tags = listOf(),
@@ -2335,7 +2348,10 @@ object RecipeCatalog {
                 main("面粉", 100.0, "g"),
                 season("食用油", 15.0, "ml"),
                 season("盐", 2.0, "g")
-            )),
+            ))
+    )
+
+    private fun group7(): List<Dish> = listOf(
         dish("shaobing", "烧饼", STAPLE, 320.0, 8.0, 12.0, 45.0, fiber = 2.0, sodium = 420.0,
             tags = listOf("早餐", "面食"),
             ingredients = listOf(
@@ -2681,7 +2697,10 @@ object RecipeCatalog {
                 season("盐", 2.0, "g"),
                 season("食用油", 8.0, "ml"),
                 main("芝麻", 5.0, "g")
-            )),
+            ))
+    )
+
+    private fun group8(): List<Dish> = listOf(
         dish("kao_baozi", "烤包子", STAPLE, 555.0, 28.0, 13.0, 81.0, fiber = 3.8, sodium = 840.0,
             tags = listOf("西北菜", "早餐"),
             ingredients = listOf(
@@ -3103,7 +3122,10 @@ object RecipeCatalog {
                 main("芝麻", 3.0, "g"),
                 main("金枪鱼", 50.0, "g"),
                 season("沙拉酱", 15.0, "g")
-            )),
+            ))
+    )
+
+    private fun group9(): List<Dish> = listOf(
         dish("chao_paofan", "茶泡饭", STAPLE, 260.0, 7.0, 2.0, 54.0, fiber = 1.3, sodium = 410.0,
             tags = listOf("日韩", "清淡"),
             ingredients = listOf(
@@ -3392,7 +3414,6 @@ object RecipeCatalog {
                 main("牛奶", 200.0, "ml"),
                 main("香蕉", 50.0, "g")
             )),
-
         // ===== 汤羹 =====
         dish("zicai danhua tang", "紫菜蛋花汤", SOUP, 90.0, 6.0, 4.0, 7.0, fiber = 0.0, sodium = 560.0,
             tags = listOf("低脂"),
@@ -3499,7 +3520,10 @@ object RecipeCatalog {
                 main("银耳", 20.0, "g"),
                 main("红枣", 15.0, "g"),
                 season("冰糖", 15.0, "g")
-            )),
+            ))
+    )
+
+    private fun group10(): List<Dish> = listOf(
         dish("niunan tang", "萝卜牛腩汤", SOUP, 420.0, 30.0, 26.0, 18.0, fiber = 3.0, sodium = 760.0,
             tags = listOf("家常", "高蛋白"),
             ingredients = listOf(
@@ -3889,7 +3913,6 @@ object RecipeCatalog {
                 season("盐", 2.0, "g"),
                 season("香油", 3.0, "ml")
             )),
-
         // ===== 其他 =====
         dish("kao_lengmian", "烤冷面", OTHER, 700.0, 28.0, 19.0, 103.0, fiber = 3.3, sodium = 1320.0,
             tags = listOf("东北菜", "小吃"),
@@ -3903,7 +3926,10 @@ object RecipeCatalog {
                 season("白糖", 5.0, "g"),
                 season("醋", 5.0, "ml"),
                 season("食用油", 8.0, "ml")
-            )),
+            ))
+    )
+
+    private fun group11(): List<Dish> = listOf(
         dish("malaban", "麻辣拌", OTHER, 720.0, 32.0, 26.0, 89.0, fiber = 8.6, sodium = 1090.0,
             tags = listOf("东北菜", "小吃"),
             ingredients = listOf(
@@ -4265,7 +4291,10 @@ object RecipeCatalog {
                 main("八角", 2.0, "g"),
                 main("桂皮", 2.0, "g"),
                 season("盐", 3.0, "g")
-            )),
+            ))
+    )
+
+    private fun group12(): List<Dish> = listOf(
         dish("suannai_shuiguobei", "酸奶水果杯", OTHER, 235.0, 5.0, 4.0, 46.0, fiber = 3.4, sodium = 60.0,
             tags = listOf("家常", "早餐", "低脂"),
             ingredients = listOf(
@@ -4275,6 +4304,7 @@ object RecipeCatalog {
             ))
     )
 
+    val dishes: List<Dish> = group1() + group2() + group3() + group4() + group5() + group6() + group7() + group8() + group9() + group10() + group11() + group12()
     val byId: Map<String, Dish> = dishes.associateBy { it.id }
 
     fun categories(): List<DishCategory> = listOf(MEAT, VEGETABLE, STAPLE, SOUP, OTHER)

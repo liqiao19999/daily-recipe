@@ -15,12 +15,20 @@ class MealRepository(context: Context) {
 
     private val dateFmt = DateTimeFormatter.ISO_LOCAL_DATE
 
-    private companion object {
+    companion object {
         const val KEY_CUSTOM_DISHES = "_custom_dishes"
         const val KEY_CALORIE_TARGET = "_calorie_target"
         const val KEY_INGREDIENTS = "_ingredient_nutrition"
         const val KEY_NUTRITION_MODE = "_nutrition_mode"
         const val BACKUP_VERSION = 1
+
+        fun today(): String = LocalDate.now().format(DateTimeFormatter.ISO_LOCAL_DATE)
+
+        fun format(date: String): String {
+            val d = LocalDate.parse(date)
+            val week = listOf("周日", "周一", "周二", "周三", "周四", "周五", "周六")
+            return "${d.monthValue}月${d.dayOfMonth}日 ${week[d.dayOfWeek.value % 7]}"
+        }
     }
 
     /* ==================== 每日食谱 ==================== */
@@ -385,14 +393,5 @@ class MealRepository(context: Context) {
         editor.remove(KEY_INGREDIENTS)
         editor.remove(KEY_NUTRITION_MODE)
         editor.apply()
-    }
-
-    companion object {
-        fun today(): String = LocalDate.now().format(DateTimeFormatter.ISO_LOCAL_DATE)
-        fun format(date: String): String {
-            val d = LocalDate.parse(date)
-            val week = listOf("周日", "周一", "周二", "周三", "周四", "周五", "周六")
-            return "${d.monthValue}月${d.dayOfMonth}日 ${week[d.dayOfWeek.value % 7]}"
-        }
     }
 }

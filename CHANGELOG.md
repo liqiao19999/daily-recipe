@@ -195,6 +195,14 @@
 - **验收**：全量回归通过（0 失败）——`test-recipe-core` 642、`test-ui-browser` 118、`verify-v002` 149（星标 / 快捷区图标断言改为检查 SVG `data-icon` 与填充）、`verify-v003` 30、`verify-v003b` 89、`verify-v004` 131、`verify-v005` 56、`verify-v005b` 444、`verify-v005c` 588（缺口卡标题 + 烹饪计时 SVG 断言）、`verify-v006` 535（健康步数 / 消耗 SVG 断言）、`verify-v007` 112、`verify-themes` 90、`verify-soft` 79、`verify-memphis` 85、`verify-glass` 26、`verify-add-date` 47、`verify-date-sheet-size` 32、`verify-share-panel` 18；360×640 与 320×568 下五主题按钮与文档无横向溢出；五主题截图目视检查通过；构建产物含 emoji 数为 0。
 - 改动文件：`preview.template.html`、`recipe-core.js`（移除 `emoji` 字段）、构建产物（`preview-v0.0.0.07.html`、`index.html`、`web/index.html`）、`verify-v002.js`、`verify-v005c.js`、`verify-v006.js`、`README.md`、`CHANGELOG.md`、`versions/v0.0.0.07/` 快照与 zip；版本号保持 v0.0.0.07。
 
+**补充修订三（同日，版本号保持 v0.0.0.07）：修复安卓端编译错误并产出 APK 安装包；线上共享版同步更新**
+- **修复 Android 端 Kotlin 编译错误（自 v0.0.0.03 起遗留）**：`MealRepository.kt` 合并重复的两个 companion object（公开 `today()` / `format()`）；`DailyRecipeScreen.kt` 补 `import androidx.compose.ui.draw.clip`；`sync-kotlin-catalog.js` 把 441 道菜按每 40 道拆成 `group1()…group12()`、303 种食材按每 80 种拆成 `nutGroup1()…nutGroup4()`，`dishes` / `all` 由各组拼接，解决单对象 `<clinit>` 超过 JVM 64KB 导致的 `Method too large` 编译失败（重跑脚本已同步当前核心库）。
+- **版本显示**：`Models.kt` 的 `APP_VERSION` 更新为 `v0.0.0.07`，与 `VERSION` / `app/build.gradle`（versionName 0.0.0.07 / versionCode 7）一致；`bump-version.js` 新增同步更新 `Models.kt` 的 `APP_VERSION`。
+- **APK 构建**：`gradle assembleDebug`（Gradle 8.14.3 + JDK 17 + android-36，离线）`BUILD SUCCESSFUL`，产出 `app/build/outputs/apk/debug/app-debug.apk`（17,028,326 字节，APK Signature Scheme v2 验签通过），根目录另存 `daily-recipe-v0.0.0.07.apk`（SHA-256 `1A8555BE…7E448B`）；包名 `com.example.myapp`，versionCode 7 / versionName 0.0.0.07，应用名「每日食谱」，minSdk 24 / targetSdk 36。
+- **线上共享版**：`web/` 已发布同步到线上，`https://daily-recipe-12229.app.workbuddy.host/?sharecode=ODWETA66EV` 标题已确认 `每日食谱 v0.0.0.07 · 玻璃拟态`。
+- **受限环境构建备注**：命令沙箱下 JVM 仅能在 `build/`、`app/build/`、`.gradle/` 内创建/删除目录，本次将 Gradle 用户目录复制到 `build/gradle-user-home`、Android 用户目录复制到 `build/android-user-home`、临时目录放到 `build/tmp`（均被 `.gitignore` 忽略）；`build.bat` 未改动，普通桌面环境按原方式即可。
+- 改动文件：`app/src/main/java/com/example/myapp/data/MealRepository.kt`、`RecipeCatalog.kt`、`IngredientNutrition.kt`、`Models.kt`、`ui/DailyRecipeScreen.kt`、`sync-kotlin-catalog.js`、`bump-version.js`、`README.md`、`CHANGELOG.md`；`daily-recipe-v0.0.0.07.apk` 按 `.gitignore` 不入 git。
+
 <!-- 新版本写在这里 -->
 
 # 版本记录

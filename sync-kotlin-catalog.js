@@ -29,21 +29,31 @@ function dishLine(d) {
 }
 
 var groupNames = { MEAT: '荤菜', VEGETABLE: '素菜', STAPLE: '主食 / 早餐 / 面食 / 小吃', SOUP: '汤羹' };
-var blocks = C.CATEGORIES.map(function (cat) {
+// 每 40 道菜拆一个函数：单个静态初始化块超过 JVM 64KB 方法上限会报 "Method too large"
+var DISH_CHUNK = 40;
+var dishChunks = [];
+var curChunk = [];
+C.CATEGORIES.forEach(function (cat) {
   var list = C.BUILTIN_DISHES.filter(function (d) { return d.category === cat.key; });
-  if (!list.length) return '';
-  return '        // ===== ' + (groupNames[cat.key] || cat.label) + ' =====\n' + list.map(dishLine).join(',\n');
-}).filter(Boolean);
+  if (!list.length) return;
+  var header = '        // ===== ' + (groupNames[cat.key] || cat.label) + ' =====\n';
+  list.forEach(function (d, idx) {
+    if (curChunk.length >= DISH_CHUNK) { dishChunks.push(curChunk); curChunk = []; }
+    curChunk.push((idx === 0 ? header : '') + dishLine(d));
+  });
+});
+if (curChunk.length) dishChunks.push(curChunk);
 
-var generated = blocks.join(',\n\n');
-var startToken = '    val dishes: List<Dish> = listOf(\n';
-var endToken = '\n    )\n\n    val byId:';
-var start = src.indexOf(startToken);
-var end = src.indexOf(endToken, start);
-if (start < 0 || end < 0) { console.error('未找到菜谱列表标记，同步中止'); process.exit(1); }
-var out = src.slice(0, start) + startToken + generated + src.slice(end);
+var generated = dishChunks.map(function (chunk, i) {
+  return '    private fun group' + (i + 1) + '(): List<Dish> = listOf(\n' + chunk.join(',\n') + '\n    )';
+}).join('\n\n');
+var sumExpr = dishChunks.map(function (_, i) { return 'group' + (i + 1) + '()'; }).join(' + ');
+var start = src.indexOf('    val dishes: List<Dish>');
+var byIdIdx = src.indexOf('\n    val byId:', start);
+if (start < 0 || byIdIdx < 0) { console.error('未找到菜谱列表标记，同步中止'); process.exit(1); }
+var out = src.slice(0, start) + generated + '\n\n    val dishes: List<Dish> = ' + sumExpr + src.slice(byIdIdx);
 fs.writeFileSync(file, out, 'utf8');
-console.log('已同步 ' + C.BUILTIN_DISHES.length + ' 道菜到 RecipeCatalog.kt');
+console.log('已同步 ' + C.BUILTIN_DISHES.length + ' 道菜到 RecipeCatalog.kt（' + dishChunks.length + ' 组）');
 
 /* 同步食材营养库到 Kotlin（唯一数据源仍是 recipe-core.js） */
 var nutFile = path.join(__dirname, 'app/src/main/java/com/example/myapp/data/IngredientNutrition.kt');
@@ -55,6 +65,12 @@ var nutLines = C.INGREDIENT_NUTRITION_LIST.map(function (r) {
   if (Math.abs(r.density - 1) > 1e-9) args += ', density = ' + numOpt(r.density);
   return '        IngredientNutrition(' + args + ')';
 });
+var nutChunks = [];
+for (var ni = 0; ni < nutLines.length; ni += 80) nutChunks.push(nutLines.slice(ni, ni + 80));
+var nutFuncs = nutChunks.map(function (chunk, i) {
+  return '    private fun nutGroup' + (i + 1) + '(): List<IngredientNutrition> = listOf(\n' + chunk.join(',\n') + '\n    )';
+}).join('\n\n');
+var nutSum = nutChunks.map(function (_, i) { return 'nutGroup' + (i + 1) + '()'; }).join(' + ');
 var nutSrc = [
   'package com.example.myapp.data',
   '',
@@ -76,9 +92,10 @@ var nutSrc = [
   ')',
   '',
   'object IngredientCatalog {',
-  '    val all: List<IngredientNutrition> = listOf(',
-  nutLines.join(',\n'),
-  '    )',
+  '    // 每 80 种食材拆一个函数，避免静态初始化块超过 JVM 方法大小上限',
+  nutFuncs,
+  '',
+  '    val all: List<IngredientNutrition> = ' + nutSum,
   '',
   '    private val byName: MutableMap<String, IngredientNutrition> = all.associateBy { norm(it.name) }.toMutableMap()',
   '',

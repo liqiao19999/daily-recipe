@@ -58,3 +58,11 @@
 - 静态顶栏/底栏用 `data-ic` 占位，启动时 `hydrateStaticIcons()` 填充 SVG。
 - 验收：`test-recipe-core` 642、`test-ui-browser` 118、`verify-v002` 149、`verify-v003` 30、`verify-v003b` 89、`verify-v004` 131、`verify-v005` 56、`verify-v005b` 444、`verify-v005c` 588、`verify-v006` 535、`verify-v007` 112、`verify-themes` 90、`verify-soft` 79、`verify-memphis` 85、`verify-glass` 26、`verify-add-date` 47、`verify-date-sheet-size` 32、`verify-share-panel` 18 全部通过；构建产物 emoji 数为 0；五主题截图与 320/360 窄屏检查通过。
 - `verify-v002.js` / `verify-v005c.js` / `verify-v006.js` 的图标相关断言已更新为检查 SVG `data-icon` 与填充；版本号、`VERSION`、`app/build.gradle` 均未变。
+
+## 补充修订三（同日，版本号保持 v0.0.0.07）：安卓端编译修复 + APK 安装包
+
+- 修复 Android 端自 v0.0.0.03 遗留的 Kotlin 编译错误：`MealRepository.kt` 合并重复 companion object；`DailyRecipeScreen.kt` 补 `import androidx.compose.ui.draw.clip`；`sync-kotlin-catalog.js` 按 40 道菜 / 80 种食材分组成多个函数，避免单对象 `<clinit>` 超过 JVM 64KB（`Method too large`）。
+- `Models.kt` 的 `APP_VERSION` 改为 `v0.0.0.07`；`bump-version.js` 后续会同步更新它。
+- 产出 debug APK：`daily-recipe-v0.0.0.07.apk`（17,028,326 字节；包名 com.example.myapp；versionCode 7 / versionName 0.0.0.07；minSdk 24 / targetSdk 36；v2 签名验签通过）。
+- 线上共享版已同步：`https://daily-recipe-12229.app.workbuddy.host/?sharecode=ODWETA66EV` → 标题 `每日食谱 v0.0.0.07 · 玻璃拟态`。
+- 本快照 `source/` 同步刷新 `sync-kotlin-catalog.js`、`bump-version.js`、`README.md`、`CHANGELOG.md`；APK 不在快照内（见项目根目录）。

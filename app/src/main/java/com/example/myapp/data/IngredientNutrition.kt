@@ -18,7 +18,8 @@ data class IngredientNutrition(
 )
 
 object IngredientCatalog {
-    val all: List<IngredientNutrition> = listOf(
+    // 每 80 种食材拆一个函数，避免静态初始化块超过 JVM 方法大小上限
+    private fun nutGroup1(): List<IngredientNutrition> = listOf(
         IngredientNutrition("米饭", 116.0, 2.6, 0.3, 25.9, 0.3, 2.0),
         IngredientNutrition("大米", 346.0, 7.4, 0.8, 77.9, 0.7, 4.0),
         IngredientNutrition("面粉", 359.0, 11.2, 1.5, 73.6, 2.1, 3.0),
@@ -98,7 +99,10 @@ object IngredientCatalog {
         IngredientNutrition("白菜", 20.0, 1.5, 0.1, 4.2, 1.2, 57.0),
         IngredientNutrition("娃娃菜", 20.0, 1.5, 0.1, 4.0, 1.0, 50.0),
         IngredientNutrition("圆白菜", 24.0, 1.5, 0.2, 5.8, 2.0, 68.0),
-        IngredientNutrition("生菜", 16.0, 1.3, 0.2, 2.9, 1.3, 32.0),
+        IngredientNutrition("生菜", 16.0, 1.3, 0.2, 2.9, 1.3, 32.0)
+    )
+
+    private fun nutGroup2(): List<IngredientNutrition> = listOf(
         IngredientNutrition("油麦菜", 15.0, 1.4, 0.2, 2.9, 1.0, 36.0),
         IngredientNutrition("菠菜", 24.0, 2.6, 0.3, 4.5, 1.7, 85.0),
         IngredientNutrition("韭菜", 26.0, 2.4, 0.4, 4.6, 1.4, 68.0),
@@ -178,7 +182,10 @@ object IngredientCatalog {
         IngredientNutrition("甜面酱", 136.0, 5.0, 0.5, 28.0, 1.0, 5000.0),
         IngredientNutrition("味噌", 200.0, 12.0, 6.0, 26.0, 5.0, 4000.0),
         IngredientNutrition("沙拉酱", 680.0, 2.0, 75.0, 3.0, 0.0, 500.0),
-        IngredientNutrition("芝麻酱", 630.0, 20.0, 53.0, 20.0, 6.0, 30.0),
+        IngredientNutrition("芝麻酱", 630.0, 20.0, 53.0, 20.0, 6.0, 30.0)
+    )
+
+    private fun nutGroup3(): List<IngredientNutrition> = listOf(
         IngredientNutrition("叉烧酱", 200.0, 4.0, 2.0, 40.0, 0.0, 2500.0),
         IngredientNutrition("豆豉", 200.0, 20.0, 5.0, 20.0, 5.0, 4000.0),
         IngredientNutrition("剁椒", 40.0, 2.0, 0.4, 9.0, 1.0, 4000.0),
@@ -258,7 +265,10 @@ object IngredientCatalog {
         IngredientNutrition("萝卜干", 70.0, 1.5, 0.2, 15.0, 3.0, 1500.0),
         IngredientNutrition("酸豆角", 60.0, 2.0, 0.5, 10.0, 3.0, 1800.0),
         IngredientNutrition("外婆菜", 150.0, 5.0, 8.0, 15.0, 4.0, 2500.0),
-        IngredientNutrition("薏米", 361.0, 12.8, 3.3, 71.0, 2.0, 3.0),
+        IngredientNutrition("薏米", 361.0, 12.8, 3.3, 71.0, 2.0, 3.0)
+    )
+
+    private fun nutGroup4(): List<IngredientNutrition> = listOf(
         IngredientNutrition("黑米", 341.0, 9.4, 2.5, 72.0, 3.9, 7.0),
         IngredientNutrition("糙米", 348.0, 7.7, 2.7, 75.0, 3.4, 7.0),
         IngredientNutrition("燕麦", 377.0, 15.0, 6.7, 61.0, 10.6, 4.0),
@@ -323,6 +333,8 @@ object IngredientCatalog {
         IngredientNutrition("油条", 388.0, 6.9, 17.6, 51.0, 0.9, 585.0, gramPerUnit = 60.0),
         IngredientNutrition("香肠", 508.0, 24.0, 40.0, 11.0, 0.0, 2300.0)
     )
+
+    val all: List<IngredientNutrition> = nutGroup1() + nutGroup2() + nutGroup3() + nutGroup4()
 
     private val byName: MutableMap<String, IngredientNutrition> = all.associateBy { norm(it.name) }.toMutableMap()
 

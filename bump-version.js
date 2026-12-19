@@ -47,13 +47,19 @@ if (fs.existsSync(oldHtml)) {
 // 1) VERSION
 fs.writeFileSync(verPath, newVer, 'utf8');
 
-// 2) app/build.gradle：versionName 与 versionCode
+// 2) app/build.gradle：versionName 与 versionCode；Models.kt：APP_VERSION
 var gradlePath = path.join(dir, 'app', 'build.gradle');
 if (fs.existsSync(gradlePath)) {
   var g = fs.readFileSync(gradlePath, 'utf8');
   g = g.replace(/versionName\s+'[^']*'/, "versionName '" + newVer + "'");
   g = g.replace(/versionCode\s+(\d+)/, function (m, n) { return 'versionCode ' + (parseInt(n, 10) + 1); });
   fs.writeFileSync(gradlePath, g, 'utf8');
+}
+var modelsPath = path.join(dir, 'app', 'src', 'main', 'java', 'com', 'example', 'myapp', 'data', 'Models.kt');
+if (fs.existsSync(modelsPath)) {
+  var ms = fs.readFileSync(modelsPath, 'utf8');
+  ms = ms.replace(/APP_VERSION\s*=\s*"v[\d.]+"/, 'APP_VERSION = "v' + newVer + '"');
+  fs.writeFileSync(modelsPath, ms, 'utf8');
 }
 
 // 3) README：当前版本行 + 预览文件名

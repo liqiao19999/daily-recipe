@@ -171,8 +171,9 @@ v0.0.0.01 已保存为存档版本。**后续每次修改（功能 / 样式 / �
 | Gradle 8.14.3 | `E:\AGradle\gradle-8.14.3` | 可用 |
 | Gradle 依赖缓存 | `.\.gradle-home`（项目内，已从 `E:\AndroidBuild\gh` 复制） | 已缓存此前项目依赖 |
 
-**已验证构建成功**：2026-12-11 17:14 本机实测 `BUILD SUCCESSFUL in 1m 47s`，
-产出 `app\build\outputs\apk\debug\app-debug.apk`（16MB，有效 APK，含 AndroidManifest + dex）。
+**已验证构建成功**：2026-12-19 23:04 本机实测 `BUILD SUCCESSFUL in 32s`（v0.0.0.07），
+产出 `app\build\outputs\apk\debug\app-debug.apk`（17,028,326 字节，有效 APK，含 AndroidManifest + dex，v2 签名校验通过），
+根目录另存 `daily-recipe-v0.0.0.07.apk`。更早 2026-12-11 17:14 亦曾 `BUILD SUCCESSFUL in 1m 47s`。
 
 排查过程中逐个解决的问题（均已固化到配置里）：
 1. **Gradle 缓存目录**：从 `E:\AndroidBuild\gh`（会因 `native-platform.dll.lock` 拒绝访问）
@@ -186,6 +187,9 @@ v0.0.0.01 已保存为存档版本。**后续每次修改（功能 / 样式 / �
    绕开 `C:\Users\10026\.android` 和 `AppData\Local\Temp` 的拒绝访问。
 6. **Kotlin 守护进程**：设 `kotlin.compiler.execution.strategy=in-process`，
    避免编译器向系统 Temp 写 `.alive` 文件。
+7. **受限沙箱下构建**（2026-12-19）：命令沙箱的 JVM 仅允许在 `build/`、`app/build/`、`.gradle/` 内创建/删除目录；
+   此类环境可将 `GRADLE_USER_HOME` 指向 `build\gradle-user-home`、`ANDROID_USER_HOME` 指向 `build\android-user-home`、
+   `TMP`/`TEMP` 指向 `build\tmp`（均已 gitignore）。
 
 **最快用法**：双击 `build.bat`，等它跑完，APK 会在 `app\build\outputs\apk\debug\app-debug.apk`。
 
