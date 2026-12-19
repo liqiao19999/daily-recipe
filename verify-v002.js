@@ -220,7 +220,7 @@ async function uiTests() {
   ok(chipN > 0 && chipN <= 8, '最近吃过自动生成快捷菜（' + chipN + ' 个，≤ 8）');
   ok((await txt('#quickRow .quick-chip .q-add')) === '＋', '快捷菜带「＋」提示一键记录');
   var firstChipId = await ev("document.querySelector('#quickRow .quick-chip').getAttribute('data-id')");
-  ok((await ev("(function(){var c=document.querySelector('#quickRow .quick-chip .q-ic');return c?c.textContent.trim():'';})()")) === '🕒', '未收藏的快捷菜显示最近时钟图标');
+  ok((await ev("(function(){var c=document.querySelector('#quickRow .quick-chip .q-ic svg');return c?c.getAttribute('data-icon'):'';})()")) === 'clock', '未收藏的快捷菜显示最近时钟图标（SVG）');
   var chipTitle = await ev("document.querySelector('#quickRow .quick-chip .q-nm').textContent.trim()");
   ok(chipTitle.length > 0, '快捷菜显示菜名：' + chipTitle);
 
@@ -230,9 +230,9 @@ async function uiTests() {
   await click('.pick .fav-btn'); await sleep(300);
   ok(await ev('window.__recipeApp.repo.favorites().length') === 1 && await ev('window.__recipeApp.repo.favorites()[0]') === favId, '点 ☆ 后写入收藏并持久化');
   var starSel = '.pick .fav-btn[data-id=' + JSON.stringify(favId) + ']';
-  var starNow = await ev("(function(){var b=document.querySelector(" + JSON.stringify(starSel) + ");return b?{hit:true,cls:b.className,txt:b.textContent}:{hit:false};})()");
-  ok(starNow && starNow.hit && starNow.cls.indexOf('on') >= 0 && starNow.txt === '★', '星标就地变为实心 ★', starNow);
-  ok(await ev("(function(){var c=document.querySelector('#quickRow .quick-chip');return c && c.getAttribute('data-id')=== " + JSON.stringify(favId) + " && c.querySelector('.q-ic').textContent==='⭐';})()") === true, '收藏的菜立刻出现在顶部快捷区并带 ⭐');
+  var starNow = await ev("(function(){var b=document.querySelector(" + JSON.stringify(starSel) + ");var sv=b?b.querySelector('svg.icn'):null;return b?{hit:true,cls:b.className,txt:b.textContent,ico:sv?sv.getAttribute('data-icon'):'',fill:sv?getComputedStyle(sv).fill:'',hasIcn:!!sv}:{hit:false};})()");
+  ok(starNow && starNow.hit && starNow.cls.indexOf('on') >= 0 && starNow.hasIcn && starNow.ico === 'star' && starNow.fill !== 'none', '星标就地变为实心星形（SVG 填充）', starNow);
+  ok(await ev("(function(){var c=document.querySelector('#quickRow .quick-chip');var sv=c?c.querySelector('.q-ic svg'):null;return !!(c && c.getAttribute('data-id')=== " + JSON.stringify(favId) + " && sv && sv.getAttribute('data-icon')==='star' && sv.classList.contains('icn-fill'));})()") === true, '收藏的菜立刻出现在顶部快捷区并带实心星形图标');
   ok((await ev("document.querySelector('.sheet .st').textContent")).indexOf('记一餐') >= 0, '收藏操作不关闭记一餐面板');
 
   console.log('\n▸ 浏览器：快捷菜一键记一份');

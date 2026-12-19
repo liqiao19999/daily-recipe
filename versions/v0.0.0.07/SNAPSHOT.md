@@ -49,3 +49,12 @@
 - 主题顺序 `glass → soft → memphis → korean → cute`；设置页 5 个按钮（2 列网格末位占满）；旧存储值 `doodle` 自动迁移为 `memphis`；`applyTheme` 清理 `theme-doodle`。
 - 新增验收：`verify-soft.js` **79/79**、`verify-memphis.js` **85/85**（替代 `verify-doodle.js`）；`verify-themes.js` **90/90**；`verify-add-date.js` **47/47**；全部旧回归通过。
 - 说明：`recipe-core.js` 无改动，`VERSION` / `app/build.gradle` 未变（仍为 0.0.0.07）。
+
+## 补充修订二（同日，版本号保持 v0.0.0.07）
+
+- **全站图标改为内联 SVG（不再使用 emoji）**：模板新增 `ICONS` 图标表（约 50 枚 Lucide 风格 24×24 线性图标）与 `ico(name, cls)` / `mealIco(key)` / `catIco(key)`；图标 `stroke:currentColor` 随主题着色，`--ic-sw` 线宽按主题调整（玻璃 1.9 / 柔和 1.85 / 孟菲斯 2.5 方头 / 韩式 1.55 / 可爱 2.15 圆头）。
+- 顶栏主题切换、底部五标签、面板标题、按钮、空状态、餐次与菜品分类、健康步数与消耗、忌口提示、警告确认、收藏星标（实心/空心）、采购勾选框、常买模板勾选、快速常吃/最近图标等全部替换为 SVG；弹层标题与 toast 去掉 emoji；`recipe-core.js` 的 `CATEGORIES` / `MEALS` 移除已无用的 `emoji` 字段。
+- **主题选择器**改「主题色卡缩略预览」：`themeSwatch(key)` + `.th-sw-glass/soft/memphis/korean/cute`（各主题画布色 + 强调色圆点/方块）；≤360px 缩至 24×18 色卡与 12px 文字，320px 标签不换行无溢出。
+- 静态顶栏/底栏用 `data-ic` 占位，启动时 `hydrateStaticIcons()` 填充 SVG。
+- 验收：`test-recipe-core` 642、`test-ui-browser` 118、`verify-v002` 149、`verify-v003` 30、`verify-v003b` 89、`verify-v004` 131、`verify-v005` 56、`verify-v005b` 444、`verify-v005c` 588、`verify-v006` 535、`verify-v007` 112、`verify-themes` 90、`verify-soft` 79、`verify-memphis` 85、`verify-glass` 26、`verify-add-date` 47、`verify-date-sheet-size` 32、`verify-share-panel` 18 全部通过；构建产物 emoji 数为 0；五主题截图与 320/360 窄屏检查通过。
+- `verify-v002.js` / `verify-v005c.js` / `verify-v006.js` 的图标相关断言已更新为检查 SVG `data-icon` 与填充；版本号、`VERSION`、`app/build.gradle` 均未变。

@@ -68,11 +68,11 @@
 
   var IngredientType = { MAIN: 'MAIN', SEASONING: 'SEASONING' };
   var DishCategory = {
-    MEAT: { key: 'MEAT', label: '荤菜', emoji: '🍖' },
-    VEGETABLE: { key: 'VEGETABLE', label: '素菜', emoji: '🥬' },
-    STAPLE: { key: 'STAPLE', label: '主食', emoji: '🍚' },
-    SOUP: { key: 'SOUP', label: '汤羹', emoji: '🍲' },
-    OTHER: { key: 'OTHER', label: '其他', emoji: '🍽️' }
+    MEAT: { key: 'MEAT', label: '荤菜' },
+    VEGETABLE: { key: 'VEGETABLE', label: '素菜' },
+    STAPLE: { key: 'STAPLE', label: '主食' },
+    SOUP: { key: 'SOUP', label: '汤羹' },
+    OTHER: { key: 'OTHER', label: '其他' }
   };
   var CATEGORIES = [DishCategory.MEAT, DishCategory.VEGETABLE, DishCategory.STAPLE, DishCategory.SOUP, DishCategory.OTHER];
   /* 菜系 / 场景标签，用于筛选内置菜品 */
@@ -86,10 +86,10 @@
     { key: 'SNACK', label: '小吃' }, { key: 'COLD', label: '凉菜' }
   ];
   var MealType = {
-    BREAKFAST: { key: 'BREAKFAST', label: '早餐', emoji: '🌅' },
-    LUNCH: { key: 'LUNCH', label: '午餐', emoji: '☀️' },
-    DINNER: { key: 'DINNER', label: '晚餐', emoji: '🌙' },
-    SNACK: { key: 'SNACK', label: '加餐', emoji: '🍎' }
+    BREAKFAST: { key: 'BREAKFAST', label: '早餐' },
+    LUNCH: { key: 'LUNCH', label: '午餐' },
+    DINNER: { key: 'DINNER', label: '晚餐' },
+    SNACK: { key: 'SNACK', label: '加餐' }
   };
   var MEALS = [MealType.BREAKFAST, MealType.LUNCH, MealType.DINNER, MealType.SNACK];
 

@@ -309,7 +309,7 @@ var MEASURE = "(function(){var s=document.querySelector('#sheet');if(!s||!s.offs
   ok(hday && hday.steps === 8000 && hday.activeKcal === 320, '健康数据按日期保存', hday);
   ok(await ev("(function(){var w=window.__recipeApp.repo.latestWeight();return w&&w.weight===62.5&&w.date===" + JSON.stringify(TODAY) + ";})()") === true, '同步时填写的体重记入体重记录');
   ok(await ev("window.__recipeApp.repo.effectiveCalorieTarget(" + JSON.stringify(TODAY) + ")") === 2320, '当天建议摄入 = 基础目标 + 活动消耗（2320）');
-  ok((await txt('#healthPanel')).indexOf('🚶 8000 步') >= 0 && (await txt('#healthPanel')).indexOf('🔥 320 kcal') >= 0, '健康面板显示步数与活动消耗');
+  ok((await txt('#healthPanel')).indexOf('8000 步') >= 0 && (await txt('#healthPanel')).indexOf('320 kcal') >= 0 && await ev("!!document.querySelector('#healthPanel svg[data-icon=footprints]') && !!document.querySelector('#healthPanel svg[data-icon=flame]')") === true, '健康面板显示步数与活动消耗（脚印 / 火焰 SVG 图标）');
   ok((await txt('#healthPanel .health-eff')).indexOf('2320 kcal') >= 0 && (await txt('#healthPanel .health-eff')).indexOf('2000 + 活动 320') >= 0, '健康面板显示建议摄入计算式：' + await txt('#healthPanel .health-eff'));
   ok((await txt('#statsBody .hero .hint')).indexOf('2320 kcal') >= 0, '统计页热量目标联动活动消耗：' + (await txt('#statsBody .hero .hint')).slice(0, 70));
   ok((await txt('#weightPanel .wt-num')) === '62.5', '体重面板同步显示最新体重 62.5');

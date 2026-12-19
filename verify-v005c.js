@@ -253,8 +253,8 @@ var MEASURE = "(function(){var s=document.querySelector('#sheet');if(!s||!s.offs
    * ============================================================ */
   console.log('\n▸ 今日营养缺口与补餐建议');
   await reset();
-  var gap0 = await ev("(function(){var g=document.querySelector('#gapPanel');if(!g)return null;return {chips:g.querySelectorAll('.gap-chip').length,recs:g.querySelectorAll('.gap-rec').length,title:(g.querySelector('.panel-title')||{}).textContent,before:window.__recipeApp.repo.getDay(window.__recipeApp.state.date).length};})()");
-  ok(gap0 && gap0.title === '🎯 今日营养缺口', '有饮食记录时首页显示今日营养缺口卡片', gap0);
+  var gap0 = await ev("(function(){var g=document.querySelector('#gapPanel');if(!g)return null;return {chips:g.querySelectorAll('.gap-chip').length,recs:g.querySelectorAll('.gap-rec').length,title:((g.querySelector('.panel-title')||{}).textContent||'').trim(),icon:(g.querySelector('.panel-title svg.icn')||{getAttribute:function(){return '';}}).getAttribute('data-icon'),before:window.__recipeApp.repo.getDay(window.__recipeApp.state.date).length};})()");
+  ok(gap0 && gap0.title === '今日营养缺口' && gap0.icon === 'target', '有饮食记录时首页显示今日营养缺口卡片（靶心 SVG 图标）', gap0);
   ok(gap0 && gap0.chips === 4, '缺口卡片展示 4 项（热量/蛋白/纤维/钠）', gap0);
   ok(gap0 && gap0.recs === 3, '给出 3 道补餐建议', gap0 && gap0.recs);
   await click('#gapPanel .gap-rec', 500);
@@ -325,7 +325,8 @@ var MEASURE = "(function(){var s=document.querySelector('#sheet');if(!s||!s.offs
     '步骤去掉序号前缀后持久化（步骤 3 条 + 15 分钟 + EASY）', savedDish && { steps: savedDish.steps, m: savedDish.cookMinutes, d: savedDish.difficulty });
   await closeSheet();
   var cardMeta = (await ev("(document.querySelector('#recipeBody .dish .meta')||{}).textContent||''")) || '';
-  ok(cardMeta.indexOf('⏱ 15 分钟') >= 0 && cardMeta.indexOf('简单') >= 0, '菜品卡片显示烹饪时长与难度：' + cardMeta.slice(0, 60), cardMeta);
+  var cardTimerIco = await ev("!!document.querySelector('#recipeBody .dish .meta svg[data-icon=timer]')");
+  ok(cardMeta.indexOf('15 分钟') >= 0 && cardMeta.indexOf('简单') >= 0 && cardTimerIco === true, '菜品卡片显示烹饪时长（计时 SVG 图标）与难度：' + cardMeta.slice(0, 60), cardMeta);
 
   /* ============================================================
    * 6. 份量快捷选择
