@@ -8,7 +8,7 @@
 
 - 直接双击 `preview-v0.0.0.07.html`（单文件自包含，离线可用；二维码生成 `vendor/qrcode.js` 与离线扫码 `vendor/jsqr.js` 均已内联）
 - 实时共享（房间码）只在线上域名生效：https://daily-recipe-12229.app.workbuddy.host/?sharecode=ODWETA66EV
-- 线上共享版目前仍为 v0.0.0.05，本版尚未重新发布；需要时在发布流程中同步 `web/`
+- 线上共享版已同步为 v0.0.0.07：https://daily-recipe-12229.app.workbuddy.host/?sharecode=ODWETA66EV（线上页面 md5 与本地 `preview-v0.0.0.07.html` 一致）
 
 ## 本版完善
 
@@ -32,8 +32,8 @@
 
 ## 验收结果
 
-- 新增 `verify-v007.js`：**112 / 112**
-- 回归：`test-recipe-core` 642、`test-ui-browser` 118、`verify-v002` 149、`verify-v003` 30、`verify-v003b` 89、`verify-v004` 131、`verify-v005` 56、`verify-v005b` 444、`verify-v005c` 588、`verify-v006` 535、`verify-themes` 77、`verify-glass` 26、`verify-doodle` 31、`verify-share-panel` 18、`verify-add-date` 46、`verify-date-sheet-size` 32，全部通过（0 失败）。
+- 新增 `verify-v007.js`：**112 / 112**（以下为补充修订一~三后的最终回归）
+- 回归：`test-recipe-core` 642、`test-ui-browser` 118、`verify-v002` 149、`verify-v003` 30、`verify-v003b` 89、`verify-v004` 131、`verify-v005` 56、`verify-v005b` 444、`verify-v005c` 588、`verify-v006` 535、`verify-themes` 90、`verify-soft` 79、`verify-memphis` 85、`verify-glass` 26、`verify-add-date` 47、`verify-share-panel` 18、`verify-date-sheet-size` 32，全部通过（0 失败）。
 
 ## 快照包含
 
