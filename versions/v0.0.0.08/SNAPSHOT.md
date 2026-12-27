@@ -55,6 +55,6 @@
 
 ## 发布与仓库
 
-- 线上共享版：https://daily-recipe-12229.app.workbuddy.host/?sharecode=ODWETA66EV （`web/` 目录发布，含 PWA 配套文件）
+- 线上共享版：https://daily-recipe-12229.app.workbuddy.host/?sharecode=ODWETA66EV （`web/` 目录已发布同步为 v0.0.0.08，含 PWA 配套文件 manifest/sw/图标）
 - GitHub：`liqiao19999/daily-recipe`，tag `v0.0.0.08`
 - APK 与 `release.keystore` 按 `.gitignore` 不入 git（APK 在项目根目录，keystore 在 `app/` 下本机保留）
