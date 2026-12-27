@@ -1,4 +1,4 @@
-/* v0.0.0.07 验收：完善 v0.0.0.06 的可用性与正确性
+/* v0.0.0.08 验收：完善 v0.0.0.06 的可用性与正确性
  *   1. 食材单价按单位保存：单位提示、单位不一致按个重/密度换算（大虾 只↔g、蛋清 个↔g）、旧口径兼容、单价上限
  *   2. 识餐同义词与空白鲁棒性：西红柿炒鸡蛋→番茄炒蛋、红烧 肉、拔丝地瓜、手撕圆白菜
  *   3. 照片识餐 OCR：失败清理标签可重试、多 CDN 回退、成功后启用/失败恢复按钮、进度回填
@@ -20,13 +20,13 @@ function ok(cond, label, extra) {
 }
 function dstr(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 var TODAY = dstr(new Date());
-var URL = 'http://127.0.0.1:8733/preview-v0.0.0.07.html';
+var URL = 'http://127.0.0.1:8733/preview-v0.0.0.08.html';
 
 console.log('\n▸ 版本、静态与核心逻辑检查');
-ok(fs.readFileSync('VERSION', 'utf8').trim() === '0.0.0.07', 'VERSION 为 0.0.0.07');
-ok(C.APP_VERSION === 'v0.0.0.07', '核心 APP_VERSION 为 v0.0.0.07', C.APP_VERSION);
-var htmlSrc = fs.readFileSync('preview-v0.0.0.07.html', 'utf8');
-ok(htmlSrc.indexOf('每日食谱 v0.0.0.07') >= 0, '构建产物标题版本为 v0.0.0.07');
+ok(fs.readFileSync('VERSION', 'utf8').trim() === '0.0.0.08', 'VERSION 为 0.0.0.08');
+ok(C.APP_VERSION === 'v0.0.0.08', '核心 APP_VERSION 为 v0.0.0.08', C.APP_VERSION);
+var htmlSrc = fs.readFileSync('preview-v0.0.0.08.html', 'utf8');
+ok(htmlSrc.indexOf('每日食谱 v0.0.0.08') >= 0, '构建产物标题版本为 v0.0.0.08');
 ok(htmlSrc.indexOf('/*__JSQR__*/') < 0 && htmlSrc.indexOf('jsQR') >= 0 && htmlSrc.indexOf('Apache-2.0') >= 0, '已内联 jsQR 解码库（vendor/jsqr.js）');
 ok(htmlSrc.indexOf('var QR_MAX_CODE = 500;') >= 0 && htmlSrc.indexOf('qr-too-long') >= 0, '二维码内容上限与过长提示存在');
 ok(htmlSrc.indexOf('.qr-img img{width:auto;height:auto') >= 0, '二维码图片样式按原始比例放大（无固定 96px）');

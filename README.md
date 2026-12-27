@@ -4,18 +4,23 @@
 > **在线预览**：https://liqiao19999.github.io/daily-recipe/ （手机浏览器打开效果最佳）
 > **源码仓库**：https://github.com/liqiao19999/daily-recipe
 
-一个每日食谱管理工具，以**单文件网页版**（网页界面 + `recipe-core.js` 纯逻辑核心，离线可用）为主，另附 `app/` 早期 Kotlin + Jetpack Compose 安卓壳工程。
-当前版本 **v0.0.0.07**（已存档；后续修改先执行 `node bump-version.js` 新增版本号，见下）。
+一个每日食谱管理工具，以**单文件网页版**（网页界面 + `recipe-core.js` 纯逻辑核心，离线可用）为主；安卓端自 v0.0.0.08 起为 **WebView 壳**（`MainActivity` 加载 APK 内置的 `assets/index.html`，与网页版同一份构建产物，功能完全对齐），原 Kotlin + Jetpack Compose 原生界面文件保留在仓库中仅作参考。
+当前版本 **v0.0.0.08**（已存档；后续修改先执行 `node bump-version.js` 新增版本号，见下）。
 
-**五主题外观**：网页版内置五套风格，点顶部调色板图标按钮循环切换（玻璃 → 柔和 → 孟菲斯 → 韩式 → 可爱），或进设置页「外观风格」直接选择（每套主题按钮带主题色卡缩略预览），选择会记住（`recipe_theme_v1`，旧版存过的涂鸦值 `doodle` 自动迁移为孟菲斯），统计图表配色也会跟着主题变化。全站图标为内联 SVG 线性图标（Lucide 风格，随主题 currentColor 着色，线宽/线端按主题调整：孟菲斯粗方头、柔和与可爱圆头、韩式细线、玻璃拟态常规），不再使用 emoji：
+**六主题外观**：网页版内置六套风格，点顶部调色板图标按钮循环切换（玻璃 → 柔和 → 孟菲斯 → 韩式 → 可爱 → 夜间），或进设置页「外观风格」直接选择（每套主题按钮带主题色卡缩略预览），选择会记住（`recipe_theme_v1`，旧版存过的涂鸦值 `doodle` 自动迁移为孟菲斯），统计图表配色也会跟着主题变化。全站图标为内联 SVG 线性图标（Lucide 风格，随主题 currentColor 着色，线宽/线端按主题调整：孟菲斯粗方头、柔和与可爱圆头、韩式细线、玻璃拟态常规、夜间深色细线），不再使用 emoji：
 
 - **玻璃拟态**（默认）：夜景底 + 大半径柔光斑 + 8% 白玻璃模糊 + 香槟金强调。
 - **柔和界面风**：雾灰画布 `#f1f5f9`、云白卡片 24px 大圆角无描边、带石板灰/靛蓝色相的柔光阴影（hover 上浮）；主按钮靛蓝 `#6366f1` 16px 圆角，hover 上浮 4px、按下内凹缩放 0.96；输入框雾灰底 16px 圆角，聚焦转白并加 4px 靛蓝外环与柔光；图标芯片为靛蓝 10% 底的圆形；300–500ms 缓动，无纯黑、无硬描边。
 - **孟菲斯风**（替代原手绘涂鸦风）：纸白 `#fdf6e3` 底、4px 纯黑描边、零圆角、6px 硬偏移阴影；珊瑚 `#ff6b6b` / 蜜黄 `#feca57` / 电蓝 `#48dbfb` / 泡泡糖 `#ff9ff3` / 薄荷 / 葡萄紫撞色；卡片角上有圆、三角几何装饰，hover 时装饰各自反向位移旋转、标题硬切撞色；主按钮 hover 硬切蜜黄、按下位移 6px 且阴影归零；150ms 硬切过渡。
 - **韩式极简**：暖白画布 `#faf9f7`、石板蓝 `#3d4a5c` 文字、藕粉/鼠尾草绿/米沙低饱和粉彩；白色卡片 24px 大圆角、1px 10% 细边、几乎不可见的柔影；只用 300–500 字重、不用全大写与宽字距。
 - **可爱极简**：暖白 `#fff7ed` 底、粉色 `#f9a8d4` 主色、薰衣草/天蓝/奶油黄点缀；全圆角药丸卡片与按钮、柔粉阴影、圆润加粗字体，hover 1.05 / active 0.95 的带回弹交互。
+- **夜间深色**（v0.0.0.08）：纯深灰黑画布 `#0a0c10`、无光斑无模糊；实色面板 `#141821` + 1px 细描边 `#212838`；月白文字 `#e6e9f0`、琥珀强调 `#e8a94f`、图表蓝/琥珀/绿夜间调色；顶底栏/弹层/输入框/按钮/日历/清单全部实色化，适合夜间护眼。
 
-五套风格功能完全一致。
+六套风格功能完全一致。
+
+**PWA**：`manifest.webmanifest` + `sw.js` + 图标（192/512/180），线上与本地 `serve.js` 下可直接「添加到主屏幕」独立窗口打开，service worker 网络优先 + 离线回退缓存（缓存名带版本号 `daily-recipe-v<版本>`）。
+
+**打印 / 导出 PDF**：设置页「打印 / 导出 PDF」卡片与采购清单头部「打印」按钮调用打印；打印时自动切换浅色排版、隐藏顶/底栏与操作按钮、只输出当前标签页。
 
 ## 版本管理
 
@@ -24,12 +29,17 @@ v0.0.0.01 已保存为存档版本。**后续每次修改（功能 / 样式 / �
 - **版本号唯一来源**：根目录 `VERSION` 文件；`node build-preview.js` 构建时把 `v__VERSION__` 占位符替换成当前版本，并生成 `preview-v<版本>.html`（页面标题、顶栏、页脚、网页标题同步变化）
 - **一键递增**：`node bump-version.js`（自动同步 `VERSION`、`app/build.gradle` 的 versionName/versionCode、README 当前版本行、验收脚本里的预览文件名，并在 `CHANGELOG.md` 插入新条目占位）
 - **版本记录**：`CHANGELOG.md`（每个版本改了什么、验收结果）
-- **历史快照**：`versions/v<版本>/`（自包含单文件 + 核心源码 + 说明）；v0.0.0.01–v0.0.0.07 已存档，另附 zip
+- **历史快照**：`versions/v<版本>/`（自包含单文件 + 核心源码 + 说明）；v0.0.0.01–v0.0.0.08 已存档，另附 zip
 
-## 当前版本功能（v0.0.0.07）
+## 当前版本功能（v0.0.0.08）
 
 五个标签页：**食谱 / 统计 / 建议 / 管理 / 设置**。
 
+- **v0.0.0.08 新增（全端口完善）**：
+  - **PWA 安装**：`manifest.webmanifest`、`sw.js`（网络优先 + 离线回退，缓存名 `daily-recipe-v0.0.0.08`）、图标 `icon-192.png` / `icon-512.png` / `apple-touch-icon.png`；head 加 `application-name`、`apple-mobile-web-app-*`、`mobile-web-app-capable` 等 meta。线上与本地 `serve.js` 下可「添加到主屏幕」独立打开，离线可用；`file://` 单文件模式自动跳过注册。
+  - **夜间深色主题（第六套）**：`night` / `body.theme-night`——纯深灰黑画布 `#0a0c10`、实色面板 `#141821` + 细描边、月白文字 `#e6e9f0`、琥珀强调 `#e8a94f`，无光斑无模糊；图表/热力图配色与 SVG 图标线宽（1.75）同步适配；顶栏循环与设置页按钮、主题色卡 `.th-sw-night` 均已加入。
+  - **打印 / 导出 PDF**：`@media print` 浅色打印排版（隐藏顶/底栏、弹层、操作按钮，只输出当前标签页、@page 12mm 边距、强制白底黑字去阴影去过渡）；设置页「打印 / 导出 PDF」卡片与采购清单头部「打印」按钮（`data-act="print-page"`）调用系统打印/另存 PDF；新增 `printer` 图标。
+  - **安卓端 WebView 壳 + release 签名**：APK 内置 `assets/index.html`（与网页版同一份构建产物，功能完全对齐）；`MainActivity` 改为 WebView 壳（JS / DOM Storage / 文件选择器 onShowFileChooser / 外部链接系统浏览器 / 返回键 goBack）；AndroidManifest 增加 `INTERNET` 权限；配置 release 签名 `app/release.keystore`（别名 `dailyrecipe`，仅个人自用）并产出 `daily-recipe-v0.0.0.08.apk`（release 构建，v2 签名通过）；`build-preview.js` 自动把 `index.html` 同步到 `app/src/main/assets/index.html`；`app/build.gradle` 关闭 release lint（离线环境缺 lint-gradle 依赖）。
 - **v0.0.0.07 新增（完善 9 项）**：
   - **单价按单位记录与换算**：保存单价时一并记录计价单位（按菜谱库最常见单位自动确定，输入食材名即时提示
     「将按 元/500g 保存…」），单价单位与食材用量不同时自动换算（如 30 元/只的大虾 → 200g 计 300 元）；
@@ -156,9 +166,9 @@ v0.0.0.01 已保存为存档版本。**后续每次修改（功能 / 样式 / �
   - 清空全部数据（二次确认）。
 - **界面**：暖色系主题（番茄橙 + 鼠尾草绿），跟随系统深浅色。
 
-> v0.0.0.07 已存档（历史版本 v0.0.0.01–v0.0.0.06 快照保留在 `versions/`）；后续改动请按「版本管理」先执行 `node bump-version.js` 递增版本号。营养数据为每份估算值，仅供统计参考，不构成医疗建议。
+> v0.0.0.08 已存档（历史版本 v0.0.0.01–v0.0.0.07 快照保留在 `versions/`）；后续改动请按「版本管理」先执行 `node bump-version.js` 递增版本号。营养数据为每份估算值，仅供统计参考，不构成医疗建议。
 
-**手机界面预览**：`preview-v0.0.0.07.html`（用浏览器打开，底部切换标签，字体大、可缩放）。
+**手机界面预览**：`preview-v0.0.0.08.html`（用浏览器打开，底部切换标签，字体大、可缩放）。
 
 ## 一、当前机器状态
 
@@ -171,9 +181,14 @@ v0.0.0.01 已保存为存档版本。**后续每次修改（功能 / 样式 / �
 | Gradle 8.14.3 | `E:\AGradle\gradle-8.14.3` | 可用 |
 | Gradle 依赖缓存 | `.\.gradle-home`（项目内，已从 `E:\AndroidBuild\gh` 复制） | 已缓存此前项目依赖 |
 
-**已验证构建成功**：2026-12-19 23:04 本机实测 `BUILD SUCCESSFUL in 32s`（v0.0.0.07），
-产出 `app\build\outputs\apk\debug\app-debug.apk`（17,028,326 字节，有效 APK，含 AndroidManifest + dex，v2 签名校验通过），
-根目录另存 `daily-recipe-v0.0.0.07.apk`。更早 2026-12-11 17:14 亦曾 `BUILD SUCCESSFUL in 1m 47s`。
+**已验证构建成功**：2026-12-27 19:29 本机实测 `BUILD SUCCESSFUL in 1m 50s`（v0.0.0.08 release），
+产出 `app\build\outputs\apk\release\app-release.apk`（11,275,203 字节，release 签名 v2 校验通过），
+根目录另存 `daily-recipe-v0.0.0.08.apk`（SHA-256 `0355fe993ef29a38ddcdab42a5fb42fba5460703abce54f253a84d021dcd0daa`）。
+此前的 v0.0.0.07 于 2026-12-19 23:04 实测 `BUILD SUCCESSFUL in 32s`（debug，17,028,326 字节）。更早 2026-12-11 17:14 亦曾 `BUILD SUCCESSFUL in 1m 47s`。
+
+**v0.0.0.08 安卓壳说明**：`MainActivity` 为 WebView 壳，启动加载 `file:///android_asset/index.html`（由 `node build-preview.js` 同步，
+与网页版同一份产物，六主题/SVG 图标/冰箱/周计划/OCR/扫码/分享/备份/打印等全部对齐）。原 Compose 原生界面文件保留在仓库中仅作参考。
+release 签名使用 `app/release.keystore`（别名 `dailyrecipe`，口令 `dailyrecipe2026`，自用测试证书）；`lint { checkReleaseBuilds false }` 避免离线构建拉取 lint 依赖。
 
 排查过程中逐个解决的问题（均已固化到配置里）：
 1. **Gradle 缓存目录**：从 `E:\AndroidBuild\gh`（会因 `native-platform.dll.lock` 拒绝访问）
@@ -267,17 +282,21 @@ AndroidApp/
 | minSdk | 24（覆盖 Android 5.0+ 绝大多数设备） |
 | Compose BOM | 2024.10.00 |
 | Material 3 | 是 |
-| 语言/UI | Kotlin + Jetpack Compose（声明式 UI） |
+| 语言/UI | Kotlin + WebView 壳（加载 `assets/index.html`，与网页版同源；原 Compose 界面保留为参考） |
 | 构建脚本 DSL | Groovy（`.gradle`，兼容性更稳）；业务代码仍为 Kotlin |
 | 实际构建用 Gradle | 8.14.3（`E:\AGradle`），Wrapper 8.7 供 IDE 备用 |
 
 ## 五、后续扩展约定
 
-- **入口页面**：`app/src/main/java/com/example/myapp/MainActivity.kt` 里的 `AppContent()`。
-  后续功能主要在这里替换/扩展；`AppShell()` 已备好 TopAppBar、FAB、Snackbar。
-- **导航**：功能变多时，在 app 模块引入 `androidx.navigation:navigation-compose`。
-- **主题**：统一在 `ui/theme/` 调整，不要在业务代码里写死颜色。
-- **新以致用**：告诉我要做什么功能，我按上述约定往骨架里填代码。
+- **入口页面（v0.0.0.08 起）**：`app/src/main/java/com/example/myapp/MainActivity.kt` 是 WebView 壳，
+  加载 `file:///android_asset/index.html`。网页端任何功能改动只需改 `preview.template.html` / `recipe-core.js` 后
+  运行 `node build-preview.js`——会同时生成 `preview-v<版本>.html`、`index.html`、`web/index.html` 并同步
+  `app/src/main/assets/index.html`，重跑 Gradle 即可让安卓端获得同样功能。
+- **原 Compose 界面**：`ui/` 下的 `DailyRecipeScreen / NutritionScreen / AdviceScreen / SettingsScreen` 与
+  `data/MealRepository.kt`、`RecipeCatalog.kt`、`IngredientNutrition.kt` 保留在仓库中仅作参考，
+  不再作为 APK 入口（新增功能加到网页端即可，无需两边维护）。
+- **构建**：`assembleDebug` / `assembleRelease`（release 使用 `app/release.keystore` 签名，见第一节）。
+- **新以致用**：告诉我要做什么功能，网页端改完构建即可同时更新网页与安卓。
 
 ## 六、菜谱库维护
 
@@ -300,7 +319,7 @@ AndroidApp/
 - 修改菜谱或食材数据后必须依次运行：
   1. `node test-recipe-core.js` —— 校验数据结构、数量与菜系覆盖
   2. `node sync-kotlin-catalog.js` —— 同步生成 Kotlin 的 `RecipeCatalog.kt` 与 `IngredientNutrition.kt`
-  3. `node build-preview.js` —— 重新生成自包含 `preview-v0.0.0.07.html`
+  3. `node build-preview.js` —— 重新生成自包含 `preview-v0.0.0.08.html`
   4. `node test-ui-browser.js` —— 浏览器交互验收（需先启动本地服务器与调试浏览器）
   5. `node verify-date-sheet-size.js` —— 日期弹层固定尺寸验收：12 个月来回切、年/月/日
      三级切换、年份跨 27 年翻页、换日期重开、有无记录文案切换，断言弹层宽/高/底边完全不变
@@ -315,12 +334,13 @@ AndroidApp/
      彩色柔光阴影、卡片 hover 实际上浮与阴影转靛蓝、靛蓝主按钮 16px 圆角 hover 上浮 4px / 按下内凹、
      圆形图标芯片、输入框聚焦白底 + 4px 外环 + 柔光、弹层规范、图表配色、持久化、小屏无溢出、
      无 JS 异常（79 项）
-  9. `node verify-themes.js` —— 五主题循环与韩式极简 / 可爱极简验收：五主题循环切换、设置页五选项、
-     画布/文字/卡片/按钮/输入框/胶囊标签的计算样式、韩式 400ms ease-out 与可爱回弹曲线、
-     聚焦外环、持久化、主题类互斥、窄屏无溢出、功能无损、无 JS 异常（90 项）
+  9. `node verify-themes.js` —— 六主题循环与韩式极简 / 可爱极简 / 夜间深色验收：六主题循环切换、
+     设置页六选项与色卡、画布/文字/卡片/按钮/输入框/胶囊标签的计算样式、韩式 400ms ease-out 与可爱回弹曲线、
+     夜间深色画布 `#0a0c10` / 面板 `#141821` / 琥珀主按钮、聚焦外环、持久化、主题类互斥、窄屏无溢出、
+     功能无损、无 JS 异常（98 项）
   9. `node verify-add-date.js` —— 「记一餐」日期选择验收：默认当前日期、进入记录日期选择器、
      选择/返回/回到今天、写入所选日期且不影响今天、记到哪天切到哪天、全局日期条不受影响、
-     五主题下按钮样式、无 JS 异常（47 项）
+     六主题下按钮样式、无 JS 异常（47 项）
   10. `node verify-v003.js` —— 菜谱库扩充验收：441 道菜 / 303 食材 / 19 菜系、无重复 id 与菜名、
      各菜系覆盖数量、日常场景覆盖（早餐/面食/家常/汤羹/凉菜/西餐/日韩/东南亚等关键字菜）、
      全部食材可解析、单份热量区间、浏览器内菜系下拉 20 项筛选与食材库 303 条渲染（30 项）
@@ -360,6 +380,12 @@ AndroidApp/
      识餐同义词与空白容错、单价提示与保存单位、OCR 多 CDN / 超时 mock、健康同步统一有效目标与清除、
      分享二维码尺寸 / 长内容退化 / 排除已备、jsQR 离线扫码导入、入库单位换算合并、趋势图刻度与提示、
      选图按钮化与无障碍；小屏 360×640 / 320×568 五标签页与 6 个新弹层无溢出（112 项）
+  20. `node verify-v008.js` —— v0.0.0.08 全端口完善验收（核心 + 浏览器，91 项）：
+     PWA（manifest / sw 激活 / Cache Storage v0.0.0.08 / 离线命中 index.html / 图标 192+512+180 / web 同源）；
+     夜间深色主题（25 项样式与变量、持久化、六按钮色卡、切回 glass 清理、360/320 无溢出）；
+     打印（@media print 规则、设置页卡片、采购清单打印按钮、点击调用 window.print 一次、
+     `Emulation.setEmulatedMedia(print)` 下隐藏顶底栏与打印卡片、白底、去阴影、只留激活页）；
+     安卓（assets/index.html 与网页产物一致、MainActivity WebView 壳、INTERNET 权限、release 签名与 keystore）
 
 ## 七、实时共享（已内置，开箱即用）
 

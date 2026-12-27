@@ -55,4 +55,83 @@ fs.writeFileSync(path.join(dir, 'index.html'), out, 'utf8');
 var webDir = path.join(dir, 'web');
 if (!fs.existsSync(webDir)) fs.mkdirSync(webDir);
 fs.writeFileSync(path.join(webDir, 'index.html'), out, 'utf8');
-console.log('已生成 ' + outName + ' + index.html + web/index.html (' + out.length + ' 字节) · v' + version);
+
+// ---------- PWA：manifest + service worker + 图标（v0.0.0.08 起） ----------
+// 线上（web/）与根目录各放一份：web/ 供线上安装，根目录供本地 serve.js 调试 PWA
+var pwaDirs = [dir, webDir];
+var manifest = {
+  name: '每日食谱',
+  short_name: '每日食谱',
+  description: '每日食谱 · 离线可用的饮食记录与营养统计',
+  lang: 'zh-CN',
+  start_url: './',
+  scope: './',
+  display: 'standalone',
+  orientation: 'portrait',
+  background_color: '#0b1322',
+  theme_color: '#0b1322',
+  icons: [
+    { src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+    { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' }
+  ]
+};
+var manifestText = JSON.stringify(manifest, null, 2) + '\n';
+var swText = [
+  '/* 每日食谱 service worker（v' + version + '）—— 网络优先，离线回退缓存 */',
+  "var CACHE = 'daily-recipe-v" + version + "';",
+  "var ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];",
+  "self.addEventListener('install', function (e) {",
+  "  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }).then(function () { return self.skipWaiting(); }));",
+  "});",
+  "self.addEventListener('activate', function (e) {",
+  "  e.waitUntil(caches.keys().then(function (keys) {",
+  "    return Promise.all(keys.filter(function (k) { return k.indexOf('daily-recipe-') === 0 && k !== CACHE; }).map(function (k) { return caches.delete(k); }));",
+  "  }).then(function () { return self.clients.claim(); }));",
+  "});",
+  "self.addEventListener('fetch', function (e) {",
+  "  var req = e.request;",
+  "  if (req.method !== 'GET') return;",
+  "  var url = new URL(req.url);",
+  "  if (url.origin !== self.location.origin) return;",
+  "  if (req.mode === 'navigate') {",
+  "    e.respondWith(fetch(req).then(function (res) {",
+  "      var copy = res.clone();",
+  "      if (res && res.ok) caches.open(CACHE).then(function (c) { c.put('./index.html', copy); });",
+  "      return res;",
+  "    }).catch(function () {",
+  "      return caches.match('./index.html').then(function (r) { return r || caches.match('./'); });",
+  "    }));",
+  "    return;",
+  "  }",
+  "  e.respondWith(caches.match(req).then(function (hit) {",
+  "    if (hit) return hit;",
+  "    return fetch(req).then(function (res) {",
+  "      if (res && res.ok && res.type === 'basic') {",
+  "        var copy = res.clone();",
+  "        caches.open(CACHE).then(function (c) { c.put(req, copy); });",
+  "      }",
+  "      return res;",
+  "    });",
+  "  }));",
+  "});",
+  ''
+].join('\n');
+var pwaIcons = [
+  ['favicon-512.png', 'icon-512.png'],
+  ['android-xxxhdpi-192.png', 'icon-192.png'],
+  ['apple-touch-180.png', 'apple-touch-icon.png']
+];
+pwaDirs.forEach(function (d) {
+  fs.writeFileSync(path.join(d, 'manifest.webmanifest'), manifestText, 'utf8');
+  fs.writeFileSync(path.join(d, 'sw.js'), swText, 'utf8');
+  pwaIcons.forEach(function (pair) {
+    var src = path.join(dir, 'app-icon', pair[0]);
+    if (fs.existsSync(src)) fs.copyFileSync(src, path.join(d, pair[1]));
+  });
+});
+// 安卓 WebView 壳：把同一份 index.html 同步到 app/src/main/assets（v0.0.0.08 起）
+var assetsDir = path.join(dir, 'app', 'src', 'main', 'assets');
+if (!fs.existsSync(assetsDir)) fs.mkdirSync(assetsDir, { recursive: true });
+fs.writeFileSync(path.join(assetsDir, 'index.html'), out, 'utf8');
+console.log('已同步 app/src/main/assets/index.html（安卓 WebView 壳）');
+console.log('已生成 ' + outName + ' + index.html + web/index.html (' + out.length + ' 字节) · v' + version + ' · 含 PWA（manifest/sw/图标）');

@@ -58,13 +58,13 @@ async function main() {
 
   await send('Runtime.enable'); await send('Page.enable');
   await send('Emulation.setDeviceMetricsOverride', { width: 430, height: 844, deviceScaleFactor: 2, mobile: true });
-  await send('Page.navigate', { url: 'http://127.0.0.1:8733/preview-v0.0.0.07.html' });
+  await send('Page.navigate', { url: 'http://127.0.0.1:8733/preview-v0.0.0.08.html' });
   await sleep(1400);
   await ev('localStorage.clear();location.reload()');
   await sleep(1400);
   await ready();
 
-  console.log('\n▸ 顶栏按钮五主题循环（玻璃 → 柔和 → 孟菲斯 → 韩式 → 可爱 → 玻璃）');
+  console.log('\n▸ 顶栏按钮六主题循环（玻璃 → 柔和 → 孟菲斯 → 韩式 → 可爱 → 夜间 → 玻璃）');
   ok(await ev('window.__recipeApp.getTheme()') === 'glass', '默认 glass');
   await ev("document.querySelector('[data-act=toggle-theme]').click()"); await sleep(300);
   ok(await ev('window.__recipeApp.getTheme()') === 'soft', '第 1 次 → soft');
@@ -84,14 +84,19 @@ async function main() {
   await ev("document.querySelector('[data-act=toggle-theme]').click()"); await sleep(300);
   ok(await ev('window.__recipeApp.getTheme()') === 'cute', '第 4 次 → cute');
   await ev("document.querySelector('[data-act=toggle-theme]').click()"); await sleep(300);
-  ok(await ev('window.__recipeApp.getTheme()') === 'glass', '第 5 次回到 glass');
+  ok(await ev('window.__recipeApp.getTheme()') === 'night', '第 5 次 → night');
+  ok(await ev("document.body.classList.contains('theme-night')") === true, 'body 加上 theme-night');
+  ok(/夜间深色/.test(await ev('document.title')), '标题切为夜间深色');
+  ok(await ev("document.querySelector('meta[name=theme-color]').content") === '#0a0c10', '主题色 meta #0a0c10');
+  await ev("document.querySelector('[data-act=toggle-theme]').click()"); await sleep(300);
+  ok(await ev('window.__recipeApp.getTheme()') === 'glass', '第 6 次回到 glass');
 
-  console.log('\n▸ 设置页五选项');
+  console.log('\n▸ 设置页六选项');
   await ev("document.querySelector('[data-tab=settings]').click()"); await sleep(300);
-  for (var nm of ['glass', 'soft', 'memphis', 'korean', 'cute']) {
+  for (var nm of ['glass', 'soft', 'memphis', 'korean', 'cute', 'night']) {
     ok(await ev("!!document.querySelector('[data-act=set-theme][data-theme=" + nm + "]')") === true, '有 ' + nm + ' 选项');
   }
-  ok(await ev("document.querySelectorAll('#page-settings .theme-pick .glass-btn').length") === 5, '设置页外观风格共 5 个按钮');
+  ok(await ev("document.querySelectorAll('#page-settings .theme-pick .glass-btn').length") === 6, '设置页外观风格共 6 个按钮');
   ok(await ev("!document.querySelector('[data-act=set-theme][data-theme=doodle]')") === true, '旧的涂鸦选项已替换为孟菲斯');
 
   /* ===================== 韩式极简 ===================== */
@@ -208,7 +213,7 @@ async function main() {
   ok(await ev("document.body.classList.contains('theme-cute')") === true, '刷新后类保持');
   ok(await ev("!document.body.classList.contains('theme-korean')") === true, '不会残留 korean 类');
 
-  console.log('\n▸ 五主题互不残留');
+  console.log('\n▸ 六主题互不残留');
   await setTheme('korean'); await sleep(200);
   ok(await ev("!document.body.classList.contains('theme-cute')") === true, '切到 korean 时清掉 cute 类');
   await setTheme('memphis'); await sleep(200);
@@ -216,8 +221,12 @@ async function main() {
   ok(await ev("!document.body.classList.contains('theme-soft')") === true, 'memphis 下无 soft 类');
   await setTheme('soft'); await sleep(200);
   ok(await ev("document.body.classList.contains('theme-soft') && !document.body.classList.contains('theme-memphis')") === true, '切到 soft 时清掉 memphis 类');
+  await setTheme('night'); await sleep(200);
+  ok(await ev("document.body.classList.contains('theme-night') && !document.body.classList.contains('theme-soft')") === true, '切到 night 时清掉 soft 类');
+  ok(await css('body', 'background-color') === 'rgb(10, 12, 16)', '夜间深色画布 #0a0c10', await css('body', 'background-color'));
+  ok(await css('.datebar', 'background-color') === 'rgb(20, 24, 33)', '夜间深色面板 #141821', await css('.datebar', 'background-color'));
   await setTheme('glass'); await sleep(200);
-  ok(await ev("!document.body.classList.contains('theme-korean') && !document.body.classList.contains('theme-cute') && !document.body.classList.contains('theme-soft') && !document.body.classList.contains('theme-memphis')") === true, '切回 glass 时清掉所有主题类');
+  ok(await ev("!document.body.classList.contains('theme-korean') && !document.body.classList.contains('theme-cute') && !document.body.classList.contains('theme-soft') && !document.body.classList.contains('theme-memphis') && !document.body.classList.contains('theme-night')") === true, '切回 glass 时清掉所有主题类');
   ok(await css('.datebar', 'border-radius') === '24px', '玻璃拟态回归正常');
 
   console.log('\n▸ 异常检查');

@@ -1,0 +1,26 @@
+{
+  "name": "每日食谱",
+  "short_name": "每日食谱",
+  "description": "每日食谱 · 离线可用的饮食记录与营养统计",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1322",
+  "theme_color": "#0b1322",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -4,7 +4,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /** 应用版本号（与根目录 VERSION / app/build.gradle 保持一致） */
-const val APP_VERSION = "v0.0.0.07"
+const val APP_VERSION = "v0.0.0.08"
 
 /** 默认每日热量目标（kcal） */
 const val DEFAULT_CALORIE_TARGET = 2000.0

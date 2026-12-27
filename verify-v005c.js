@@ -1,4 +1,4 @@
-/* v0.0.0.07 补充修订三验收：13 项新功能（版本号保持 v0.0.0.07 不变）
+/* v0.0.0.08 补充修订三验收：13 项新功能（版本号保持 v0.0.0.08 不变）
  *   一、最推荐先做：一周菜单规划 / 记餐自动扣减冰箱库存（可开关、可撤销）/ 今日营养缺口与补餐建议 /
  *                  体重与目标（趋势图 + 联动热量推荐）/ 做法步骤（步骤 + 时长 + 难度）
  *   二、值得做：份量快捷调整 / 整日与整周复制 / 忌口与过敏原过滤 / 冰箱临期提醒 /
@@ -27,13 +27,13 @@ function weekDatesNode(base) {
   return out;
 }
 var TODAY = dstr(new Date());
-var URL = 'http://127.0.0.1:8733/preview-v0.0.0.07.html';
+var URL = 'http://127.0.0.1:8733/preview-v0.0.0.08.html';
 
 console.log('\n▸ 版本与静态检查（版本号保持不变）');
-ok(fs.readFileSync('VERSION', 'utf8').trim() === '0.0.0.07', 'VERSION 保持 0.0.0.07');
-ok(C.APP_VERSION === 'v0.0.0.07', '核心 APP_VERSION 保持 v0.0.0.07', C.APP_VERSION);
-var htmlSrc = fs.readFileSync('preview-v0.0.0.07.html', 'utf8');
-ok(htmlSrc.indexOf('每日食谱 v0.0.0.07') >= 0, '构建产物标题版本为 v0.0.0.07');
+ok(fs.readFileSync('VERSION', 'utf8').trim() === '0.0.0.08', 'VERSION 保持 0.0.0.08');
+ok(C.APP_VERSION === 'v0.0.0.08', '核心 APP_VERSION 保持 v0.0.0.08', C.APP_VERSION);
+var htmlSrc = fs.readFileSync('preview-v0.0.0.08.html', 'utf8');
+ok(htmlSrc.indexOf('每日食谱 v0.0.0.08') >= 0, '构建产物标题版本为 v0.0.0.08');
 ['plan-sheet', 'plan-pick-sheet', 'copyday-sheet', 'report-sheet', 'weight-sheet', 'step-sheet', 'share-code-sheet'].forEach(function (cls) {
   ok(htmlSrc.indexOf(cls) >= 0, '新弹层布局类存在：' + cls);
 });
@@ -376,6 +376,8 @@ var MEASURE = "(function(){var s=document.querySelector('#sheet');if(!s||!s.offs
   var merged = await ev("(function(){var es=window.__recipeApp.repo.getDay(" + JSON.stringify(TODAY) + ");return es.length===5&&es.every(function(e){return e.servings===2;});})()");
   ok(merged === true, '确认后同菜合并份数（各菜 1 → 2 份）', await ev("window.__recipeApp.repo.getDay(" + JSON.stringify(TODAY) + ")"));
   await click('#recipeBody [data-act="open-copy-day"]', 380);
+  // 若今天恰为周日，前面的「明天」复制目标（下周一）已落在下一周，先清掉避免污染整周复制断言
+  await ev("window.__recipeApp.repo.clearDay(" + JSON.stringify(toDefault) + ");true");
   await click('#sheet [data-act="do-copy-week"]', 350);
   ok((await sheetTitle()).indexOf('复制本周') >= 0, '复制整周前弹出确认');
   await confirmYes();

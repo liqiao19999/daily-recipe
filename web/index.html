@@ -7,7 +7,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0b1322">
-<title>每日食谱 v0.0.0.07 · 玻璃拟态</title>
+<meta name="application-name" content="每日食谱">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="每日食谱">
+<link rel="manifest" href="manifest.webmanifest">
+<title>每日食谱 v0.0.0.08 · 玻璃拟态</title>
 <style>
 /* ============================================================
    玻璃拟态风格（StyleKit glassmorphism 规范）
@@ -1613,6 +1619,96 @@ body.theme-cute .confirm-warn{background:rgba(249,168,212,0.14);border:1px solid
 body.theme-cute .confirm-msg{color:#57534e}
 body.theme-cute .theme-pick .glass-btn.on{background:rgba(249,168,212,0.20);border-color:#f9a8d4;transform:none}
 
+/* ============================================================
+   夜间深色（StyleKit night 规范）—— 主题六，可切换（v0.0.0.08 新增）
+   只在 body.theme-night 下生效：纯深灰底 #0a0c10、无光斑无模糊、
+   实色面板 #141821 + 细描边 #212838、琥珀强调 #e8a94f、月白文字 #e6e9f0
+   ============================================================ */
+html:has(body.theme-night){background:#07090d}
+body.theme-night{
+  --color-night-deep:#050609; --color-night:#0a0c10; --color-night-steel:#141821;
+  --color-moon-steel:#3a4559; --color-moonlight:#8fa0bd;
+  --color-champagne:#e8a94f;
+  --color-glass-fill:#141821; --color-glass-raised:#1a202c; --color-glass-border:#212838;
+  --text:#e6e9f0; --muted:#8e99ad;
+  --glass-blur:none;
+  --glass-shadow:0 8px 24px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.04);
+  --glass-shadow-hover:0 12px 28px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.06);
+  --chart-protein:#6ea8fe; --chart-fat:#e8a94f; --chart-carb:#7dd3a0;
+  --chart-track:#1c2230; --chart-empty:#2a3244;
+  --chart-focus:#6ea8fe; --chart-value:#e8a94f;
+  --heat-0:#141821; --heat-1:#2a3a52; --heat-2:#3d5676; --heat-3:#c9853a; --heat-4:#e8a94f; --have-color:#3fb98a;
+  background:#0a0c10; color:var(--text);
+}
+body.theme-night .ambient,body.theme-night .glow{display:none}
+body.theme-night .phone{background:#0a0c10}
+
+/* 实色面板：无模糊、细描边 */
+body.theme-night .glass-panel,body.theme-night .glass-soft{
+  background:#141821;border:1px solid #212838;backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+body.theme-night .glass-panel:hover{background:#181d28;border-color:#2c3547;box-shadow:var(--glass-shadow-hover);transform:none}
+body.theme-night .hero{background:#11151d;border-color:#1e2635}
+body.theme-night .summary-panel{background:#171c26}
+body.theme-night .lib-entry{background:#141821;border-color:#232b3a}
+body.theme-night .lib-entry:hover{background:#191f2b;border-color:#33405a}
+body.theme-night .lib-entry .le-main b{color:var(--text)}
+body.theme-night .lib-entry .le-main span,body.theme-night .lib-entry .le-arrow{color:var(--muted)}
+
+/* 顶栏 / 底栏 */
+body.theme-night .night-nav{background:rgba(12,15,21,0.97);border-bottom:1px solid #1b2230;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.theme-night .bottomnav{background:rgba(12,15,21,0.98);border-top:1px solid #1b2230;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.theme-night .brand-title{color:var(--text)}
+body.theme-night .brand-ver{color:var(--muted)}
+
+/* 按钮 / 控件 */
+body.theme-night .glass-btn,body.theme-night .nav-arrow,body.theme-night .stepper,
+body.theme-night .mini-btn,body.theme-night .sheet-close{
+  background:#1a202c;border-color:#2a3345;color:var(--muted);
+}
+body.theme-night .glass-btn:hover,body.theme-night .glass-btn.on,
+body.theme-night .nav-arrow:hover,body.theme-night .stepper:hover,
+body.theme-night .mini-btn:hover,body.theme-night .sheet-close:hover{
+  background:#232b3b;border-color:#3a465d;color:var(--text);
+}
+body.theme-night .glass-btn:focus-visible,body.theme-night .nav-arrow:focus-visible,
+body.theme-night .mini-btn:focus-visible,body.theme-night .sheet-close:focus-visible{outline:2px solid var(--color-moonlight);outline-offset:2px}
+body.theme-night .theme-toggle{background:#1a202c;border-color:#2a3345;color:var(--text)}
+body.theme-night .theme-toggle:hover{background:#232b3b}
+body.theme-night .cta-primary{background:#e8a94f;color:#0a0c10}
+body.theme-night .cta-primary:hover{background:#f2b968;color:#0a0c10;box-shadow:0 10px 26px rgba(232,169,79,0.22)}
+body.theme-night .btn-danger.strong{color:#f0a8a0;border-color:rgba(224,120,96,0.45);background:rgba(224,120,96,0.14)}
+
+/* 输入框 */
+body.theme-night .glass-input,body.theme-night .area{background:#161b24;border-color:#2a3345;color:var(--text)}
+body.theme-night .glass-input::placeholder{color:#5c6880}
+body.theme-night .glass-input:focus,body.theme-night .area:focus{border-color:rgba(232,169,79,0.55);box-shadow:0 0 0 3px rgba(232,169,79,0.14)}
+
+/* 日历 / 列表 / 快捷入口 */
+body.theme-night .cal-cell:hover:not(.blank){background:#1b2230}
+body.theme-night .month-cell:hover{background:#1b2230}
+body.theme-night .cal-title-wrap .cal-title:hover{background:#1b2230}
+body.theme-night .quick-chip,body.theme-night .add-date-btn{background:#171c26;border-color:#283142}
+body.theme-night .quick-chip:hover,body.theme-night .add-date-btn:hover{background:#1e2532;border-color:#36425a}
+body.theme-night .shop-check{background:#1a202c;border-color:#36425a}
+body.theme-night .ing-row.done .shop-check{background:var(--color-champagne);border-color:var(--color-champagne);color:#0a0c10}
+body.theme-night .custom-row,body.theme-night .ing-lib-row{border-bottom-color:#1e2532}
+
+/* 弹层 */
+body.theme-night .sheet-backdrop{background:rgba(0,0,0,0.72);backdrop-filter:none;-webkit-backdrop-filter:none}
+body.theme-night .sheet{
+  background:#12161f;border:1px solid #232b3b;border-bottom:none;
+  box-shadow:0 -12px 40px rgba(0,0,0,0.6);backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+body.theme-night .sheet-head{background:#12161f;border-bottom:1px solid #1e2533}
+body.theme-night .pick{background:#171c26;border-color:#283142}
+body.theme-night .pick:hover{background:#1d2430;border-color:#3a4760}
+body.theme-night .toast{background:#2a3446;color:#f2f4f8;border:1px solid #3d4a63;box-shadow:0 8px 24px rgba(0,0,0,0.5);backdrop-filter:none;-webkit-backdrop-filter:none}
+body.theme-night .confirm-warn{background:rgba(224,120,96,0.12);border-color:rgba(224,120,96,0.34);color:#f0a8a0}
+body.theme-night .pill{background:#1a202c;border-color:#2a3345;color:var(--muted)}
+body.theme-night .tag{background:rgba(232,169,79,0.12);border-color:rgba(232,169,79,0.30);color:#f0bc6e}
+body.theme-night .theme-pick .glass-btn.on{background:rgba(232,169,79,0.14);border-color:rgba(232,169,79,0.45);color:#f0c27b}
+
 /* ---------- 记一餐：记录日期选择按钮（随主题变化） ---------- */
 .add-date-block{margin-bottom:4px}
 .add-date-btn{
@@ -2308,6 +2404,7 @@ body.theme-memphis{--ic-sw:2.5}
 body.theme-soft{--ic-sw:1.85}
 body.theme-korean{--ic-sw:1.55}
 body.theme-cute{--ic-sw:2.15}
+body.theme-night{--ic-sw:1.75}
 body.theme-memphis .icn{stroke-linecap:square;stroke-linejoin:miter}
 .theme-toggle .icn{width:20px;height:20px;vertical-align:0}
 .shop-check .icn{width:12px;height:12px;stroke-width:2.8;vertical-align:0}
@@ -2337,7 +2434,37 @@ body.theme-memphis .icn{stroke-linecap:square;stroke-linejoin:miter}
 .th-sw-cute{background:#fff7ed}
 .th-sw-cute i:first-child{background:#f9a8d4}
 .th-sw-cute i:last-child{background:#a78bfa}
+.th-sw-night{background:linear-gradient(135deg,#0a0c10,#171c26)}
+.th-sw-night i:first-child{background:#e8a94f;box-shadow:0 0 0 2px rgba(232,169,79,.28)}
+.th-sw-night i:last-child{background:rgba(255,255,255,.42)}
 @media (max-width:360px){.theme-pick .glass-btn{padding-left:8px;padding-right:8px;gap:5px;font-size:12px}.th-sw{width:24px;height:18px}.th-sw i:first-child{width:6px;height:6px;left:3px;bottom:3px}.th-sw i:last-child{width:4px;height:4px;right:3px;top:3px}.th-sw-memphis i:first-child{width:6px;height:6px}.th-sw-memphis i:last-child{width:5px;height:5px}}
+/* ---------- 打印 / 导出 PDF（v0.0.0.08）：统一浅色排版，只输出当前激活页 ---------- */
+@media print{
+  @page{margin:12mm}
+  html,body{background:#fff !important;color:#111 !important;display:block !important;min-height:0 !important;overflow:visible !important}
+  body *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ambient,.glow,.night-nav,.bottomnav,.toast,.sheet-backdrop,.sheet,.no-print,
+  .theme-toggle,.nav-arrow,.stepper,.mini-btn,.sheet-close,.glass-btn,.fav-btn,.shop-check,
+  .quick-row,.cal-tabs,.cal-foot,.filter-row,.shop-actions,#printPanel,button.add-date-btn{display:none !important}
+  .phone{width:100% !important;max-width:none !important;min-height:0 !important;background:#fff !important}
+  .content{padding:0 !important}
+  .page{animation:none !important}
+  .page:not(.active){display:none !important}
+  body,body *{color:#111 !important;box-shadow:none !important;text-shadow:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;transition:none !important;animation:none !important}
+  .glass-panel,.glass-soft,.panel,.summary-panel,.hero,.lib-entry,.pick,.datebar,.cal-cell,.year-cell,.month-cell,
+  .st,.tl-item,.ws-row,.custom-row,.pantry-row,.gap-chip,.meal-card{
+    background:#fff !important;border:1px solid #cfd4dc !important;border-radius:8px !important;
+  }
+  .glass-panel,.panel,.hero,.datebar,.lib-entry,.pick{margin-bottom:10px !important;padding:12px !important;break-inside:avoid;page-break-inside:avoid}
+  .glass-panel:hover,.lib-entry:hover,.pick:hover{transform:none !important}
+  .panel-title,.sec-title{font-size:15px !important;margin-bottom:4px !important}
+  .cal-cell.today{border:1.5px solid #111 !important}
+  .cal-cell.sel{background:#eee !important;color:#111 !important}
+  .badge,.pill,.tag,.src,.chip{background:#f1f3f6 !important;border:1px solid #cfd4dc !important;color:#333 !important}
+  .svg,.chart,.trend-svg{max-width:100% !important}
+  input,select,textarea{background:#fff !important;border:1px solid #cfd4dc !important;color:#111 !important}
+  a{color:#111 !important;text-decoration:underline}
+}
 </style>
 </head>
 <body>
@@ -2347,7 +2474,7 @@ body.theme-memphis .icn{stroke-linecap:square;stroke-linejoin:miter}
   <header class="night-nav">
     <div>
       <div class="brand-title">每日食谱</div>
-      <div class="brand-ver">v0.0.0.07</div>
+      <div class="brand-ver">v0.0.0.08</div>
     </div>
     <div style="display:flex;align-items:center;gap:8px">
       <button class="theme-toggle" data-act="toggle-theme" data-ic="palette" aria-label="切换外观风格" title="切换外观风格"></button>
@@ -2387,14 +2514,14 @@ body.theme-memphis .icn{stroke-linecap:square;stroke-linejoin:miter}
     <section class="page" id="page-manage">
       <div class="sec-title">冰箱与菜谱管理</div>
       <div id="manageBody"></div>
-      <div class="footer">每日食谱 · v0.0.0.07</div>
+      <div class="footer">每日食谱 · v0.0.0.08</div>
     </section>
 
     <!-- ===== 设置 ===== -->
     <section class="page" id="page-settings">
       <div class="sec-title">设置</div>
       <div id="settingsBody"></div>
-      <div class="footer">每日食谱 · v0.0.0.07</div>
+      <div class="footer">每日食谱 · v0.0.0.08</div>
     </section>
   </main>
 
@@ -14827,7 +14954,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
   'use strict';
 
   /* ==================== 常量 / 枚举 ==================== */
-  var APP_VERSION = 'v0.0.0.07';
+  var APP_VERSION = 'v0.0.0.08';
   var DEFAULT_CALORIE_TARGET = 2000;
   var KEY_CUSTOM_DISHES = '_custom_dishes';
   var KEY_CALORIE_TARGET = '_calorie_target';
@@ -18774,6 +18901,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
     meat: '<circle cx="12.5" cy="8.5" r="2.5"/><path d="M12.5 2a6.5 6.5 0 0 0-6.22 4.6c-1.1 3.13-.78 3.9-3.18 6.08A3 3 0 0 0 5 18c4 0 8.4-1.8 11.4-4.3A6.5 6.5 0 0 0 12.5 2Z"/><path d="m18.5 6 2.19 4.5a6.48 6.48 0 0 1 .31 2 6.49 6.49 0 0 1-2.6 5.2C15.4 20.2 11 22 7 22a3 3 0 0 1-2.68-1.66L2.4 16.5"/>',
     leaf: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
     bowl: '<path d="M2 12h20a10 10 0 0 1-20 0Z"/><path d="M8 12c0-2.2 1.4-4 4-4s4 1.8 4 4"/><path d="M5 19h14"/>',
+    printer: '<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/>',
     dot: '<circle cx="12" cy="12" r="4"/>'
   };
   var MEAL_ICONS = { BREAKFAST: 'sunrise', LUNCH: 'sun', DINNER: 'moon', SNACK: 'apple' };
@@ -18791,15 +18919,16 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 
   /* ---------- 主题：glass（默认）/ soft / memphis / korean / cute，持久化在本机 ---------- */
   var THEME_KEY = 'recipe_theme_v1';
-  var THEME_TITLE = '每日食谱 v0.0.0.07 · ';
+  var THEME_TITLE = '每日食谱 v0.0.0.08 · ';
   var THEMES = {
     glass:   { cls: '',               title: '玻璃拟态',   name: '玻璃拟态', color: '#0b1322', done: '已切换到玻璃拟态' },
     soft:    { cls: 'theme-soft',     title: '柔和界面风', name: '柔和界面', color: '#f1f5f9', done: '已切换到柔和界面风' },
     memphis: { cls: 'theme-memphis',  title: '孟菲斯风',   name: '孟菲斯',   color: '#fdf6e3', done: '已切换到孟菲斯风' },
     korean:  { cls: 'theme-korean',   title: '韩式极简',   name: '韩式极简', color: '#faf9f7', done: '已切换到韩式极简' },
-    cute:    { cls: 'theme-cute',     title: '可爱极简',   name: '可爱极简', color: '#fff7ed', done: '已切换到可爱极简' }
+    cute:    { cls: 'theme-cute',     title: '可爱极简',   name: '可爱极简', color: '#fff7ed', done: '已切换到可爱极简' },
+    night:   { cls: 'theme-night',    title: '夜间深色',   name: '夜间深色', color: '#0a0c10', done: '已切换到夜间深色' }
   };
-  var THEME_ORDER = ['glass', 'soft', 'memphis', 'korean', 'cute'];
+  var THEME_ORDER = ['glass', 'soft', 'memphis', 'korean', 'cute', 'night'];
   /* 旧版本存过的 doodle（手绘涂鸦）自动迁移为 memphis（孟菲斯） */
   function normTheme(t) { if (t === 'doodle') return 'memphis'; return THEMES[t] ? t : 'glass'; }
   function getTheme() {
@@ -18812,6 +18941,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
     document.body.classList.toggle('theme-memphis', v === 'memphis');
     document.body.classList.toggle('theme-korean', v === 'korean');
     document.body.classList.toggle('theme-cute', v === 'cute');
+    document.body.classList.toggle('theme-night', v === 'night');
     document.body.classList.remove('theme-doodle');
     try { storage.setItem(THEME_KEY, v); } catch (e) {}
     var meta = document.querySelector('meta[name="theme-color"]');
@@ -20054,7 +20184,8 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
     var html = '<div class="glass-panel panel summary-panel">' +
       '<div class="shop-head"><div class="panel-title">' + ico('cart') + ' 需要采购的食材与调料</div>' +
       '<div class="shop-btns"><button class="mini-btn shop-week" data-act="week-shop" aria-label="按周汇总采购清单">' + ico('calendar') + ' 按周汇总</button>' +
-      '<button class="mini-btn" data-act="copy-list">' + ico('clipboard') + ' 复制清单</button></div></div>' +
+      '<button class="mini-btn" data-act="copy-list">' + ico('clipboard') + ' 复制清单</button>' +
+      '<button class="mini-btn no-print" data-act="print-page" aria-label="打印本页或导出 PDF">' + ico('printer') + ' 打印</button></div></div>' +
       '<div class="hint">已按份数自动汇总用量' + (ing.length ? ' · 已备 ' + doneCount + ' / ' + ing.length + (haveCount ? ' · 冰箱已有 ' + haveCount + ' 项' : '') : '') + '</div>';
     if (ing.length) {
       var shopPrices = repo.ingredientPrices();
@@ -20633,13 +20764,14 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
     var html = '';
     var theme = getTheme();
     html += '<div class="glass-panel panel set-block"><div class="panel-title">' + ico('palette') + ' 外观风格</div>' +
-      '<div class="hint">五种风格随时切换，选择会记住：玻璃拟态、柔和界面风、孟菲斯风、韩式极简、可爱极简。</div>' +
+      '<div class="hint">六种风格随时切换，选择会记住：玻璃拟态、柔和界面风、孟菲斯风、韩式极简、可爱极简、夜间深色（护眼）。</div>' +
       '<div class="btn-row theme-pick">' +
       '<button class="glass-btn' + (theme === 'glass' ? ' on' : '') + '" data-act="set-theme" data-theme="glass">' + themeSwatch('glass') + '玻璃拟态</button>' +
       '<button class="glass-btn' + (theme === 'soft' ? ' on' : '') + '" data-act="set-theme" data-theme="soft">' + themeSwatch('soft') + '柔和界面</button>' +
       '<button class="glass-btn' + (theme === 'memphis' ? ' on' : '') + '" data-act="set-theme" data-theme="memphis">' + themeSwatch('memphis') + '孟菲斯</button>' +
       '<button class="glass-btn' + (theme === 'korean' ? ' on' : '') + '" data-act="set-theme" data-theme="korean">' + themeSwatch('korean') + '韩式极简</button>' +
       '<button class="glass-btn' + (theme === 'cute' ? ' on' : '') + '" data-act="set-theme" data-theme="cute">' + themeSwatch('cute') + '可爱极简</button>' +
+      '<button class="glass-btn' + (theme === 'night' ? ' on' : '') + '" data-act="set-theme" data-theme="night">' + themeSwatch('night') + '夜间深色</button>' +
       '</div></div>';
     html += '<div class="glass-panel panel set-block"><div class="panel-title">' + ico('flame') + ' 热量推荐</div>' +
       '<div class="hint">按年龄阶段快速估算，或输入性别、年龄、身高、体重与活动量精确计算</div>' +
@@ -20666,6 +20798,9 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
       '<button class="glass-btn" data-act="import">恢复数据</button></div>' +
       '<div class="btn-row"><button class="mini-btn' + (repo.backupRemindEnabled() ? ' on' : '') + '" data-act="backup-remind-toggle" aria-pressed="' + (repo.backupRemindEnabled() ? 'true' : 'false') + '">' + ico('alarm') + ' 备份提醒：' + (repo.backupRemindEnabled() ? '开（超过 7 天提醒）' : '关') + '</button></div></div>';
     html += sharePanelHtml();
+    html += '<div class="glass-panel panel set-block" id="printPanel"><div class="panel-title">' + ico('printer') + ' 打印 / 导出 PDF</div>' +
+      '<div class="hint">打印当前标签页（食谱与采购清单、统计、建议、管理或设置）；在打印对话框里选择「另存为 PDF」即可保存。打印自动切换为浅色排版。</div>' +
+      '<div class="btn-row"><button class="glass-btn" data-act="print-page">' + ico('printer') + ' 打印当前页</button></div></div>';
     html += '<div class="glass-panel panel set-block"><div class="panel-title accent">' + ico('alert') + ' 危险操作</div>' +
       '<div class="hint">清空所有日期的食谱、自定义菜和目标设置，且不可撤销</div>' +
       '<div class="btn-row"><button class="glass-btn btn-danger" data-act="clear-all">清空全部数据</button>' +
@@ -22199,6 +22334,13 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
         })();
         break;
 
+      /* 打印当前页 / 导出 PDF */
+      case 'print-page':
+        (function () {
+          try { window.print(); } catch (e) { toast('当前环境不支持打印'); }
+        })();
+        break;
+
       /* 今日营养缺口：补餐建议一键记入 */
       case 'gap-add':
         (function () {
@@ -22680,6 +22822,12 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
   renderAll();
   SHARE.autoJoin();
   window.__recipeApp = { state: state, repo: repo, recoState: recoState, copyState: copyState, whatEatState: whatEatState, recogState: recogState, trendState: trendState, shareOpts: shareOpts, tplState: tplState, renderAll: renderAll, renderManage: renderManage, renderSettings: renderSettings, renderWhatEat: renderWhatEat, renderWeekShop: renderWeekShop, closeSheet: closeSheet, SHARE: SHARE, getTheme: getTheme, applyTheme: applyTheme, scanQrFile: scanQrFile };
+  /* PWA：注册 service worker（仅 http/https；file:// 离线单文件跳过） */
+  if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
+    window.addEventListener('load', function () {
+      try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {}
+    });
+  }
 })();
 </script>
 </body>
